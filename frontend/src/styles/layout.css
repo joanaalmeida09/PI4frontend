@@ -1,0 +1,139 @@
+/* STYLES PARA BARRA LATERAL E DE CIMA */
+
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.app {
+    display: flex;
+    height: 100vh;
+    background: #f7f7f7;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 260px;
+    background: #fff;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+
+}
+
+.logo {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.logo-icon {
+
+    height: 73px;
+
+
+    display: flex;
+
+    justify-content: center;
+    font-weight: bold;
+
+}
+
+.menu a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px 10px 20px;
+  margin: 20px 5px;
+  cursor: pointer;
+  color: #422C20;
+  text-decoration: none;
+}
+
+.menu a.active {
+  font-weight: 600;
+  color: #97774D;
+}
+
+
+.menu a.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 26px;
+  background-color: #97774D;
+  border-radius: 2px;
+}
+
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.sidebar-bottom a {
+    display: block;
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+.logout {
+    color: rgb(255, 255, 255);
+    background: linear-gradient(to right, #907041, #A68A68);
+    border-color: #fff;
+    margin-left: 13px;
+}
+
+/* TOPBAR */
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    height: 95px;
+    background: #fff;
+
+    padding: 0 32px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 24px;
+}
+
+
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.avatar {
+    height: 20px;
+    margin-right: 8px;
+    margin-top: 5px;
+
+}
+
+/* CONTENT */
+.content {
+    padding: 32px;
+}
+
+
+/* nome user */
+
+.nome {
+    color: #422C20;
+}
+
+.textosidebar {
+    color: #422C20;
+    margin-bottom: 20px;
+    margin-left: 25px;
+}
