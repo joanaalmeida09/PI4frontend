@@ -1,4 +1,4 @@
-import "../styles/termosCondicoes.css";
+import "../../styles/termosCondicoes.css";
 
 export default function TermosCondicoes() {
   return (
