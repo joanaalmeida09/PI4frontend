@@ -47,6 +47,8 @@ export default function Sidebar() {
           <FaShieldAlt />
           <span>Consentimentos (RGPD)</span>
         </a>
+
+        
       </nav>
 
 
