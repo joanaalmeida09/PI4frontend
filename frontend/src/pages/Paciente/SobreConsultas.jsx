@@ -1,4 +1,4 @@
-import "../styles/sobreConsultas.css";
+import "../../styles/sobreConsultas.css";
 
 export default function SobreConsultas() {
   return (
