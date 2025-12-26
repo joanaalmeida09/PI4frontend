@@ -7,40 +7,52 @@ export default function TermosCondicoes() {
         <h1>Termos e Condições</h1>
 
         <div className="termos-content">
+
+          <h2>1. Identificação do responsável pelo tratamento</h2>
           <p>
-            Estes Termos e Condições regulam a utilização dos serviços
-            disponibilizados pela Clinimolelos. Ao aceder ou utilizar os
-            nossos serviços, o utilizador concorda com os presentes termos.
+            CLINIMOLELOS, LDA, sociedade comercial por quotas, com o NIPC
+            nº508353424 e com sede na Rua Dr. Adriano Figueiredo, nº 158, Pedra
+            da Vista, 3460 Tondela Contato do EPD (Encarregado da Proteção de
+            Dados) xxxxx@xxxxx
           </p>
 
-          <h2>1. Prestação de Serviços</h2>
+          <h2>2. Informação, consentimento e finalidade do tratamento</h2>
           <p>
-            A Clinimolelos presta serviços de saúde nas áreas médicas
-            disponíveis, de acordo com a legislação em vigor.
+            A Lei da Proteção de Dados Pessoais (em diante “LPD”) e o
+            Regulamento Geral de Proteção de Dados (Regulamento (UE) 2016/679 do
+            Parlamento Europeu e do Conselho de 27 de abril de 2016, em diante
+            “RGPD”) e a Lei 58/2019, de 8 de agosto, asseguram a proteção das
+            pessoas singulares no que diz respeito ao tratamento de dados
+            pessoais e à livre circulação desses dados. Mediante a aceitação da
+            presente Política de Privacidade e/ou Termos e Condições o
+            utilizador presta o seu consentimento informado, expresso, livre e
+            inequívoco para que os dados pessoais fornecidos sejam incluídos num
+            ficheiro da responsabilidade da CLINIMOLELOS, cujo tratamento nos
+            termos do RGPD cumpre as medidas de segurança técnicas e
+            organizativas adequadas. Os dados presentes nesta base são
+            unicamente os dados prestados pelos próprios, progenitores em caso
+            de menores, maiores acompanhados ou cuidadores informais, na altura
+            do seu registo, sendo tratados apenas para a criação do histórico
+            clínico do utente.Em caso algum será solicitada informação sobre convicções filosóficas ou políticas, filiação partidária ou sindical, fé religiosa, vida privada e origem racial. Os dados recolhidos não serão cedidos a outras pessoas ou outras entidades, sem o consentimento prévio do titular dos dados. 
           </p>
 
-          <h2>2. Marcação de Consultas</h2>
+          <h2>3. Medidas de segurança</h2>
           <p>
-            As marcações podem ser efetuadas presencialmente, por telefone
-            ou por meios digitais disponibilizados.
+            A CLINIMOLELOS, declara que implementou e continuará a implementar as medidas de segurança de natureza técnica e organizativa necessárias para garantir a segurança dos dados de carácter pessoal e clínico que lhe sejam fornecidos visando evitar a sua alteração, perda, tratamento e/ou acesso não autorizado, tendo em conta o estado atual da tecnologia, a natureza dos dados armazenados e os riscos a que estão expostos bem como garante a confidencialidade dos mesmos.
           </p>
 
-          <h2>3. Responsabilidades do Utilizador</h2>
+          <h2>4. Exercício dos direitos</h2>
           <p>
-            O utilizador compromete-se a fornecer informações corretas e
-            atualizadas, bem como a cumprir os horários das consultas.
+            O titular dos dados pessoais ou os representantes legais podem exercer a todo o tempo, os seus direitos de acesso, retificação, apagamento, limitação, oposição e portabilidade.
           </p>
 
-          <h2>4. Proteção de Dados</h2>
+          <h2>5. Prazo de conservação</h2>
           <p>
-            Os dados pessoais são tratados em conformidade com o Regulamento
-            Geral sobre a Proteção de Dados (RGPD).
+            A clínica apenas trata os dados pessaois durante o período que se revele necessário ao cumprimento da sua finalidade (criação de histórico de saúde do utente), sem prejuízo dos dados serem conservados por um período superior, por exigências legais.
           </p>
-
-          <h2>5. Alterações aos Termos</h2>
+          <h2>6. Autoridade de controlo</h2>
           <p>
-            A Clinimolelos reserva-se o direito de alterar os presentes termos
-            sempre que necessário.
+            Nos termos legais, o titular dos dados tem o direito de apresentar uma reclamação em matéria de proteção de dados pessoais à autoridade de controlo competente, a Comissão Nacional de Proteção de Dados (CNPD).
           </p>
         </div>
       </div>

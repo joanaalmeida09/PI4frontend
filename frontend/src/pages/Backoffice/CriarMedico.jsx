@@ -4,10 +4,16 @@ export default function CriarMedico() {
   return (
     <div className="medico-page">
       <div className="medico-card">
-        <h1>Criar Médico</h1>
-
+        {/* HEADER DA PÁGINA */}
+        <div className="medico-header">
+          <h1>Criar Médico</h1>
+          <button type="submit" className="btn-guardar">
+            Guardar
+          </button>
+        </div>
+        
         <form className="medico-form">
-          {/* LINHA 1 */}
+          {/* linha 1 */}
           <div className="form-row">
             <div className="form-group">
               <label>Nome completo</label>
@@ -31,11 +37,14 @@ export default function CriarMedico() {
             </div>
           </div>
 
-          {/* LINHA 2 */}
+          {/* linha 2 */}
           <div className="form-row">
             <div className="form-group">
               <label>Alcunha</label>
               <input type="text" placeholder="Ex: Dr. João" />
+              <small className="helper-text">
+                *Nome abreviado para identificar o médico na agenda.
+              </small>
             </div>
 
             <div className="form-group">
@@ -43,14 +52,14 @@ export default function CriarMedico() {
               <input type="email" placeholder="exemplo@email.com" />
             </div>
           </div>
-
-          {/* BOTÕES */}
-          <div className="form-actions">
-            <button type="submit" className="btn-guardar">
-              Guardar Médico
-            </button>
-          </div>
         </form>
+        <div className="form-info">
+          <span className="info-icon">i</span>
+          <span>
+            Os elementos que contenham <strong>*</strong> são de carácter
+            obrigatório
+          </span>
+        </div>
       </div>
     </div>
   );
