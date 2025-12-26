@@ -1,7 +1,9 @@
 import "../styles/termosCondicoes.css";
+import "../components_bars/layout";
 
 export default function TermosCondicoes() {
   return (
+  
     <div className="termos-page">
       <div className="termos-card">
         <h1>Termos e Condições</h1>
@@ -45,5 +47,11 @@ export default function TermosCondicoes() {
         </div>
       </div>
     </div>
+
+   
+
   );
+
+
 }
+

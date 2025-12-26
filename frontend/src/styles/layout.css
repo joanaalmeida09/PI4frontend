@@ -97,7 +97,6 @@
 .topbar {
     height: 95px;
     background: #fff;
-
     padding: 0 32px;
     display: flex;
     justify-content: flex-end;
@@ -120,10 +119,7 @@
 
 }
 
-/* CONTENT */
-.content {
-    padding: 32px;
-}
+
 
 
 /* nome user */
