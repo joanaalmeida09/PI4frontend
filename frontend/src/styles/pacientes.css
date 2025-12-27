@@ -1,0 +1,87 @@
+/* Estilos para a página de Pacientes (Pacientes.css) */
+
+.pacientes-container {
+  padding: 20px 30px; /* Reduzido o padding lateral de 60px para 30px */
+  background-color: #F8F9FB; /* Cor de fundo azulada unificada */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centra o bloco de conteúdo na página */
+}
+
+.pacientes-header, 
+.pacientes-list-header {
+  width: 100%;
+  max-width: 100%; /* Em vez de um valor fixo em px, usamos % para ocupar quase tudo */
+}
+
+.pacientes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.pacientes-header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #422C20; /* Castanho escuro do título */
+  margin: 0;
+}
+
+.btn-criar {
+  background-color: #FFFFFF;
+  color: #422C20; /* Texto castanho como pedido */
+  border: 1px solid #EAEAEA;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-criar:hover {
+  color: #FFFFFF;
+  border-color: transparent;
+  background-image: linear-gradient(to right, #A68A69, #9F805B, #907041);
+}
+
+/* Cabeçalho da lista de pacientes */
+.pacientes-list-header {
+  background-color: #FFFFFF;
+  padding: 20px 40px;
+  margin-bottom: 0; /* Removida margem para a mensagem ficar logo abaixo */
+  border-radius: 0; /* Sem bordas arredondadas */
+  border: none; /* Sem bordas */
+  box-shadow: none; /* Sem sombras */
+}
+
+.pacientes-list-header span {
+  color: #D0D4D9; /* Cor cinza clara para o texto */
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.pacientes-content {
+  width: 100%;
+  max-width: 95%; /* Acompanha a largura do cabeçalho */
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 100px; /* Move o texto um pouco para cima do centro */
+}
+
+.no-pacientes-message {
+  text-align: center;
+}
+
+.no-pacientes-message p {
+  font-size: 16px;
+  font-weight: 500;
+  color: #7C7C7C; /* Cinza da mensagem */
+}

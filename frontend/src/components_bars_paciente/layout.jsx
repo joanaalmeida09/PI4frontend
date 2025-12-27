@@ -4,13 +4,13 @@ import "../styles/layout.css";
 
 export default function Layout({ children }) {
   return (
-    <div className="app">
-      <Sidebar />
-      <div className="main">
-        <Topbar />
-        <div className="content">
+    <div className="app-container">
+      <Topbar />
+      <div className="app-body">
+        <Sidebar />
+        <main className="main-content">
           {children}
-        </div>
+        </main>
       </div>
     </div>
   );

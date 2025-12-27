@@ -9,11 +9,6 @@ export default function Sidebar() {
 
   return (
     <aside className="sidebar">
-      <div className="logo">
-        <img src="/logodourado.png" alt="Clinimolelos logo" className="logo-icon" />
-
-      </div>
-
       <nav className="menu">
         <a
           className={activeItem === "agenda" ? "active" : ""}
@@ -71,7 +66,7 @@ export default function Sidebar() {
       <div className="sidebar-bottom">
         <a className="textosidebar"><FaBell /> Notificações</a>
 
-        <button className="logout"><FaArrowRightToBracket style={{ marginRight: "7px" }} /> Terminar Sessão</button>
+        <button className="logout"><FaArrowRightToBracket /> Terminar Sessão</button>
       </div>
     </aside>
   );

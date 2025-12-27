@@ -3,50 +3,34 @@ import { FaCalendarAlt, FaUsers, FaShieldAlt, FaBell } from "react-icons/fa";
 import { FaArrowRightToBracket } from "react-icons/fa6";
 import { useState } from "react";
 import { FaUserDoctor } from "react-icons/fa6";
+import { Link, useLocation } from 'react-router-dom';
 
 export default function Sidebar() {
-  const [activeItem, setActiveItem] = useState("agenda");
+  const location = useLocation();
 
   return (
     <aside className="sidebar">
-      <div className="logo">
-        <img src="/logodourado.png" alt="Clinimolelos logo" className="logo-icon" />
-
-      </div>
-
       <nav className="menu">
-        <a
-          className={activeItem === "agenda" ? "active" : ""}
-          onClick={() => setActiveItem("agenda")}
-        >
+        <Link to="/backoffice/agenda" className={location.pathname.includes("/backoffice/agenda") ? "active" : ""}>
           <FaCalendarAlt />
           <span>Agenda</span>
-        </a>
+        </Link>
 
-        <a
-          className={activeItem === "medicos" ? "active" : ""}
-          onClick={() => setActiveItem("medicos")}
-        >
+        <Link to="/backoffice/medicos" className={location.pathname.includes("/backoffice/medicos") ? "active" : ""}>
           <FaUserDoctor />
           <span>Médicos</span>
-        </a>
+        </Link>
 
-        <a
-          className={activeItem === "pacientes" ? "active" : ""}
-          onClick={() => setActiveItem("pacientes")}
-        >
+        <Link to="/backoffice/pacientes" className={location.pathname.includes("/backoffice/pacientes") ? "active" : ""}>
           <FaUsers />
           <span>Pacientes</span>
-        </a>
+        </Link>
 
 
-        <a
-          className={activeItem === "rgpd" ? "active" : ""}
-          onClick={() => setActiveItem("rgpd")}
-        >
+        <Link to="/backoffice/rgpd" className={location.pathname.includes("/backoffice/rgpd") ? "active" : ""}>
           <FaShieldAlt />
           <span>Consentimentos (RGPD)</span>
-        </a>
+        </Link>
 
         
       </nav>
@@ -55,7 +39,7 @@ export default function Sidebar() {
       <div className="sidebar-bottom">
         <a className="textosidebar"><FaBell /> Notificações</a>
 
-        <button className="logout"><FaArrowRightToBracket style={{ marginRight: "7px" }} /> Terminar Sessão</button>
+        <button className="logout"><FaArrowRightToBracket /> Terminar Sessão</button>
       </div>
     </aside>
   );

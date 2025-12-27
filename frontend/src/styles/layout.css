@@ -5,38 +5,31 @@
     
 }
 
-.app {
+.app-container {
     display: flex;
+    flex-direction: column;
     height: 100vh;
-    background: #f7f7f7;
+    background: #F8F9FB;
+}
+
+.app-body {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
 }
 
 /* SIDEBAR */
 .sidebar {
     width: 260px;
     background: #fff;
-    padding: 24px;
+    padding: 10px 20px;
     display: flex;
     flex-direction: column;
-
+    border-right: 1px solid #F1F1F1;
 }
 
-.logo {
-    display: flex;
-    gap: 12px;
-    margin-bottom: 40px;
-}
-
-.logo-icon {
-
-    height: 73px;
-
-
-    display: flex;
-
-    justify-content: center;
-    font-weight: bold;
-
+.menu {
+    margin-top: 0;
 }
 
 .menu a {
@@ -44,8 +37,8 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 1px 1px 1px 20px;
-  margin: 20px 5px;
+  padding: 12px 15px;
+  margin: 5px 0;
   cursor: pointer;
   color: #422C20;
   text-decoration: none;
@@ -63,35 +56,56 @@
   left: 0;
   top: 50%;
   transform: translateY(-50%);
-  width: 3px;
-  height: 26px;
+  width: 4px;
+  height: 24px;
   background-color: #97774D;
-  border-radius: 2px;
+  border-radius: 0 4px 4px 0;
 }
 
 
 .sidebar-bottom {
     margin-top: auto;
+    padding-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
-.sidebar-bottom a {
-    display: block;
-    margin-top: 12px;
+.textosidebar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    color: #422C20;
     cursor: pointer;
+    text-decoration: none;
 }
 
 .logout {
-    color: rgb(255, 255, 255);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #fff;
     background: linear-gradient(to right, #907041, #A68A68);
-    border-color: #fff;
-    margin-left: 13px;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+.logout:hover {
+    opacity: 0.9;
 }
 
 /* TOPBAR */
-.main {
+.main-content {
     flex: 1;
     display: flex;
     flex-direction: column;
+    overflow-y: auto;
 }
 
 .topbar {
@@ -99,9 +113,21 @@
     background: #fff;
     padding: 0 32px;
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
     align-items: center;
-    gap: 24px;
+    border-bottom: 1px solid #F1F1F1;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    height: 60px; 
+    display: flex;
+    justify-content: center;
 }
 
 
@@ -119,17 +145,6 @@
 
 }
 
-
-
-
-/* nome user */
-
 .nome {
     color: #422C20;
-}
-
-.textosidebar {
-    color: #422C20;
-    margin-bottom: 20px;
-    margin-left: 25px;
 }
