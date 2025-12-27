@@ -1,47 +1,65 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate } from "react-router-dom";
 
 // Layouts
 import BackofficeLayout from "./components_bars/layout";
 import PacienteLayout from "./components_bars_paciente/layout";
 
+// Páginas de Login
+import Login from "./pages/Login/Login";
+
 // Páginas de Backoffice
-import CriarMedico from './pages/Backoffice/CriarMedico';
-import Pacientes from './pages/Backoffice/Pacientes';
-import CriarPaciente from './pages/Backoffice/CriarPaciente';
-import HistoricoDentario from './pages/Backoffice/HistoricoDentario';
+import CriarMedico from "./pages/Backoffice/CriarMedico";
+import Pacientes from "./pages/Backoffice/Pacientes";
+import CriarPaciente from "./pages/Backoffice/CriarPaciente";
+import HistoricoDentario from "./pages/Backoffice/HistoricoDentario";
 
 // Páginas de Paciente
-import AlterarPassword from './pages/Paciente/AlterarPassword';
-import SobreConsultas from './pages/Paciente/SobreConsultas';
-import TermosCondicoesPaciente from './pages/Paciente/TermosCondicoes';
-
+import AlterarPassword from "./pages/Paciente/AlterarPassword";
+import SobreConsultas from "./pages/Paciente/SobreConsultas";
+import TermosCondicoesPaciente from "./pages/Paciente/TermosCondicoes";
 
 function App() {
   return (
     <Routes>
-      {/* Rota inicial agora redireciona para o backoffice */}
-      <Route path="/" element={<Navigate to="/backoffice/pacientes" replace />} />
+      {/* Rota inicial */}
+      <Route path="/" element={<Navigate to="/login" />} />
+
+      {/* Rota para Login */}
+      <Route path="/login" element={<Login />} />
 
       {/* Rotas de Backoffice com o seu próprio layout */}
       <Route element={<BackofficeLayout />}>
         <Route path="/backoffice/criar-medico" element={<CriarMedico />} />
         <Route path="/backoffice/pacientes" element={<Pacientes />} />
         <Route path="/backoffice/pacientes/criar" element={<CriarPaciente />} />
-        <Route path="/backoffice/pacientes/criar/historico-dentario" element={<HistoricoDentario />} />
+        <Route
+          path="/backoffice/pacientes/criar/historico-dentario"
+          element={<HistoricoDentario />}
+        />
         {/* Adicionar outras rotas de backoffice aqui, por exemplo: */}
         {/* <Route path="/backoffice/agenda" element={<Agenda />} /> */}
       </Route>
 
       {/* Rotas de Paciente com o seu próprio layout */}
       <Route element={<PacienteLayout />}>
-        <Route path="/paciente/alterar-password" element={<AlterarPassword />} />
+        <Route
+          path="/paciente/alterar-password"
+          element={<AlterarPassword />}
+        />
         <Route path="/paciente/consultas" element={<SobreConsultas />} />
         <Route path="/paciente/termos" element={<TermosCondicoesPaciente />} />
         {/* Adicionar outras rotas de paciente aqui */}
       </Route>
 
       {/* Rota para páginas não encontradas */}
-      <Route path="*" element={<div><h1>404 - Página Não Encontrada</h1></div>} />
+      <Route
+        path="*"
+        element={
+          <div>
+            <h1>404 - Página Não Encontrada</h1>
+          </div>
+        }
+      />
     </Routes>
   );
 }
