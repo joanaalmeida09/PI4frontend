@@ -1,8 +1,8 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 
 // Layouts
-import BackofficeLayout from "./components_bars/layout";
-import PacienteLayout from "./components_bars_paciente/layout";
+import BackofficeLayout from "./components_bars/layout_gestor";
+import PacienteLayout from "./components_bars/layout_paciente";
 
 // Páginas de Login
 import Login from "./pages/Login/Login";
