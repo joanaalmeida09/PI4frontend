@@ -28,7 +28,7 @@ const HistoricoDentario = () => {
                 <button type="button" className="hd-btn-anterior" onClick={() => navigate('/backoffice/pacientes/criar')}>
                   <FaChevronLeft style={{ marginRight: '8px' }} /> Anterior
                 </button>
-                <button type="button" className="hd-btn-proximo">
+                <button type="button" className="hd-btn-proximo" onClick={() => navigate('/backoffice/pacientes/criar/plano-tratamento')}>
                   Próximo <FaChevronRight style={{ marginLeft: '8px' }} />
                 </button>
               </div>

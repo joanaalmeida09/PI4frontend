@@ -1,0 +1,167 @@
+.hd-container {
+  padding: 0;
+  background-color: #F8F9FB;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.hd-banner {
+  height: 160px;
+  background: linear-gradient(to right, #907041, #A68A68);
+  width: 100%;
+  padding: 20px 30px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.hd-btn-voltar {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin-top: 5px;
+  margin-left: 5px;
+}
+
+.hd-form-card {
+  background-color: white;
+  margin: -85px 30px 30px 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+  padding: 40px 40px 40px 40px;
+  position: relative;
+  z-index: 1;
+  height: calc(100% - 105px);
+  display: flex;
+  flex-direction: column;
+}
+
+.hd-content {
+  margin-top: 10px;
+  overflow-y: auto;
+  flex: 1;
+  padding-right: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.hd-buttons-group {
+  display: flex;
+  gap: 15px;
+}
+
+/* Scrollbar personalizada */
+.hd-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.hd-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.hd-content::-webkit-scrollbar-thumb {
+  background: #d1d1d1;
+  border-radius: 10px;
+}
+
+.hd-content::-webkit-scrollbar-thumb:hover {
+  background: #907041;
+}
+
+.hd-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  border-bottom: 1px solid #EAEAEA;
+  padding-bottom: 0;
+  position: relative;
+}
+
+.hd-avatar-placeholder {
+  width: 90px;
+  height: 90px;
+  background-color: #D9D9D9;
+  border-radius: 50%;
+  border: none;
+  position: absolute;
+  top: -80px;
+  left: 25px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.hd-tabs-container {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-left: 25px;
+}
+
+.hd-tab {
+  width: 180px;
+  text-align: center;
+  padding: 12px 0;
+  font-weight: 600;
+  color: #422C20;
+  border-bottom: 3px solid #422C20;
+  cursor: pointer;
+  font-size: 15px;
+  margin-bottom: -1px;
+}
+
+.hd-passos-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  justify-content: flex-end;
+}
+
+.hd-passos-info span {
+  color: #C0C4C9;
+  font-size: 13px;
+}
+
+.hd-btn-proximo, .hd-btn-anterior {
+  background: #907041;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.hd-btn-proximo:hover, .hd-btn-anterior:hover {
+  background: #7a5e36;
+}
+
+/* Empty State Styling */
+.hd-empty-state {
+  flex: 1;
+  border: 1px solid #E0E0E0;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  background-color: #FFFFFF;
+}
+
+.hd-empty-state p {
+  color: #CCCCCC;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: center;
+}

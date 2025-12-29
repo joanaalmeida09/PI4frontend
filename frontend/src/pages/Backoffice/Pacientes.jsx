@@ -1,18 +1,71 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { FaPlus, FaSearch } from 'react-icons/fa';
+import { FaPlus, FaSearch, FaEllipsisH, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
+import { api } from '../../services/api';
 import '../../styles/pacientes.css';
 
 const Pacientes = () => {
-  // Por agora, vamos simular uma lista vazia
-  const pacientes = [];
+  const [pacientes, setPacientes] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [openMenuId, setOpenMenuId] = useState(null); 
+  
+  // Paginação
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 8;
+
+  useEffect(() => {
+    const fetchPacientes = async () => {
+      try {
+        const response = await api.get('/pacientes');
+        setPacientes(response.data.pacientes || []);
+      } catch (error) {
+        console.error("Erro ao buscar pacientes:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPacientes();
+  }, []);
+
+  // Fechar menu ao clicar fora (opcional, mas recomendado)
+  useEffect(() => {
+    const handleClickOutside = () => setOpenMenuId(null);
+    window.addEventListener('click', handleClickOutside);
+    return () => window.removeEventListener('click', handleClickOutside);
+  }, []);
+
+  const toggleMenu = (e, id) => {
+    e.stopPropagation(); // Impede que o evento chegue ao window e feche logo o menu
+    setOpenMenuId(openMenuId === id ? null : id);
+  };
+
+  // Função para obter as iniciais do nome
+  const getInitials = (name) => {
+    if (!name) return '';
+    const names = name.trim().split(' ');
+    if (names.length === 0) return '';
+    if (names.length === 1) return names[0].charAt(0).toUpperCase();
+    return (names[0].charAt(0) + names[names.length - 1].charAt(0)).toUpperCase();
+  };
+
+  // Lógica de paginação
+  const indexOfLastItem = currentPage * itemsPerPage;
+  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+  const currentItems = pacientes.slice(indexOfFirstItem, indexOfLastItem);
+  const totalPages = Math.ceil(pacientes.length / itemsPerPage);
+
+  const paginate = (pageNumber) => {
+    if (pageNumber > 0 && pageNumber <= totalPages) {
+      setCurrentPage(pageNumber);
+    }
+  };
 
   return (
     <div className="pacientes-container">
       {/* Header da página */}
       <div className="pacientes-header">
         <h1>Pacientes</h1>
-        {/* O Link ainda não vai levar a lado nenhum, mas fica preparado */}
         <Link to="/backoffice/pacientes/criar" className="btn-criar">
           <FaPlus style={{ marginRight: '8px' }} />
           Criar Paciente
@@ -26,13 +79,69 @@ const Pacientes = () => {
 
       {/* Conteúdo principal */}
       <div className="pacientes-content">
-        {pacientes.length === 0 ? (
+        {loading ? (
+          <p>A carregar...</p>
+        ) : pacientes.length === 0 ? (
           <div className="no-pacientes-message">
             <p>Não existem pacientes criados</p>
           </div>
         ) : (
-          /* Aqui ficaria a tabela ou lista de pacientes quando existirem */
-          <p>Lista de pacientes aparecerá aqui.</p>
+          <>
+            <div className="pacientes-list">
+              {currentItems.map((paciente) => (
+                <div key={paciente.id_perfis} className="paciente-item">
+                  <div className="paciente-info">
+                    <div className="paciente-avatar">
+                      {getInitials(paciente.nome)}
+                    </div>
+                    <span className="paciente-nome">{paciente.nome}</span>
+                  </div>
+                  
+                  <div className="action-container">
+                    <button className="btn-actions" onClick={(e) => toggleMenu(e, paciente.id_perfis)}>
+                      <FaEllipsisH />
+                    </button>
+                    
+                    {openMenuId === paciente.id_perfis && (
+                      <div className="dropdown-menu">
+                        <button className="dropdown-item">Ver perfil</button>
+                        <button className="dropdown-item">Eliminar perfil</button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Paginação */}
+            <div className="pagination-container">
+              <button 
+                className="pagination-btn nav-btn" 
+                onClick={() => paginate(currentPage - 1)}
+                disabled={currentPage === 1}
+              >
+                <FaChevronLeft size={30} />
+              </button>
+              
+              {[...Array(totalPages)].map((_, index) => (
+                <button
+                  key={index}
+                  className={`pagination-btn ${currentPage === index + 1 ? 'active' : ''}`}
+                  onClick={() => paginate(index + 1)}
+                >
+                  {index + 1}
+                </button>
+              ))}
+
+              <button 
+                className="pagination-btn nav-btn" 
+                onClick={() => paginate(currentPage + 1)}
+                disabled={currentPage === totalPages}
+              >
+                <FaChevronRight size={30} />
+              </button>
+            </div>
+          </>
         )}
       </div>
     </div>
