@@ -17,8 +17,13 @@ export default function Topbar() {
     if (utilizador) {
       const dados = JSON.parse(utilizador);
 
-
-      setNome(dados.nome_completo || `${dados.nome} ${dados.apelido}`);
+      if (dados.nome_completo) {
+        setNome(dados.nome_completo);
+      } else if (dados.nome && dados.apelido) {
+        setNome(`${dados.nome} ${dados.apelido}`);
+      } else if (dados.email) {
+        setNome(dados.email);
+      }
     }
   }, []);
 
