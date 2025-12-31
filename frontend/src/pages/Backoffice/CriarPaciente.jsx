@@ -1,12 +1,14 @@
 
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { FaChevronLeft, FaChevronRight, FaInfoCircle, FaChevronDown } from 'react-icons/fa';
 import { api } from '../../services/api';
 import '../../styles/criarPaciente.css';
 
 const CriarPaciente = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const [idPerfis, setIdPerfis] = useState(null);
 
   const [formData, setFormData] = useState({
     nome: '',
@@ -45,6 +47,45 @@ const CriarPaciente = () => {
     };
     fetchData();
   }, []);
+
+  // Verificar se estamos a editar um paciente existente (vindo do botão "Anterior")
+  useEffect(() => {
+    if (location.state && location.state.id_perfis) {
+      const id = location.state.id_perfis;
+      setIdPerfis(id);
+      
+      const fetchPaciente = async () => {
+        try {
+          const response = await api.get(`/pacientes/${id}`);
+          const paciente = response.data.paciente || response.data;
+          
+          // Formatar data para YYYY-MM-DD se necessário
+          let dataNasc = paciente.data_nasc;
+          if (dataNasc && dataNasc.includes('T')) {
+            dataNasc = dataNasc.split('T')[0];
+          }
+
+          setFormData({
+            nome: paciente.nome || '',
+            data_nasc: dataNasc || '',
+            id_estados_civis: paciente.id_estados_civis || '',
+            n_utente: paciente.n_utente || '',
+            id_generos: paciente.id_generos || '',
+            profissao: paciente.profissao || '',
+            nif: paciente.nif || '',
+            contacto_tel: paciente.contacto_tel || '',
+            email: paciente.Utilizador?.email || paciente.email || '',
+            morada: paciente.morada || '',
+            cod_postal: paciente.cod_postal || '',
+            id_subsistemas_saude: paciente.id_subsistemas_saude || ''
+          });
+        } catch (error) {
+          console.error("Erro ao carregar dados do paciente:", error);
+        }
+      };
+      fetchPaciente();
+    }
+  }, [location.state]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -91,30 +132,41 @@ const CriarPaciente = () => {
     }
 
     try {
-      // 1. Criar Paciente
-      const response = await api.post('/pacientes/criar', formData);
-      
-      // 2. Verificar se o ID veio na resposta (novo método) ou tentar buscar (fallback)
-      let idPerfis = response.data?.id_perfis;
-
-      if (!idPerfis) {
-        // Fallback: Buscar ID do perfil recém-criado se o backend não retornar
-        const searchRes = await api.get(`/pacientes/pesquisar?query=${formData.nome}`);
-        const pacienteEncontrado = searchRes.data.find(p => p.Utilizador?.email === formData.email);
-        idPerfis = pacienteEncontrado?.id_perfis;
-      }
+      let idParaAvancar = idPerfis;
 
       if (idPerfis) {
-        alert("Paciente criado com sucesso!");
-        navigate('/backoffice/pacientes/criar/historico-dentario', { state: { id_perfis: idPerfis } });
+        // Se já temos ID, estamos a atualizar
+        await api.put(`/pacientes/${idPerfis}`, formData);
+        // alert("Dados atualizados com sucesso!"); // Opcional
+      } else {
+        // Se não temos ID, estamos a criar
+        const response = await api.post('/pacientes/criar', formData);
+        idParaAvancar = response.data?.id_perfis;
+
+        if (!idParaAvancar) {
+          // Fallback: Buscar ID do perfil recém-criado se o backend não retornar
+          const searchRes = await api.get(`/pacientes/pesquisar?query=${formData.nome}`);
+          const pacienteEncontrado = searchRes.data.find(p => p.Utilizador?.email === formData.email);
+          idParaAvancar = pacienteEncontrado?.id_perfis;
+        }
+      }
+
+      if (idParaAvancar) {
+        if (!idPerfis) alert("Paciente criado com sucesso!");
+        navigate('/backoffice/pacientes/criar/historico-dentario', { 
+          state: { 
+            id_perfis: idParaAvancar,
+            nome: formData.nome // Passar o nome para a próxima página
+          } 
+        });
       } else {
         alert("Paciente criado, mas houve um erro ao recuperar o ID. Por favor, pesquise o paciente na lista.");
         navigate('/backoffice/pacientes');
       }
 
     } catch (error) {
-      console.error("Erro ao criar paciente:", error);
-      alert("Erro ao criar paciente: " + (error.response?.data?.message || error.message));
+      console.error("Erro ao guardar paciente:", error);
+      alert("Erro ao guardar paciente: " + (error.response?.data?.message || error.message));
     }
   };
 
