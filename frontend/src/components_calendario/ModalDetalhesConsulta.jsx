@@ -10,7 +10,7 @@ export default function ModalDetalhesConsulta({
   aoGuardar,
   aoCancelar,
 }) {
-    console.log("CONSULTA:", form);
+  
   const [emEdicao, setEmEdicao] = useState(false);
   const [mostrarConfirmacao, setMostrarConfirmacao] = useState(false);
   const [form, setForm] = useState(null);
