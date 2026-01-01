@@ -1,7 +1,10 @@
-Login;
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import AuthService from "./AuthService";
+import "../../styles/login.css";
+
+// importa a imagem do assets
+import Logo from "../../assets/LogoCliniMolelosBranco.png";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -45,77 +48,53 @@ export default function Login() {
   };
 
   return (
-    <div style={styles.container}>
-      <form onSubmit={handleSubmit} style={styles.form}>
-        <h2 style={styles.titulo}>Login</h2>
+    <div className="login-page">
+      {/* Lado esquerdo com gradiente */}
+      <div className="login-left">
+        <img src={Logo} alt="Logo" className="login-left-img" />
+      </div>
 
-        {erro && <p style={styles.erro}>{erro}</p>}
+      {/* Lado direito com formulário */}
+      <div className="login-right">
+        <div className="login-header">
+          <h1>Iniciar Sessão</h1>
+          <p>Insira o seu email e palavra-passe para aceder à sua conta</p>
+        </div>
 
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
+        <form onSubmit={handleSubmit} className="login-form">
+          <label>Email</label>
+          <input
+            type="email"
+            placeholder="Insira o seu email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
 
-        <input
-          type="password"
-          placeholder="Palavra-passe"
-          value={palavra_passe}
-          onChange={(e) => setPalavra_passe(e.target.value)}
-          required
-        />
+          <label>Palavra-passe</label>
+          <input
+            type="password"
+            placeholder="Insira a sua palavra-passe"
+            value={palavra_passe}
+            onChange={(e) => setPalavra_passe(e.target.value)}
+            required
+          />
 
-        <button type="submit" disabled={loading}>
-          {loading ? "A entrar..." : "Entrar"}
-        </button>
+          {erro && <p className="login-error">{erro}</p>}
 
-        <button
-          type="button"
-          style={styles.link}
-          onClick={() => navigate("/forgot-password")}
-        >
-          Esqueceu-se da palavra-passe?
-        </button>
-      </form>
+          <button type="submit" disabled={loading}>
+            {loading ? "A entrar..." : "Entrar"}
+          </button>
+
+          <button
+            type="button"
+            className="login-link"
+            onClick={() => navigate("/forgot-password")}
+          >
+            Esqueceu-se da palavra-passe?
+          </button>
+        </form>
+      </div>
     </div>
   );
 }
-
-const styles = {
-  container: {
-    minHeight: "100vh",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#f5f5f5",
-  },
-  form: {
-    width: "320px",
-    padding: "24px",
-    display: "flex",
-    flexDirection: "column",
-    gap: "12px",
-    backgroundColor: "#fff",
-    borderRadius: "6px",
-    boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
-  },
-  titulo: {
-    textAlign: "center",
-  },
-  erro: {
-    color: "red",
-    fontSize: "14px",
-    textAlign: "center",
-  },
-  link: {
-    background: "none",
-    border: "none",
-    color: "#0077cc",
-    cursor: "pointer",
-    padding: 0,
-    fontSize: "14px",
-    textAlign: "center",
-  },
-};

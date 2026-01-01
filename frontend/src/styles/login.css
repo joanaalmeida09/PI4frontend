@@ -1,0 +1,123 @@
+/* Estrutura geral da página */
+.login-page {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+.login-left {
+  flex: 1.5;
+  background: linear-gradient(to right, #907041, #a68a68);
+  display: flex;
+  justify-content: center; /* centra horizontalmente */
+  align-items: center;     /* centra verticalmente */
+}
+
+.login-left-img {
+  width: 400px;  /* aumenta o tamanho da imagem */
+  max-width: 80%; /* mantém responsivo caso a janela seja pequena */
+  height: auto;
+}
+
+
+/* Lado direito (flex restante) */
+.login-right {
+  flex: 2.5; /* Total 4, para somar com 1.5 */
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Cabeçalho acima do formulário */
+.login-header {
+  width: 520px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.login-header h1 {
+  margin: 0;
+  font-size: 40px;
+  color: #000;
+  font-weight: 600;
+}
+
+.login-header p {
+  margin-top: 14px;
+  font-size: 18px;
+  color: #000;
+  line-height: 1.5;
+}
+
+/* Formulário */
+.login-form {
+  width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* maior espaço entre os elementos */
+}
+
+/* Labels acima dos inputs */
+.login-form label {
+  font-size: 16px;
+  font-weight: 500;
+  color: #000; /* preto */
+
+}
+
+
+/* Inputs com fundo branco, borda gradient e texto preto */
+.login-form input {
+  padding: 20px;
+  font-size: 18px;
+  border-radius: 8px;
+  border: 1px solid; 
+  border-color: #999; 
+  background-color: #fff; 
+  color: #000; /* texto a preto */
+}
+
+
+
+/* Botão principal */
+.login-form button[type="submit"] {
+  padding: 20px;
+  font-size: 18px;
+  background-color: #907041;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 8px; /* espaço acima do botão */
+}
+
+.login-form button[type="submit"]:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.login-link {
+  background: none;
+  border: none;
+  color: #999; 
+  cursor: pointer;
+  font-size: 16px;
+  align-self: flex-end; /* força alinhamento à direita */
+  padding: 0;
+  margin: 0;
+  text-align: right;
+    text-decoration: underline; /* sublinhado */
+
+}
+
+
+
+/* Erro */
+.login-error {
+  color: red;
+  font-size: 16px;
+  text-align: center;
+  margin-top: 4px; /* pequeno espaçamento extra */
+}
