@@ -58,7 +58,7 @@ export default function Login() {
       <div className="login-right">
         <div className="login-header">
           <h1>Iniciar Sessão</h1>
-          <p>Insira o seu email e palavra-passe para aceder à sua conta</p>
+          <p>Insira o seu email e palavra-passe para aceder à sua conta.</p>
         </div>
 
         <form onSubmit={handleSubmit} className="login-form">

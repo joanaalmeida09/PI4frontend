@@ -6,6 +6,7 @@ import PacienteLayout from "./components_bars/layout_paciente";
 
 // Páginas de Login
 import Login from "./pages/Login/Login";
+import RecuperarPasse from "./pages/Login/RecuperarPasse";
 
 // Páginas de Backoffice
 import CriarMedico from "./pages/Backoffice/CriarMedico";
@@ -34,6 +35,7 @@ function App() {
 
       {/* Rota para Login */}
       <Route path="/login" element={<Login />} />
+      <Route path="/forgot-password" element={<RecuperarPasse />} />
 
       {/* Rotas de Backoffice com o seu próprio layout */}
       <Route element={<BackofficeLayout />}>
