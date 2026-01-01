@@ -25,7 +25,7 @@ export default function Sidebar() {
           <span>Agenda</span>
         </Link>
 
-        <Link to="/backoffice/medicos" className={location.pathname.includes("/backoffice/medicos") ? "active" : ""}>
+        <Link to="/Backoffice/criar-medico" className={location.pathname.includes("/Backoffice/criar-medico") ? "active" : ""}>
           <FaUserDoctor />
           <span>Médicos</span>
         </Link>
