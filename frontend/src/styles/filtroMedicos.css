@@ -1,0 +1,29 @@
+.filtro-medicos {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  background: white;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+
+.filtro-medicos label {
+  margin-bottom: 4px;
+  color: #374151;
+}
+
+.filtro-medicos select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 13px;
+  background: white;
+}
+.filtro-medicos-dropdown {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 13px;
+  background: white;
+}

@@ -1,5 +1,5 @@
 import Sidebar from "../components_bars/sidebar_gestor";
-import Topbar from "./topbar";
+import Topbar from "./topbar_gestor";
 import "../styles/layout.css";
 import { Outlet } from "react-router-dom";
 

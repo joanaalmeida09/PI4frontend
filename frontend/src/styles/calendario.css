@@ -1,0 +1,79 @@
+.calendario {
+  background: white;
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.calendario-semana {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  color: #6b5a47;
+}
+
+.calendario-grelha {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.dia {
+  border: 1px solid #e6e3df;
+  padding: 8px;
+  cursor: pointer;
+  min-height: 85px;
+  font-size: 13px;
+}
+
+.dia.vazio {
+  background: #e2dacc;
+}
+
+.dia:nth-child(7n) {
+  background: #e2dacc;
+}
+
+.dia-topo {
+  display: flex;
+  justify-content: space-between;
+}
+
+.numero-dia {
+  font-weight: 600;
+}
+
+.dia.hoje .numero-dia {
+  background: #8b6a4f;
+  color: white;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dia.selecionado {
+  outline: 2px solid #8b6a4f;
+}
+
+.etiqueta-consulta {
+  margin-top: 4px;
+  background: #b79a6a;
+  color: white;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  width: fit-content;
+}
+
+.feriado {
+  font-size: 11px;
+  color: #999;
+  margin-top: 6px;
+}
+
+.numero-dia {
+  font-size: 14px;
+}

@@ -12,6 +12,14 @@ import CriarMedico from "./pages/Backoffice/CriarMedico";
 import Pacientes from "./pages/Backoffice/Pacientes";
 import CriarPaciente from "./pages/Backoffice/CriarPaciente";
 import HistoricoDentario from "./pages/Backoffice/HistoricoDentario";
+import AgendaMedico from "./pages/Backoffice/Agenda/AgendaMedico";
+import PlanoDeTratamento from "./pages/Backoffice/PlanoDeTratamento";
+import HistoricoMedico from "./pages/Backoffice/HistoricoMedico";
+import ExamesClinicos from "./pages/Backoffice/ExamesClinicos";
+import HabitosEstiloVida from "./pages/Backoffice/HabitosEstiloVida";
+import HistoricoDeclaracoes from "./pages/Backoffice/HistoricoDeclaracoes";
+import Dependentes from "./pages/Backoffice/Dependentes";
+import NotasObservacoes from "./pages/Backoffice/NotasObservacoes";
 
 // Páginas de Paciente
 import AlterarPassword from "./pages/Paciente/AlterarPassword";
@@ -29,15 +37,47 @@ function App() {
 
       {/* Rotas de Backoffice com o seu próprio layout */}
       <Route element={<BackofficeLayout />}>
-        <Route path="/backoffice/criar-medico" element={<CriarMedico />} />
-        <Route path="/backoffice/pacientes" element={<Pacientes />} />
-        <Route path="/backoffice/pacientes/criar" element={<CriarPaciente />} />
+        <Route path="/Backoffice/criar-medico" element={<CriarMedico />} />
+        <Route path="/Backoffice/pacientes" element={<Pacientes />} />
+        <Route path="/Backoffice/pacientes/criar" element={<CriarPaciente />} />
         <Route
-          path="/backoffice/pacientes/criar/historico-dentario"
+          path="/Backoffice/pacientes/criar/historico-dentario"
           element={<HistoricoDentario />}
         />
+        <Route path="/backoffice/agenda" element={<AgendaMedico />} />
+
         {/* Adicionar outras rotas de backoffice aqui, por exemplo: */}
         {/* <Route path="/backoffice/agenda" element={<Agenda />} /> */}
+        <Route
+          path="/Backoffice/pacientes/criar/plano-tratamento"
+          element={<PlanoDeTratamento />}
+        />
+        <Route
+          path="/Backoffice/pacientes/criar/historico-medico"
+          element={<HistoricoMedico />}
+        />
+        <Route
+          path="/Backoffice/pacientes/criar/exames-clinicos"
+          element={<ExamesClinicos />}
+        />
+        <Route
+          path="/Backoffice/pacientes/criar/habitos"
+          element={<HabitosEstiloVida />}
+        />
+        <Route
+          path="/Backoffice/pacientes/criar/historico-declaracoes"
+          element={<HistoricoDeclaracoes />}
+        />
+        <Route
+          path="/Backoffice/pacientes/criar/dependentes"
+          element={<Dependentes />}
+        />
+        <Route
+          path="/Backoffice/pacientes/criar/notas-observacoes"
+          element={<NotasObservacoes />}
+        />
+        {/* Adicionar outras rotas de Backoffice aqui, por exemplo: */}
+        {/* <Route path="/Backoffice/agenda" element={<Agenda />} /> */}
       </Route>
 
       {/* Rotas de Paciente com o seu próprio layout */}

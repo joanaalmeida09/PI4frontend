@@ -29,7 +29,7 @@ export default function Login() {
 
         // Redireciona conforme role
         if (resposta.id_tipo_utilizadores === 1) {
-          navigate("/termos"); //se for paciente
+          navigate("/paciente/termos"); //se for paciente
         } else {
           navigate("/backoffice/pacientes"); //se for gestor
         }
