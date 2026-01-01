@@ -1,0 +1,57 @@
+.painel-consultas {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.painel-consultas h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.data-consultas {
+  font-size: 13px;
+  color: #777;
+}
+
+.sem-consultas {
+  margin-top: 16px;
+  font-size: 14px;
+  color: #777;
+}
+.consulta-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.estado.confirmada {
+  background: #e6f4ea;
+  color: #2e7d32;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+.painel-consultas {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+}
+
+.consulta-card {
+  background: #f2ede8;
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 12px;
+}
+
+.ver-mais {
+  margin-top: 8px;
+  background: transparent;
+  border: none;
+  color: #8b6a4f;
+  cursor: pointer;
+  font-size: 13px;
+}

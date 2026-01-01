@@ -12,6 +12,7 @@ import CriarMedico from "./pages/Backoffice/CriarMedico";
 import Pacientes from "./pages/Backoffice/Pacientes";
 import CriarPaciente from "./pages/Backoffice/CriarPaciente";
 import HistoricoDentario from "./pages/Backoffice/HistoricoDentario";
+import AgendaMedico from "./pages/Backoffice/Agenda/AgendaMedico";
 
 // Páginas de Paciente
 import AlterarPassword from "./pages/Paciente/AlterarPassword";
@@ -36,6 +37,8 @@ function App() {
           path="/backoffice/pacientes/criar/historico-dentario"
           element={<HistoricoDentario />}
         />
+        <Route path="/backoffice/agenda" element={<AgendaMedico />} />
+
         {/* Adicionar outras rotas de backoffice aqui, por exemplo: */}
         {/* <Route path="/backoffice/agenda" element={<Agenda />} /> */}
       </Route>

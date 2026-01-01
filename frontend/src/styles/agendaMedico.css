@@ -1,0 +1,101 @@
+.agenda-page {
+  padding: 24px;
+}
+
+.agenda-wrapper {
+  background: #faf9f7;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+/* HEADER */
+.agenda-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.agenda-header h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.agenda-mes {
+  font-size: 14px;
+  color: #8b6a4f;
+}
+
+/* AÇÕES HEADER */
+.agenda-acoes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.toggle-vista {
+  display: flex;
+  background: #eee;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.toggle-vista button {
+  border: none;
+  background: transparent;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.toggle-vista .ativo {
+  background: white;
+  font-weight: 600;
+}
+
+/* BOTÃO AGENDAR */
+.btn-agendar {
+  background: #8b6a4f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* GRID PRINCIPAL */
+.agenda-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 32px;
+  align-items: start;
+}
+
+/* CALENDÁRIO */
+.agenda-calendario {
+  min-width: 0;
+}
+
+/* PAINEL DIREITO */
+.agenda-painel {
+  width: 360px;
+}
+/* GARANTIR HEADER CLICÁVEL */
+.agenda-header {
+  position: relative;
+  z-index: 10;
+}
+
+/* GARANTIR BOTÃO CLICÁVEL */
+.btn-agendar {
+  position: relative;
+  z-index: 20;
+  cursor: pointer;
+}
+
+/* EVITAR CALENDÁRIO TAPAR HEADER */
+.agenda-layout {
+  position: relative;
+  z-index: 1;
+}

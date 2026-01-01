@@ -1,0 +1,97 @@
+.calendario {
+  background: white;
+  border-radius: 16px;
+  padding: 12px;
+  max-width: 900px;   /* 🔥 reduz largura */
+}
+
+/* Cabeçalho dos dias da semana */
+.calendario-semana {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  font-weight: 600;
+  font-size: 12px;
+  text-align: center;
+  color: #6b5a47;
+  margin-bottom: 6px;
+}
+
+/* Grelha */
+.calendario-grelha {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+/* DIA */
+.dia {
+  border: 1px solid #e6e3df;
+  min-height: 80px;      /* 🔥 antes estava muito alto */
+  padding: 6px;         /* 🔥 menos padding */
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* Dias vazios */
+.dia.vazio {
+  background: #e2dacc;
+}
+
+/* Domingos */
+.dia:nth-child(7n) {
+  background: #e2dacc;
+}
+
+/* Topo do dia */
+.dia-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.numero-dia {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* Hoje */
+.dia.hoje .numero-dia {
+  background: #8b6a4f;
+  color: white;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+/* Selecionado */
+.dia.selecionado {
+  outline: 2px solid #8b6a4f;
+}
+
+/* Bloqueado */
+.dia.bloqueado {
+  background: #f1f1f1;
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+/* Etiqueta de consulta */
+.etiqueta-consulta {
+  margin-top: 4px;
+  background: #b79a6a;
+  color: white;
+  font-size: 10px;   /* 🔥 menor */
+  padding: 2px 6px;
+  border-radius: 6px;
+  width: fit-content;
+}
+
+/* Feriado */
+.feriado {
+  font-size: 10px;
+  color: #999;
+  margin-top: 4px;
+}

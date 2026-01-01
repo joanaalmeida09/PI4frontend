@@ -1,0 +1,87 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-agendar {
+  background: white;
+  border-radius: 20px;
+  width: 900px;
+  padding: 32px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.btn-criar-paciente {
+  background: #9b7a4c;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.modal-form label {
+  font-weight: 600;
+  margin-top: 16px;
+  display: block;
+}
+
+.modal-form input,
+.modal-form select,
+.modal-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.horas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.modal-form textarea {
+  min-height: 100px;
+  resize: none;
+}
+
+.modal-acoes {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.btn-cancelar {
+  padding: 12px 40px;
+  border-radius: 20px;
+  background: white;
+  border: 1px solid #9b7a4c;
+}
+
+.btn-guardar {
+  padding: 12px 40px;
+  border-radius: 20px;
+  background: #9b7a4c;
+  color: white;
+  border: none;
+}
