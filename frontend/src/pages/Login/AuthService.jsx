@@ -15,6 +15,9 @@ class AuthService {
           id_tipo_utilizadores: res.data.user.id_tipo_utilizadores,
           id_perfis: res.data.user.id_perfis,
           email: email,
+          nome: res.data.user.nome,
+          apelido: res.data.user.apelido,
+          nome_completo: res.data.user.nome_completo,
         };
 
         // Guarda no localStorage

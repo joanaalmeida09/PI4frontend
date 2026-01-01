@@ -1,0 +1,15 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "append_css",
+			"type": "shell",
+			"command": "Add-Content",
+			"args": [
+				"e:\\3Ano\\1Semestre\\Projeto_PI4\\PI4frontend\\frontend\\src\\styles\\criarPaciente.css",
+				"\n.custom-select {\n  width: 100%;\n  padding: 12px 16px;\n  border: 1px solid #EAEAEA;\n  border-radius: 8px;\n  background-color: #FFFFFF;\n  font-size: 14px;\n  color: #422C20;\n  outline: none;\n  transition: border-color 0.2s;\n  appearance: none;\n  -webkit-appearance: none;\n  -moz-appearance: none;\n  cursor: pointer;\n}\n\n.custom-select:focus {\n  border-color: #907041;\n}\n"
+			],
+			"group": "none"
+		}
+	]
+}

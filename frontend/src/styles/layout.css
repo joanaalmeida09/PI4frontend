@@ -135,7 +135,6 @@
 .user {
     display: flex;
     align-items: center;
-    gap: 20px;
 }
 
 .avatar {
@@ -147,4 +146,90 @@
 
 .nome {
     color: #422C20;
+}
+
+.user {
+  position: relative;
+}
+
+.user-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.user-button svg {
+  font-size: 14px;
+}
+
+.rotate {
+  transform: rotate(180deg);
+  transition: 0.2s;
+}
+
+/* DROPDOWN */
+.dropdown {
+  position: absolute;
+  top: 110%;
+  right: 0;
+  width: 260px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+  padding: 12px 0;
+  z-index: 200;
+}
+
+.dropdown-header {
+  padding: 12px 16px;
+  font-weight: 600;
+  border-bottom: 1px solid #eaeaea;
+  color: #422C20;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background: #f5f5f5;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  background: #ddd;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: #eee;
+  margin: 8px 0;
+}
+
+.dropdown-logout {
+  width: 100%;
+  padding: 10px 16px;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  color: #a00;
+}
+
+.dropdown-logout:hover {
+  background: #fbeaea;
 }

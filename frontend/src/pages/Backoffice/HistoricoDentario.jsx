@@ -1,10 +1,183 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import { FaChevronLeft, FaChevronRight, FaChevronDown } from 'react-icons/fa';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { FaChevronLeft, FaChevronRight, FaFilePdf, FaEye } from 'react-icons/fa';
+import { api } from '../../services/api';
+import axios from 'axios';
 import '../../styles/historicoDentario.css';
 
 const HistoricoDentario = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const [idPerfis, setIdPerfis] = useState(null);
+  const [nomePaciente, setNomePaciente] = useState(""); // Estado para o nome do paciente
+  const [loading, setLoading] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [files, setFiles] = useState([]); // Array de objetos { name, url }
+
+  const [formData, setFormData] = useState({
+    motivo_consulta: '',
+    condicoes_pre_existentes: '',
+    tratamentos_anteriores: '',
+    experiencia_anestesia: '',
+    sensibilidade_dor: '',
+    ficheiro_consentimento: '' // URL(s) do ficheiro
+  });
+
+  // Função para obter as iniciais
+  const getInitials = (name) => {
+    if (!name) return '';
+    const names = name.trim().split(' ');
+    if (names.length === 0) return '';
+    if (names.length === 1) return names[0].charAt(0).toUpperCase();
+    return (names[0].charAt(0) + names[names.length - 1].charAt(0)).toUpperCase();
+  };
+
+  useEffect(() => {
+    if (location.state && location.state.id_perfis) {
+      setIdPerfis(location.state.id_perfis);
+      
+      // Definir nome se vier no state
+      if (location.state.nome) {
+        setNomePaciente(location.state.nome);
+      } else {
+        // Se não vier, tentar buscar à API
+        api.get(`/pacientes/${location.state.id_perfis}`)
+           .then(res => {
+             // A resposta pode vir como { paciente: {...} } ou diretamente {...}
+             const paciente = res.data.paciente || res.data;
+             if (paciente && paciente.nome) {
+               setNomePaciente(paciente.nome);
+             }
+           })
+           .catch(err => console.error("Erro ao buscar nome do paciente:", err));
+      }
+      
+      // Se já houver URL do ficheiro, tentar popular o estado 'files'
+      if (formData.ficheiro_consentimento && files.length === 0) {
+        try {
+          const urls = formData.ficheiro_consentimento.split(',');
+          const initialFiles = urls.map(url => {
+            const urlParts = url.split('/');
+            const lastPart = urlParts[urlParts.length - 1];
+            return {
+              name: decodeURIComponent(lastPart) || "Ficheiro",
+              url: url.trim()
+            };
+          });
+          setFiles(initialFiles);
+        } catch (e) {
+          console.error("Erro ao processar ficheiros existentes", e);
+        }
+      }
+    } else {
+      console.warn("Nenhum ID de perfil fornecido.");
+    }
+  }, [location.state, navigate, formData.ficheiro_consentimento]);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleFileUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    setUploading(true);
+
+    const data = new FormData();
+    const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
+    const uploadPreset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
+
+    if (!cloudName || !uploadPreset) {
+      alert("Erro de configuração: Faltam as chaves do Cloudinary no ficheiro .env");
+      setUploading(false);
+      return;
+    }
+
+    data.append("file", file);
+    data.append("upload_preset", uploadPreset);
+    data.append("cloud_name", cloudName);
+
+    try {
+      const res = await axios.post(
+        `https://api.cloudinary.com/v1_1/${cloudName}/auto/upload`,
+        data
+      );
+
+      const newFile = {
+        name: file.name,
+        url: res.data.secure_url
+      };
+
+      setFiles(prev => [...prev, newFile]);
+      
+      // Atualiza o formData imediatamente (opcional, mas bom para manter sincronizado)
+      setFormData(prev => ({
+        ...prev,
+        ficheiro_consentimento: prev.ficheiro_consentimento 
+          ? `${prev.ficheiro_consentimento},${res.data.secure_url}`
+          : res.data.secure_url
+      }));
+
+    } catch (error) {
+      console.error("Erro no upload:", error);
+      alert("Erro ao carregar ficheiro. Verifique as configurações do Cloudinary.");
+    } finally {
+      setUploading(false);
+      // Limpar o input para permitir carregar o mesmo ficheiro novamente se necessário
+      e.target.value = null;
+    }
+  };
+
+  const handleRemoveFile = (indexToRemove) => {
+    setFiles(prev => {
+      const newFiles = prev.filter((_, index) => index !== indexToRemove);
+      // Atualizar formData
+      const newUrls = newFiles.map(f => f.url).join(',');
+      setFormData(f => ({ ...f, ficheiro_consentimento: newUrls }));
+      return newFiles;
+    });
+  };
+
+  const handleNext = async () => {
+    if (!idPerfis) {
+      alert("Erro: ID do paciente não encontrado.");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      // Atualizar o campo com todos os URLs
+      const finalFormData = {
+        ...formData,
+        ficheiro_consentimento: files.map(f => f.url).join(',')
+      };
+
+      await api.post(`/pacientes/${idPerfis}/historico-dentario`, finalFormData);
+      
+      alert("Histórico Dentário criado com sucesso!");
+      
+      navigate('/backoffice/pacientes/criar/plano-tratamento', { 
+        state: { 
+          id_perfis: idPerfis,
+          nome: nomePaciente 
+        } 
+      });
+
+    } catch (error) {
+      console.error("Erro ao guardar histórico dentário:", error);
+      // Mesmo com erro, navega para demonstração (remover em produção se necessário)
+      navigate('/backoffice/pacientes/criar/plano-tratamento', { 
+        state: { 
+          id_perfis: idPerfis,
+          nome: nomePaciente 
+        } 
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="hd-container">
@@ -19,7 +192,9 @@ const HistoricoDentario = () => {
       <div className="hd-form-card">
         {/* Header do Card com Avatar e Tabs */}
         <div className="hd-card-header">
-          <div className="hd-avatar-placeholder"></div>
+          <div className="hd-avatar-placeholder">
+            {getInitials(nomePaciente)}
+          </div>
           <div className="hd-tabs-container">
             <div className="hd-tab">Histórico Dentário</div>
             <div className="hd-passos-info">
@@ -28,8 +203,8 @@ const HistoricoDentario = () => {
                 <button type="button" className="hd-btn-anterior" onClick={() => navigate('/backoffice/pacientes/criar')}>
                   <FaChevronLeft style={{ marginRight: '8px' }} /> Anterior
                 </button>
-                <button type="button" className="hd-btn-proximo">
-                  Próximo <FaChevronRight style={{ marginLeft: '8px' }} />
+                <button type="button" className="hd-btn-proximo" onClick={handleNext} disabled={loading}>
+                  {loading ? "A guardar..." : "Próximo"} <FaChevronRight style={{ marginLeft: '8px' }} />
                 </button>
               </div>
             </div>
@@ -37,38 +212,132 @@ const HistoricoDentario = () => {
         </div>
 
         {/* Formulário */}
-        <form className="hd-form">
+        <form className="hd-form" onSubmit={(e) => e.preventDefault()}>
           <div className="hd-form-grid-full">
             <div className="hd-form-group">
               <label>Motivo da primeira consulta</label>
-              <input type="text" placeholder="Escreva algo aqui..." />
+              <input 
+                type="text" 
+                name="motivo_consulta"
+                value={formData.motivo_consulta}
+                onChange={handleChange}
+                placeholder="Escreva algo aqui..." 
+              />
             </div>
 
             <div className="hd-form-group">
               <label>Condições pré-existente</label>
-              <input type="text" placeholder="Escreva algo aqui..." />
+              <input 
+                type="text" 
+                name="condicoes_pre_existentes"
+                value={formData.condicoes_pre_existentes}
+                onChange={handleChange}
+                placeholder="Escreva algo aqui..." 
+              />
             </div>
 
             <div className="hd-form-group">
               <label>Tratamentos anteriores</label>
-              <input type="text" placeholder="Escreva algo aqui..." />
+              <input 
+                type="text" 
+                name="tratamentos_anteriores"
+                value={formData.tratamentos_anteriores}
+                onChange={handleChange}
+                placeholder="Escreva algo aqui..." 
+              />
             </div>
 
             <div className="hd-form-group">
-              <div className="hd-file-upload-wrapper">
-                <span>Anexar ficheiro de consentimento (PDF até 10 MB)</span>
-                <button type="button" className="hd-btn-procurar">Procurar ficheiro</button>
+              <label style={{ marginBottom: '8px' }}></label>
+              
+              {/* Área de Upload - Sempre visível para adicionar mais */}
+              <div className="hd-file-upload-wrapper" style={{ marginBottom: files.length > 0 ? '15px' : '0' }}>
+                <FaFilePdf size={40} color="#D0D4D9" />
+                <span>
+                  {files.length > 0 ? "Adicionar outro ficheiro" : "Anexar ficheiro de consentimento (PDF até 10 MB)"}
+                </span>
+                <label htmlFor="file-upload" className="hd-btn-procurar">
+                  {uploading ? "A carregar..." : "Escolher ficheiro"}
+                </label>
+                <input 
+                  id="file-upload" 
+                  type="file" 
+                  accept=".pdf, .doc, .docx, image/*" 
+                  onChange={handleFileUpload} 
+                  style={{ display: 'none' }} 
+                />
               </div>
+
+              {/* Lista de Ficheiros Carregados */}
+              {files.length > 0 && (
+                <div className="hd-files-list">
+                  {files.map((file, index) => (
+                    <div key={index} className="hd-file-preview" style={{ marginTop: '10px' }}>
+                      <div className="hd-file-info">
+                        <div className="hd-file-icon-wrapper">
+                          <FaFilePdf size={20} />
+                        </div>
+                        <div className="hd-file-details">
+                          <span className="hd-file-name">{file.name}</span>
+                          <span className="hd-file-status">
+                            <span style={{width: '6px', height: '6px', borderRadius: '50%', background: '#27AE60'}}></span>
+                            Carregado com sucesso
+                          </span>
+                        </div>
+                      </div>
+                      <div className="hd-file-actions">
+                        <a 
+                          href={file.url} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="btn-ver-documento"
+                        >
+                          <FaEye /> Ver
+                        </a>
+
+                        <a 
+                          href={file.url.replace('/upload/', '/upload/fl_attachment/')} 
+                          className="btn-ver-documento"
+                          style={{ marginLeft: '5px' }}
+                          download
+                        >
+                          <FaFilePdf /> Descarregar
+                        </a>
+
+                        <button 
+                          type="button"
+                          onClick={() => handleRemoveFile(index)}
+                          className="btn-remover-documento"
+                        >
+                          Remover
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div className="hd-form-group">
               <label>Experiência com anestesias</label>
-              <input type="text" placeholder="Escreva algo aqui..." />
+              <input 
+                type="text" 
+                name="experiencia_anestesia"
+                value={formData.experiencia_anestesia}
+                onChange={handleChange}
+                placeholder="Escreva algo aqui..." 
+              />
             </div>
 
             <div className="hd-form-group">
               <label>Sensibilidade ou dor</label>
-              <input type="text" placeholder="Escreva algo aqui..." />
+              <input 
+                type="text" 
+                name="sensibilidade_dor"
+                value={formData.sensibilidade_dor}
+                onChange={handleChange}
+                placeholder="Escreva algo aqui..." 
+              />
             </div>
           </div>
         </form>
