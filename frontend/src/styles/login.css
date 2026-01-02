@@ -9,9 +9,31 @@
   flex: 1.5;
   background: linear-gradient(to right, #907041, #a68a68);
   display: flex;
-  justify-content: center; /* centra horizontalmente */
-  align-items: center;     /* centra verticalmente */
+  justify-content: center; /* centra horizontalmente a imagem */
+  align-items: center;     /* centra verticalmente a imagem */
+  position: relative;      /* permite posicionar botão relativo a este container */
+  padding: 20px;
 }
+
+.login-back {
+  position: fixed;    /* fixo na página */
+  top: 0;             /* colado ao topo */
+  left: 0;            /* colado à esquerda */
+  margin: 10px; 
+      margin-top: 24px;      
+    margin-left: 48px;      
+
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  text-decoration: underline;
+  z-index: 1000;      /* garante que fica acima de tudo */
+}
+
+
+
 
 .login-left-img {
   width: 400px;  /* aumenta o tamanho da imagem */
@@ -45,7 +67,9 @@
 }
 
 .login-header p {
-  margin-top: 14px;
+  margin-top: 20px;
+    margin-bottom: 5px;
+
   font-size: 18px;
   color: #000;
   line-height: 1.5;
