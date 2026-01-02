@@ -1,0 +1,74 @@
+.calendario-semanal {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 700px; /* 🔥 altura fixa como no Figma */
+}
+
+/* =======================
+   CABEÇALHO FIXO
+======================= */
+.cabecalho {
+  display: grid;
+  grid-template-columns: 80px repeat(5, 1fr);
+  background: #f6f4f1;
+  border-bottom: 1px solid #e0dcd6;
+  font-weight: 600;
+}
+
+.col-hora,
+.col-dia {
+  padding: 12px;
+  text-align: center;
+  font-size: 13px;
+  color: #6b5a47;
+}
+
+/* =======================
+   CORPO COM SCROLL
+======================= */
+.corpo-scroll {
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* =======================
+   LINHAS
+======================= */
+.linha-hora {
+  display: grid;
+  grid-template-columns: 80px repeat(5, 1fr);
+  min-height: 44px;
+  border-bottom: 1px solid #eee;
+}
+
+.hora {
+  padding: 8px;
+  font-size: 12px;
+  color: #6b5a47;
+  text-align: center;
+  background: #faf9f7;
+  border-right: 1px solid #eee;
+}
+
+.celula {
+  border-right: 1px solid #eee;
+  position: relative;
+}
+
+/* =======================
+   CONSULTAS
+======================= */
+.consulta-bloco {
+  position: absolute;
+  inset: 4px;
+  background: #b79a6a;
+  color: #fff;
+  border-radius: 6px;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -1,66 +1,78 @@
+import "../../styles/calendarioSemanal.css";
+
+
 export default function CalendarioSemanal({
   dataSelecionada,
-  consultas,
-  medicoSelecionado,
+  consultas = [],
 }) {
-  const inicioSemana = new Date(dataSelecionada)
-  inicioSemana.setDate(
-    inicioSemana.getDate() - inicioSemana.getDay() + 1
-  )
+  /* SEG → SEX */
+  const inicioSemana = new Date(dataSelecionada);
+  const diaSemana = inicioSemana.getDay() || 7;
+  inicioSemana.setDate(inicioSemana.getDate() - diaSemana + 1);
 
   const diasSemana = Array.from({ length: 5 }, (_, i) => {
-    const dia = new Date(inicioSemana)
-    dia.setDate(inicioSemana.getDate() + i)
-    return dia
-  })
+    const d = new Date(inicioSemana);
+    d.setDate(inicioSemana.getDate() + i);
+    return d;
+  });
 
-  const horas = [
-    '09:00','09:30','10:00','10:30',
-    '11:00','11:30','12:00','12:30',
-    '14:00','14:30','15:00','15:30',
-    '16:00','16:30','17:00',
-  ]
+  /* 09:30 → 19:30 (15 em 15 min) */
+  const horas = [];
+  let h = 9;
+  let m = 30;
+
+  while (h < 19 || (h === 19 && m <= 30)) {
+    horas.push(
+      `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`
+    );
+    m += 15;
+    if (m === 60) {
+      h++;
+      m = 0;
+    }
+  }
 
   return (
     <div className="calendario-semanal">
-      <div className="linha-cabecalho">
-        <div>Horas</div>
-        {diasSemana.map(dia => (
-          <div key={dia}>
-            {dia.toLocaleDateString('pt-PT', {
-              weekday: 'long',
-              day: 'numeric',
+
+      <div className="cabecalho">
+        <div className="col-hora">Hora</div>
+        {diasSemana.map((dia) => (
+          <div key={dia.toISOString()} className="col-dia">
+            {dia.toLocaleDateString("pt-PT", {
+              weekday: "short",
+              day: "numeric",
             })}
           </div>
         ))}
       </div>
 
-      {horas.map(hora => (
-        <div key={hora} className="linha-hora">
-          <div className="hora">{hora}</div>
+      <div className="corpo-scroll">
+        {horas.map((hora) => (
+          <div key={hora} className="linha-hora">
+            <div className="hora">{hora}</div>
 
-          {diasSemana.map(dia => {
-            const dataISO = dia.toISOString().split('T')[0]
+            {diasSemana.map((dia) => {
+              const dataISO = dia.toISOString().split("T")[0];
+              const consulta = consultas.find(
+                (c) =>
+                  c.data === dataISO &&
+                  c.horario_inicio === hora
+              );
 
-            const consulta = consultas.find(c =>
-              c.date === dataISO &&
-              c.time === hora &&
-              (medicoSelecionado === 'all' ||
-                c.doctorId === medicoSelecionado)
-            )
-
-            return (
-              <div key={dataISO + hora} className="celula">
-                {consulta && (
-                  <div className="consulta-semanal">
-                    {consulta.doctorName}
-                  </div>
-                )}
-              </div>
-            )
-          })}
-        </div>
-      ))}
+              return (
+                <div key={dataISO + hora} className="celula">
+                  {consulta && (
+                    <div className="consulta-bloco">
+                      Consulta
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
     </div>
-  )
+  );
 }
