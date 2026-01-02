@@ -1,0 +1,40 @@
+.notificacoes-container {
+  padding: 30px;
+  color: #000; /* texto por defeito a preto */
+}
+
+.lista-notificacoes {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.notificacao-card {
+  background-color: #fff;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  color: #000; /* garante texto preto dentro do card */
+}
+
+.notificacao-card h3,
+.notificacao-card p {
+  color: #000;
+}
+
+.tipo-notificacao {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: #907041;
+  color: #000; /* texto a preto como pediste */
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.sem-notificacoes {
+  font-style: italic;
+  color: #000; /* também a preto */
+}

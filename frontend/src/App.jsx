@@ -9,6 +9,9 @@ import Login from "./pages/Login/Login";
 import RecuperarPasse from "./pages/Login/RecuperarPasse";
 
 // Página não encontrada
+import Notificacoes from "./pages/Notificações/Notificacoes";
+
+// Página não encontrada
 import NotFound from "./pages/Login/NotFound";
 
 // Páginas de Backoffice
@@ -93,8 +96,12 @@ function App() {
         />
         <Route path="/paciente/consultas" element={<SobreConsultas />} />
         <Route path="/paciente/termos" element={<TermosCondicoesPaciente />} />
+                <Route path="/paciente/notificacoes" element={<Notificacoes />} />
+
         {/* Adicionar outras rotas de paciente aqui */}
       </Route>
+
+<Route path="/notificacoes" element={<Notificacoes />} />
 
         {/* Página não encontrada - erro 404*/}
 
