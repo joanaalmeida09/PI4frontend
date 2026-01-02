@@ -1,0 +1,129 @@
+/* Estrutura geral da página */
+.recuppasse-page {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+/* Lado esquerdo com logo e gradiente */
+.recuppasse-left {
+  flex: 1.5;
+  background: linear-gradient(to right, #907041, #a68a68);
+  display: flex;
+  justify-content: center; /* centra horizontalmente */
+  align-items: center;     /* centra verticalmente */
+}
+
+.recuppasse-left-img {
+  width: 400px;  
+  max-width: 80%; 
+  height: auto;
+}
+
+/* Lado direito (flex restante) */
+.recuppasse-right {
+  flex: 2.5;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Cabeçalho acima do formulário */
+.recuppasse-header {
+  width: 520px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.recuppasse-header h1 {
+  margin: 0;
+  font-size: 40px;
+  color: #000;
+  font-weight: 600;
+}
+
+.recuppasse-header p {
+  margin-top: 24px;
+    margin-bottom: 4px;
+
+  font-size: 18px;
+  color: #000;
+  line-height: 1.5;
+}
+
+/* Formulário */
+.recuppasse-form {
+  width: 520px;
+  
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Labels acima dos inputs */
+.recuppasse-form label {
+  font-size: 16px;
+  font-weight: 500;
+  color: #000;
+}
+
+/* Inputs com fundo branco, borda cinzenta e texto preto */
+.recuppasse-form input {
+  padding: 20px;
+  font-size: 18px;
+  border-radius: 8px;
+  border: 1px solid #999;
+  background-color: #fff; 
+  color: #000;
+}
+
+/* Botão principal */
+.recuppasse-form button[type="submit"] {
+  padding: 20px;
+  font-size: 18px;
+  background-color: #907041;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.recuppasse-form button[type="submit"]:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Botão voltar alinhado ao formulário */
+.recuppasse-back {
+  background: none;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  font-size: 16px;
+  text-decoration: underline;
+  margin-top: 20px;
+    margin-left: 10px;
+
+  width: 520px;        /* mesma largura do formulário */
+  text-align: left;    /* garante que fique à esquerda */
+  padding: 0;
+}
+
+
+
+/* Erro */
+.recuppasse-error {
+  color: red;
+  font-size: 16px;
+  margin-top: 4px;
+}
+
+/* Sucesso */
+.recuppasse-success {
+  color: green;
+  font-size: 16px;
+  margin-top: 4px;
+}

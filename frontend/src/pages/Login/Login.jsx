@@ -2,8 +2,6 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import AuthService from "./AuthService";
 import "../../styles/login.css";
-
-// importa a imagem do assets
 import Logo from "../../assets/LogoCliniMolelosBranco.png";
 
 export default function Login() {
@@ -23,15 +21,13 @@ export default function Login() {
       const resposta = await AuthService.login(email, palavra_passe);
 
       if (resposta) {
-        // Guarda token e dados do utilizador
         localStorage.setItem("token", resposta.token);
         localStorage.setItem("utilizador", JSON.stringify(resposta));
 
-        // Redireciona conforme role
         if (resposta.id_tipo_utilizadores === 1) {
-          navigate("/paciente/termos"); //se for paciente
+          navigate("/paciente/termos");
         } else {
-          navigate("/backoffice/pacientes"); //se for gestor
+          navigate("/backoffice/pacientes");
         }
       } else {
         setErro("Email ou palavra-passe inválidos.");
@@ -49,6 +45,14 @@ export default function Login() {
 
   return (
     <div className="login-page">
+      {/* Botão de voltar fixo no canto superior esquerdo */}
+      <button
+        className="login-back"
+        onClick={() => navigate("/webpage")}
+      >
+        ⭠ Voltar à webpage
+      </button>
+
       {/* Lado esquerdo com gradiente */}
       <div className="login-left">
         <img src={Logo} alt="Logo" className="login-left-img" />
@@ -62,7 +66,7 @@ export default function Login() {
         </div>
 
         <form onSubmit={handleSubmit} className="login-form">
-          <label>Email</label>
+          <label><strong>Email</strong></label>
           <input
             type="email"
             placeholder="Insira o seu email"
@@ -71,7 +75,7 @@ export default function Login() {
             required
           />
 
-          <label>Palavra-passe</label>
+          <label><strong>Palavra-passe</strong></label>
           <input
             type="password"
             placeholder="Insira a sua palavra-passe"
