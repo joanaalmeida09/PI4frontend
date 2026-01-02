@@ -8,6 +8,9 @@ import PacienteLayout from "./components_bars/layout_paciente";
 import Login from "./pages/Login/Login";
 import RecuperarPasse from "./pages/Login/RecuperarPasse";
 
+// Página não encontrada
+import NotFound from "./pages/Login/NotFound";
+
 // Páginas de Backoffice
 import CriarMedico from "./pages/Backoffice/CriarMedico";
 import Pacientes from "./pages/Backoffice/Pacientes";
@@ -93,15 +96,10 @@ function App() {
         {/* Adicionar outras rotas de paciente aqui */}
       </Route>
 
-      {/* Rota para páginas não encontradas */}
-      <Route
-        path="*"
-        element={
-          <div>
-            <h1>404 - Página Não Encontrada</h1>
-          </div>
-        }
-      />
+        {/* Página não encontrada - erro 404*/}
+
+<Route path="*" element={<NotFound />} />
+
     </Routes>
   );
 }
