@@ -36,7 +36,7 @@ export default function Sidebar() {
         </Link>
 
 
-        <Link to="/backoffice/rgpd" className={location.pathname.includes("/backoffice/rgpd") ? "active" : ""}>
+        <Link to="/backoffice/Consentimentos" className={location.pathname.includes("/backoffice/Consentimentos") ? "active" : ""}>
           <FaShieldAlt />
           <span>Consentimentos (RGPD)</span>
         </Link>

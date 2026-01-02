@@ -20,6 +20,7 @@ import HabitosEstiloVida from "./pages/Backoffice/HabitosEstiloVida";
 import HistoricoDeclaracoes from "./pages/Backoffice/HistoricoDeclaracoes";
 import Dependentes from "./pages/Backoffice/Dependentes";
 import NotasObservacoes from "./pages/Backoffice/NotasObservacoes";
+import Consentimentos from "./pages/Backoffice/Consentimentos";
 
 // Páginas de Paciente
 import AlterarPassword from "./pages/Paciente/AlterarPassword";
@@ -45,6 +46,7 @@ function App() {
           element={<HistoricoDentario />}
         />
         <Route path="/backoffice/agenda" element={<AgendaMedico />} />
+         <Route path="/Backoffice/Consentimentos" element={<Consentimentos />} />
 
         {/* Adicionar outras rotas de backoffice aqui, por exemplo: */}
         {/* <Route path="/backoffice/agenda" element={<Agenda />} /> */}
