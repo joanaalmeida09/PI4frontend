@@ -18,7 +18,6 @@ const Consentimentos = () => {
     const fetchConsentimentos = async () => {
       try {
         const response = await api.get('/consentimentos');
-      
 
         setConsentimentos(Array.isArray(response.data) ? response.data : []);
 
@@ -32,6 +31,13 @@ const Consentimentos = () => {
     fetchConsentimentos();
   }, []);
 
+  //verificaçao das chaves vindas da base de dados
+  useEffect(() => {
+    if (consentimentos.length > 0) {
+      console.log('PRIMEIRO ITEM:', consentimentos[0]);
+      console.log('CHAVES:', Object.keys(consentimentos[0]));
+    }
+  }, [consentimentos]);
 
 
   // Fechar menu ao clicar fora (opcional, mas recomendado)
@@ -72,7 +78,7 @@ const Consentimentos = () => {
       {/* Header da página */}
       <div className="pacientes-header">
         <h1>Consentimentos (RGPD)</h1>
-       
+
       </div>
 
       {/* Cabeçalho da lista de pacientes */}
@@ -97,10 +103,10 @@ const Consentimentos = () => {
                 <div key={paciente.id_perfis} className="paciente-item">
                   <div className="paciente-info">
                     <div className="paciente-avatar">
-                      {getInitials(paciente.Perfi?.nome)}
+                      {getInitials(paciente.perfil?.nome)}
                     </div>
                     <span className="paciente-nome">
-                      {paciente.Perfi?.nome || 'Sem nome'}
+                      {paciente.perfil?.nome || 'Sem nome'}
                     </span>
                   </div>
 
@@ -111,8 +117,9 @@ const Consentimentos = () => {
 
                     {openMenuId === paciente.id_perfis && (
                       <div className="dropdown-menu">
-                        <button className="dropdown-item">Ver perfil</button>
-                        <button className="dropdown-item">Eliminar perfil</button>
+                        <button className="dropdown-item">Ver documento</button>
+                        <button className="dropdown-item">Carregar Ficheiro Assinado</button>
+                        <button className="dropdown-item">Download Modelo</button>
                       </div>
                     )}
                   </div>
