@@ -1,12 +1,37 @@
-import React, { useState, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useRef, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { FaChevronLeft, FaChevronRight, FaCloudUploadAlt, FaFilePdf, FaCheckCircle, FaTrash } from 'react-icons/fa';
 import '../../styles/planoDeTratamento.css';
 
 const PlanoDeTratamento = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const fileInputRef = useRef(null);
   const [treatmentPlans, setTreatmentPlans] = useState([]);
+  
+  const [idPerfis, setIdPerfis] = useState(null);
+  const [nomePaciente, setNomePaciente] = useState("");
+
+  useEffect(() => {
+    let id = location.state?.id_perfis;
+    let nome = location.state?.nome;
+
+    if (!id) {
+      const storedData = localStorage.getItem('paciente_wizard_data');
+      if (storedData) {
+        const parsed = JSON.parse(storedData);
+        id = parsed.id_perfis;
+        nome = parsed.nome;
+      }
+    }
+
+    if (id) {
+      setIdPerfis(id);
+      setNomePaciente(nome || "");
+    } else {
+      console.warn("Nenhum ID de perfil fornecido em PlanoDeTratamento.");
+    }
+  }, [location.state]);
 
   // Função para simular o clique no input de ficheiro
   const handleAttachClick = () => {
@@ -34,6 +59,16 @@ const PlanoDeTratamento = () => {
     setTreatmentPlans(treatmentPlans.filter(plan => plan.id !== id));
   };
 
+  const handleNext = () => {
+    alert("Plano de Tratamento guardado com sucesso!");
+    navigate('/backoffice/pacientes/criar/historico-medico', { 
+      state: { 
+        id_perfis: idPerfis,
+        nome: nomePaciente 
+      } 
+    });
+  };
+
   return (
     <div className="pt-container">
       {/* Banner Superior */}
@@ -53,10 +88,7 @@ const PlanoDeTratamento = () => {
             <div className="pt-passos-info">
               <span>passos 3/9</span>
               <div className="pt-buttons-group">
-                <button type="button" className="pt-btn-anterior" onClick={() => navigate('/backoffice/pacientes/criar/historico-dentario')}>
-                  <FaChevronLeft style={{ marginRight: '8px' }} /> Anterior
-                </button>
-                <button type="button" className="pt-btn-proximo" onClick={() => navigate('/backoffice/pacientes/criar/historico-medico')}>
+                <button type="button" className="pt-btn-proximo" onClick={handleNext}>
                   Próximo <FaChevronRight style={{ marginLeft: '8px' }} />
                 </button>
               </div>
@@ -75,40 +107,69 @@ const PlanoDeTratamento = () => {
             accept=".pdf,.jpg,.jpeg,.png"
           />
 
-          {treatmentPlans.length > 0 && (
-            <div className="pt-header-actions">
-              <button className="pt-btn-anexar" onClick={handleAttachClick}>
-                Anexar Plano de Tratamento
-              </button>
-            </div>
-          )}
+          {/* Área de Upload estilo HistoricoDentario */}
+          <div className="pt-file-upload-wrapper" style={{ 
+              border: '2px dashed #ccc', 
+              borderRadius: '8px', 
+              padding: '30px', 
+              textAlign: 'center',
+              marginBottom: treatmentPlans.length > 0 ? '20px' : '0',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: '15px',
+              backgroundColor: '#fafafa'
+           }}>
+                <FaCloudUploadAlt size={50} color="#D0D4D9" />
+                <span style={{ color: '#666', fontSize: '16px' }}>
+                  {treatmentPlans.length > 0 ? "Adicionar outro plano" : "Anexar Plano de Tratamento (PDF ou Imagem)"}
+                </span>
+                <button type="button" onClick={handleAttachClick} className="pt-btn-anexar" style={{ marginTop: '10px' }}>
+                  Escolher ficheiro
+                </button>
+           </div>
 
-          {treatmentPlans.length === 0 ? (
-            <div className="pt-empty-state">
-              <button className="pt-btn-anexar" onClick={handleAttachClick} style={{ marginBottom: '20px' }}>
-                Anexar Plano de Tratamento
-              </button>
-              <p>Sem registo de plano de tratamento</p>
-            </div>
-          ) : (
+          {/* Lista de Planos */}
+          {treatmentPlans.length > 0 && (
             <div className="pt-plans-list">
               {treatmentPlans.map((plan) => (
-                <div key={plan.id} className="pt-plan-item">
-                  <h3 className="pt-plan-title">{plan.nome}</h3>
-                  <div className="pt-file-info">
-                    <FaFilePdf className="pt-file-icon" />
-                    <div className="pt-file-details">
-                      <span className="pt-file-name">{plan.fileName}</span>
-                      <div className="pt-file-meta">
+                <div key={plan.id} className="pt-plan-item" style={{ 
+                    display: 'flex', 
+                    alignItems: 'center', 
+                    justifyContent: 'space-between',
+                    padding: '15px',
+                    border: '1px solid #eee',
+                    borderRadius: '8px',
+                    marginTop: '10px',
+                    backgroundColor: '#fff',
+                    boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
+                }}>
+                  <div className="pt-file-info" style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+                    <div className="pt-file-icon-wrapper" style={{ 
+                        width: '40px', 
+                        height: '40px', 
+                        borderRadius: '50%', 
+                        backgroundColor: '#f0f2f5',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center'
+                    }}>
+                        <FaFilePdf size={20} color="#e74c3c" />
+                    </div>
+                    <div className="pt-file-details" style={{ display: 'flex', flexDirection: 'column' }}>
+                      <span className="pt-file-name" style={{ fontWeight: '500', color: '#333' }}>{plan.fileName}</span>
+                      <div className="pt-file-meta" style={{ fontSize: '12px', color: '#888', display: 'flex', alignItems: 'center', gap: '10px' }}>
                         <span>{plan.fileSize}</span>
-                        <span className="pt-status-concluido">
-                          <FaCheckCircle /> {plan.status}
+                        <span className="pt-status-concluido" style={{ color: '#27ae60', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                          <FaCheckCircle size={10} /> {plan.status}
                         </span>
                       </div>
                     </div>
-                    <div className="pt-actions">
-                      <FaTrash onClick={() => handleDelete(plan.id)} style={{ cursor: 'pointer' }} />
-                    </div>
+                  </div>
+                  <div className="pt-actions">
+                    <button onClick={() => handleDelete(plan.id)} style={{ border: 'none', background: 'none', cursor: 'pointer', color: '#e74c3c', padding: '5px' }}>
+                        <FaTrash size={16} />
+                    </button>
                   </div>
                 </div>
               ))}

@@ -6,6 +6,11 @@ import '../../styles/historicoDeclaracoes.css';
 const HistoricoDeclaracoes = () => {
   const navigate = useNavigate();
 
+  const handleNext = () => {
+    alert("Histórico e Declarações guardados com sucesso!");
+    navigate('/backoffice/pacientes/criar/dependentes');
+  };
+
   return (
     <div className="hd-container">
       {/* Banner Superior */}
@@ -25,10 +30,7 @@ const HistoricoDeclaracoes = () => {
             <div className="hd-passos-info">
               <span>passos 7/9</span>
               <div className="hd-buttons-group">
-                <button type="button" className="hd-btn-anterior" onClick={() => navigate('/backoffice/pacientes/criar/habitos')}>
-                  <FaChevronLeft style={{ marginRight: '8px' }} /> Anterior
-                </button>
-                <button type="button" className="hd-btn-proximo" onClick={() => navigate('/backoffice/pacientes/criar/dependentes')}>
+                <button type="button" className="hd-btn-proximo" onClick={handleNext}>
                   Próximo <FaChevronRight style={{ marginLeft: '8px' }} />
                 </button>
               </div>

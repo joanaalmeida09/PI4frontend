@@ -11,22 +11,36 @@ const Pacientes = () => {
   
   // Paginação
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 8;
+  const itemsPerPage = 6;
+
+  const fetchPacientes = async () => {
+    try {
+      const response = await api.get('/pacientes');
+      // Ordenar por ID decrescente (mais recente primeiro)
+      const listaOrdenada = (response.data.pacientes || []).sort((a, b) => b.id_perfis - a.id_perfis);
+      setPacientes(listaOrdenada);
+    } catch (error) {
+      console.error("Erro ao buscar pacientes:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
-    const fetchPacientes = async () => {
-      try {
-        const response = await api.get('/pacientes');
-        setPacientes(response.data.pacientes || []);
-      } catch (error) {
-        console.error("Erro ao buscar pacientes:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
     fetchPacientes();
   }, []);
+
+  const handleDelete = async (id) => {
+    if (window.confirm("Tem a certeza que deseja eliminar este paciente?")) {
+      try {
+        await api.delete(`/pacientes/${id}`);
+        fetchPacientes(); // Refresh list
+      } catch (error) {
+        console.error("Erro ao eliminar paciente:", error);
+        alert("Erro ao eliminar paciente.");
+      }
+    }
+  };
 
   // Fechar menu ao clicar fora (opcional, mas recomendado)
   useEffect(() => {
@@ -105,7 +119,7 @@ const Pacientes = () => {
                     {openMenuId === paciente.id_perfis && (
                       <div className="dropdown-menu">
                         <button className="dropdown-item">Ver perfil</button>
-                        <button className="dropdown-item">Eliminar perfil</button>
+                        <button className="dropdown-item" onClick={() => handleDelete(paciente.id_perfis)}>Eliminar perfil</button>
                       </div>
                     )}
                   </div>

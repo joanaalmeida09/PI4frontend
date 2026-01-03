@@ -152,11 +152,17 @@ const CriarPaciente = () => {
       }
 
       if (idParaAvancar) {
+        // Guardar dados no localStorage para persistência entre passos
+        localStorage.setItem('paciente_wizard_data', JSON.stringify({
+          id_perfis: idParaAvancar,
+          nome: formData.nome
+        }));
+
         if (!idPerfis) alert("Paciente criado com sucesso!");
         navigate('/backoffice/pacientes/criar/historico-dentario', { 
           state: { 
             id_perfis: idParaAvancar,
-            nome: formData.nome // Passar o nome para a próxima página
+            nome: formData.nome 
           } 
         });
       } else {

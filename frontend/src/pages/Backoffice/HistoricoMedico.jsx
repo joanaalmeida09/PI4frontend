@@ -1,10 +1,45 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import '../../styles/historicoMedico.css';
 
 const HistoricoMedico = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  
+  const [idPerfis, setIdPerfis] = useState(null);
+  const [nomePaciente, setNomePaciente] = useState("");
+
+  useEffect(() => {
+    let id = location.state?.id_perfis;
+    let nome = location.state?.nome;
+
+    if (!id) {
+      const storedData = localStorage.getItem('paciente_wizard_data');
+      if (storedData) {
+        const parsed = JSON.parse(storedData);
+        id = parsed.id_perfis;
+        nome = parsed.nome;
+      }
+    }
+
+    if (id) {
+      setIdPerfis(id);
+      setNomePaciente(nome || "");
+    } else {
+      console.warn("Nenhum ID de perfil fornecido em HistoricoMedico.");
+    }
+  }, [location.state]);
+
+  const handleNext = () => {
+    alert("Histórico Médico guardado com sucesso!");
+    navigate('/backoffice/pacientes/criar/exames-clinicos', { 
+      state: { 
+        id_perfis: idPerfis,
+        nome: nomePaciente 
+      } 
+    });
+  };
 
   return (
     <div className="hm-container">
@@ -25,10 +60,7 @@ const HistoricoMedico = () => {
             <div className="hm-passos-info">
               <span>passos 4/9</span>
               <div className="hm-buttons-group">
-                <button type="button" className="hm-btn-anterior" onClick={() => navigate('/backoffice/pacientes/criar/plano-tratamento')}>
-                  <FaChevronLeft style={{ marginRight: '8px' }} /> Anterior
-                </button>
-                <button type="button" className="hm-btn-proximo" onClick={() => navigate('/backoffice/pacientes/criar/exames-clinicos')}>
+                <button type="button" className="hm-btn-proximo" onClick={handleNext}>
                   Próximo <FaChevronRight style={{ marginLeft: '8px' }} />
                 </button>
               </div>

@@ -96,6 +96,14 @@
   top: -80px;
   left: 25px;
   box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+
+  /* Centralizar texto (iniciais) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: bold;
+  color: #422C20;
 }
 
 .no-tabs-container {
@@ -164,17 +172,45 @@
   background: #907041;
 }
 
-/* Empty State Styling */
-.no-empty-state {
+/* Notes Display Area */
+.no-notes-display {
   flex: 1;
   border: 1px solid #E0E0E0;
   border-radius: 8px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end; /* Push content to bottom */
   margin-top: 10px;
+  margin-bottom: 20px;
   background-color: #FFFFFF;
   padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 300px;
+}
+
+.no-note-line {
+  font-size: 14px;
+  color: #333;
+  line-height: 1.5;
+  margin: 0;
+  padding: 8px 12px;
+  background-color: #F9F9F9;
+  border-radius: 6px;
+  border-left: 3px solid #A68A68;
+}
+
+.no-empty-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #999;
+  font-style: italic;
+}
+
+/* Input Area */
+.no-input-area {
+  margin-bottom: 10px;
 }
 
 .no-input-container {
@@ -206,10 +242,23 @@
   font-weight: 600;
 }
 
+.no-send-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
 .no-send-icon {
   font-size: 20px;
   color: #422C20;
-  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.no-send-btn:hover .no-send-icon {
+  color: #907041;
 }
 
 /* Modal Styles */

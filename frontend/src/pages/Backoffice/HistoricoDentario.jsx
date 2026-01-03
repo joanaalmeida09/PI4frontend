@@ -15,12 +15,12 @@ const HistoricoDentario = () => {
   const [files, setFiles] = useState([]); // Array de objetos { name, url }
 
   const [formData, setFormData] = useState({
-    motivo_consulta: '',
-    condicoes_pre_existentes: '',
-    tratamentos_anteriores: '',
-    experiencia_anestesia: '',
-    sensibilidade_dor: '',
-    ficheiro_consentimento: '' // URL(s) do ficheiro
+    mot_consulta: '',
+    cond_preexistentes: '',
+    trat_ant: '',
+    exp_anestesia: '',
+    sensibilidade: '',
+    ficheiro_consentimento_url: '' // URL(s) do ficheiro
   });
 
   // Função para obter as iniciais
@@ -33,29 +33,44 @@ const HistoricoDentario = () => {
   };
 
   useEffect(() => {
-    if (location.state && location.state.id_perfis) {
-      setIdPerfis(location.state.id_perfis);
+    // Tentar obter dados do location.state ou localStorage
+    let id = location.state?.id_perfis;
+    let nome = location.state?.nome;
+
+    if (!id) {
+      const storedData = localStorage.getItem('paciente_wizard_data');
+      if (storedData) {
+        const parsed = JSON.parse(storedData);
+        id = parsed.id_perfis;
+        nome = parsed.nome;
+      }
+    }
+
+    if (id) {
+      setIdPerfis(id);
+      setNomePaciente(nome || "");
       
-      // Definir nome se vier no state
-      if (location.state.nome) {
-        setNomePaciente(location.state.nome);
-      } else {
-        // Se não vier, tentar buscar à API
-        api.get(`/pacientes/${location.state.id_perfis}`)
+      // Se não vier nome no state nem localStorage, tentar buscar à API
+      if (!nome) {
+        api.get(`/pacientes/${id}`)
            .then(res => {
-             // A resposta pode vir como { paciente: {...} } ou diretamente {...}
              const paciente = res.data.paciente || res.data;
              if (paciente && paciente.nome) {
                setNomePaciente(paciente.nome);
+               // Atualizar localStorage com o nome encontrado
+               localStorage.setItem('paciente_wizard_data', JSON.stringify({
+                 id_perfis: id,
+                 nome: paciente.nome
+               }));
              }
            })
            .catch(err => console.error("Erro ao buscar nome do paciente:", err));
       }
       
       // Se já houver URL do ficheiro, tentar popular o estado 'files'
-      if (formData.ficheiro_consentimento && files.length === 0) {
+      if (formData.ficheiro_consentimento_url && files.length === 0) {
         try {
-          const urls = formData.ficheiro_consentimento.split(',');
+          const urls = formData.ficheiro_consentimento_url.split(',');
           const initialFiles = urls.map(url => {
             const urlParts = url.split('/');
             const lastPart = urlParts[urlParts.length - 1];
@@ -72,7 +87,7 @@ const HistoricoDentario = () => {
     } else {
       console.warn("Nenhum ID de perfil fornecido.");
     }
-  }, [location.state, navigate, formData.ficheiro_consentimento]);
+  }, [location.state, navigate, formData.ficheiro_consentimento_url]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -115,8 +130,8 @@ const HistoricoDentario = () => {
       // Atualiza o formData imediatamente (opcional, mas bom para manter sincronizado)
       setFormData(prev => ({
         ...prev,
-        ficheiro_consentimento: prev.ficheiro_consentimento 
-          ? `${prev.ficheiro_consentimento},${res.data.secure_url}`
+        ficheiro_consentimento_url: prev.ficheiro_consentimento_url 
+          ? `${prev.ficheiro_consentimento_url},${res.data.secure_url}`
           : res.data.secure_url
       }));
 
@@ -135,7 +150,7 @@ const HistoricoDentario = () => {
       const newFiles = prev.filter((_, index) => index !== indexToRemove);
       // Atualizar formData
       const newUrls = newFiles.map(f => f.url).join(',');
-      setFormData(f => ({ ...f, ficheiro_consentimento: newUrls }));
+      setFormData(f => ({ ...f, ficheiro_consentimento_url: newUrls }));
       return newFiles;
     });
   };
@@ -151,7 +166,7 @@ const HistoricoDentario = () => {
       // Atualizar o campo com todos os URLs
       const finalFormData = {
         ...formData,
-        ficheiro_consentimento: files.map(f => f.url).join(',')
+        ficheiro_consentimento_url: files.map(f => f.url).join(',')
       };
 
       await api.post(`/pacientes/${idPerfis}/historico-dentario`, finalFormData);
@@ -200,9 +215,6 @@ const HistoricoDentario = () => {
             <div className="hd-passos-info">
               <span>passos 2/9</span>
               <div className="hd-buttons-group">
-                <button type="button" className="hd-btn-anterior" onClick={() => navigate('/backoffice/pacientes/criar')}>
-                  <FaChevronLeft style={{ marginRight: '8px' }} /> Anterior
-                </button>
                 <button type="button" className="hd-btn-proximo" onClick={handleNext} disabled={loading}>
                   {loading ? "A guardar..." : "Próximo"} <FaChevronRight style={{ marginLeft: '8px' }} />
                 </button>
@@ -218,8 +230,8 @@ const HistoricoDentario = () => {
               <label>Motivo da primeira consulta</label>
               <input 
                 type="text" 
-                name="motivo_consulta"
-                value={formData.motivo_consulta}
+                name="mot_consulta"
+                value={formData.mot_consulta}
                 onChange={handleChange}
                 placeholder="Escreva algo aqui..." 
               />
@@ -229,8 +241,8 @@ const HistoricoDentario = () => {
               <label>Condições pré-existente</label>
               <input 
                 type="text" 
-                name="condicoes_pre_existentes"
-                value={formData.condicoes_pre_existentes}
+                name="cond_preexistentes"
+                value={formData.cond_preexistentes}
                 onChange={handleChange}
                 placeholder="Escreva algo aqui..." 
               />
@@ -240,8 +252,8 @@ const HistoricoDentario = () => {
               <label>Tratamentos anteriores</label>
               <input 
                 type="text" 
-                name="tratamentos_anteriores"
-                value={formData.tratamentos_anteriores}
+                name="trat_ant"
+                value={formData.trat_ant}
                 onChange={handleChange}
                 placeholder="Escreva algo aqui..." 
               />
@@ -254,7 +266,7 @@ const HistoricoDentario = () => {
               <div className="hd-file-upload-wrapper" style={{ marginBottom: files.length > 0 ? '15px' : '0' }}>
                 <FaFilePdf size={40} color="#D0D4D9" />
                 <span>
-                  {files.length > 0 ? "Adicionar outro ficheiro" : "Anexar ficheiro de consentimento (PDF até 10 MB)"}
+                  {files.length > 0 ? "Adicionar outro ficheiro" : "Anexar ficheiro de tratamentos anteriores (PDF até 10 MB)"}
                 </span>
                 <label htmlFor="file-upload" className="hd-btn-procurar">
                   {uploading ? "A carregar..." : "Escolher ficheiro"}
@@ -322,8 +334,8 @@ const HistoricoDentario = () => {
               <label>Experiência com anestesias</label>
               <input 
                 type="text" 
-                name="experiencia_anestesia"
-                value={formData.experiencia_anestesia}
+                name="exp_anestesia"
+                value={formData.exp_anestesia}
                 onChange={handleChange}
                 placeholder="Escreva algo aqui..." 
               />
@@ -333,8 +345,8 @@ const HistoricoDentario = () => {
               <label>Sensibilidade ou dor</label>
               <input 
                 type="text" 
-                name="sensibilidade_dor"
-                value={formData.sensibilidade_dor}
+                name="sensibilidade"
+                value={formData.sensibilidade}
                 onChange={handleChange}
                 placeholder="Escreva algo aqui..." 
               />

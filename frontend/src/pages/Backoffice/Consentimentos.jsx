@@ -11,7 +11,7 @@ const Consentimentos = () => {
 
   // Paginação
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 8;
+  const itemsPerPage = 6;
 
   // Vai buscar dados da tabela "Consentimento" à base de dados
   useEffect(() => {
@@ -19,7 +19,11 @@ const Consentimentos = () => {
       try {
         const response = await api.get('/consentimentos');
 
-        setConsentimentos(Array.isArray(response.data) ? response.data : []);
+        const data = Array.isArray(response.data) ? response.data : [];
+        // Ordenar por ID decrescente (mais recente primeiro)
+        const sortedData = data.sort((a, b) => b.id_consentimentos - a.id_consentimentos);
+        
+        setConsentimentos(sortedData);
 
       } catch (error) {
         console.error("Erro ao buscar consentimentos:", error);
@@ -94,7 +98,7 @@ const Consentimentos = () => {
           <p>A carregar...</p>
         ) : consentimentos.length === 0 ? (
           <div className="no-pacientes-message">
-            <p>Não existem pacientes criados</p>
+            <p>Não existem consentimentos criados</p>
           </div>
         ) : (
           <>
