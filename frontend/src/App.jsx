@@ -15,19 +15,19 @@ import Notificacoes from "./pages/Notificações/Notificacoes";
 import NotFound from "./pages/Login/NotFound";
 
 // Páginas de Backoffice
-import CriarMedico from "./pages/backoffice/CriarMedico";
+import CriarMedico from "./pages/Backoffice/CriarMedico";
 import Pacientes from "./pages/Backoffice/Pacientes";
-import CriarPaciente from "./pages/backoffice/CriarPaciente";
-import HistoricoDentario from "./pages/backoffice/HistoricoDentario";
-import AgendaMedico from "./pages/backoffice/Agenda/AgendaMedico";
-import PlanoDeTratamento from "./pages/backoffice/PlanoDeTratamento";
-import HistoricoMedico from "./pages/backoffice/HistoricoMedico";
-import ExamesClinicos from "./pages/backoffice/ExamesClinicos";
-import HabitosEstiloVida from "./pages/backoffice/HabitosEstiloVida";
-import HistoricoDeclaracoes from "./pages/backoffice/HistoricoDeclaracoes";
-import Dependentes from "./pages/backoffice/Dependentes";
-import NotasObservacoes from "./pages/backoffice/NotasObservacoes";
-import Consentimentos from "./pages/backoffice/Consentimentos";
+import CriarPaciente from "./pages/Backoffice/CriarPaciente";
+import HistoricoDentario from "./pages/Backoffice/HistoricoDentario";
+import AgendaMedico from "./pages/Backoffice/Agenda/AgendaMedico";
+import PlanoDeTratamento from "./pages/Backoffice/PlanoDeTratamento";
+import HistoricoMedico from "./pages/Backoffice/HistoricoMedico";
+import ExamesClinicos from "./pages/Backoffice/ExamesClinicos";
+import HabitosEstiloVida from "./pages/Backoffice/HabitosEstiloVida";
+import HistoricoDeclaracoes from "./pages/Backoffice/HistoricoDeclaracoes";
+import Dependentes from "./pages/Backoffice/Dependentes";
+import NotasObservacoes from "./pages/Backoffice/NotasObservacoes";
+import Consentimentos from "./pages/Backoffice/Consentimentos";
 
 // Páginas de Paciente
 import AlterarPassword from "./pages/Paciente/AlterarPassword";
@@ -53,7 +53,7 @@ function App() {
           path="/Backoffice/pacientes/criar/historico-dentario"
           element={<HistoricoDentario />}
         />
-        <Route path="/backoffice/agenda" element={<AgendaMedico />} />
+        <Route path="/Backoffice/agenda" element={<AgendaMedico />} />
          <Route path="/Backoffice/Consentimentos" element={<Consentimentos />} />
 
         {/* Adicionar outras rotas de backoffice aqui, por exemplo: */}

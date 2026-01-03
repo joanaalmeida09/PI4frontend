@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { FaChevronLeft, FaChevronRight, FaCloudUploadAlt, FaFilePdf, FaCheckCircle, FaTrash } from 'react-icons/fa';
+import { FaChevronLeft, FaChevronRight, FaCloudUploadAlt, FaFilePdf, FaCheckCircle, FaTrash, FaEye } from 'react-icons/fa';
 import '../../styles/planoDeTratamento.css';
 
 const PlanoDeTratamento = () => {
@@ -165,11 +165,14 @@ const PlanoDeTratamento = () => {
                         </span>
                       </div>
                     </div>
-                  </div>
-                  <div className="pt-actions">
-                    <button onClick={() => handleDelete(plan.id)} style={{ border: 'none', background: 'none', cursor: 'pointer', color: '#e74c3c', padding: '5px' }}>
-                        <FaTrash size={16} />
-                    </button>
+                    <div className="pt-actions">
+                      <div className="pt-action-btn" onClick={() => window.open(plan.fileUrl, '_blank')} title="Ver ficheiro">
+                        <FaEye />
+                      </div>
+                      <div className="pt-action-btn delete" onClick={() => handleDelete(plan.id)} title="Eliminar">
+                        <FaTrash />
+                      </div>
+                    </div>
                   </div>
                 </div>
               ))}

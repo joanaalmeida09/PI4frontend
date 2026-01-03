@@ -8,10 +8,11 @@ const ExamesClinicos = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const fileInputRef = useRef(null);
-  
-  const [files, setFiles] = useState([]);
   const [idPerfis, setIdPerfis] = useState(null);
   const [nomePaciente, setNomePaciente] = useState("");
+  const [loading, setLoading] = useState(false);
+  
+  const [files, setFiles] = useState([]);
   const [uploading, setUploading] = useState(false);
 
   // Obter ID do paciente e carregar exames
@@ -58,74 +59,6 @@ const ExamesClinicos = () => {
     }
   }, [location.state]);
 
-  const handleAttachClick = () => {
-    fileInputRef.current.click();
-  };
-
-  const handleFileChange = async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-
-    if (!idPerfis) {
-      alert("Erro: Paciente não identificado.");
-      return;
-    }
-
-    setUploading(true);
-    const formData = new FormData();
-    formData.append('ficheiro', file);
-    formData.append('tipo_exame', 'Exame Clínico'); // Pode ser dinâmico se necessário
-
-    try {
-      const response = await api.post(`/exames-clinicos/${idPerfis}`, formData, {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
-      });
-
-      const novoExame = response.data.exame;
-      
-      setFiles(prev => [...prev, {
-        id: novoExame.id_exames_clinicos,
-        name: novoExame.nome_ficheiro,
-        url: novoExame.ficheiro_url,
-        type: novoExame.nome_ficheiro?.toLowerCase().endsWith('.pdf') ? 'pdf' : 'image',
-        status: 'Concluído',
-        date: novoExame.data_upload
-      }]);
-
-    } catch (error) {
-      console.error("Erro ao enviar exame:", error);
-      alert("Erro ao enviar ficheiro.");
-    } finally {
-      setUploading(false);
-      e.target.value = null;
-    }
-  };
-
-  const handleDelete = async (id) => {
-    if (!window.confirm("Tem a certeza que deseja remover este exame?")) return;
-
-    try {
-      await api.delete(`/exames-clinicos/exame/${id}`);
-      setFiles(files.filter(file => file.id !== id));
-    } catch (error) {
-      console.error("Erro ao apagar exame:", error);
-      alert("Erro ao apagar exame.");
-    }
-  };
-
-  const handleNext = () => {
-    // Como os ficheiros são guardados imediatamente, apenas navegamos
-    alert("Exames Clínicos verificados!");
-    navigate('/backoffice/pacientes/criar/habitos', { 
-      state: { 
-        id_perfis: idPerfis,
-        nome: nomePaciente 
-      } 
-    });
-  };
-
   // Função para obter as iniciais
   const getInitials = (name) => {
     if (!name) return '';
@@ -133,6 +66,103 @@ const ExamesClinicos = () => {
     if (names.length === 0) return '';
     if (names.length === 1) return names[0].charAt(0).toUpperCase();
     return (names[0].charAt(0) + names[names.length - 1].charAt(0)).toUpperCase();
+  };
+
+  useEffect(() => {
+    if (location.state && location.state.id_perfis) {
+      setIdPerfis(location.state.id_perfis);
+      if (location.state.nome) {
+        setNomePaciente(location.state.nome);
+      } else {
+        api.get(`/pacientes/${location.state.id_perfis}`)
+           .then(res => {
+             const paciente = res.data.paciente || res.data;
+             setNomePaciente(paciente.nome || "");
+           })
+           .catch(err => console.error("Erro ao buscar nome:", err));
+      }
+
+      fetchExams(location.state.id_perfis);
+    }
+  }, [location.state]);
+
+  const fetchExams = async (id) => {
+    try {
+      const res = await api.get(`/pacientes/${id}/exames`);
+      if (res.data) {
+        const exames = Array.isArray(res.data) ? res.data : (res.data.exames || []);
+        setFiles(exames.map(exame => ({
+          id: exame.id_exames_clinicos || exame.id,
+          name: exame.nome || exame.filename || exame.nome_ficheiro || 'Exame',
+          size: exame.filesize || 'N/A',
+          type: (exame.filename && exame.filename.endsWith('.pdf')) || (exame.nome_ficheiro && exame.nome_ficheiro.endsWith('.pdf')) ? 'pdf' : 'image',
+          status: exame.status || 'Concluído',
+          url: exame.ficheiro_url
+        })));
+      }
+    } catch (error) {
+      console.error("Erro ao buscar exames:", error);
+    }
+  };
+
+  const handleAttachClick = () => {
+    fileInputRef.current.click();
+  };
+
+  const handleFileChange = async (e) => {
+    const newFile = e.target.files[0];
+    if (newFile && idPerfis) {
+      setUploading(true);
+      const formData = new FormData();
+      formData.append('ficheiro', newFile);
+      formData.append('tipo_exame', newFile.name); // Usar nome como tipo por defeito
+
+      try {
+        const response = await api.post(`/exames-clinicos/${idPerfis}`, formData, {
+          headers: {
+            'Content-Type': 'multipart/form-data',
+          },
+        });
+
+        const novoExame = response.data.exame;
+        
+        setFiles(prev => [...prev, {
+          id: novoExame.id_exames_clinicos,
+          name: novoExame.nome_ficheiro,
+          url: novoExame.ficheiro_url,
+          type: novoExame.nome_ficheiro?.toLowerCase().endsWith('.pdf') ? 'pdf' : 'image',
+          status: 'Concluído',
+          date: novoExame.data_upload
+        }]);
+
+      } catch (error) {
+        console.error("Erro ao enviar exame:", error);
+        alert("Erro ao enviar ficheiro.");
+      } finally {
+        setUploading(false);
+        e.target.value = null;
+      }
+    }
+  };
+
+  const handleDelete = async (id) => {
+    if (!window.confirm("Tem a certeza que deseja eliminar este exame?")) return;
+
+    try {
+      await api.delete(`/exames-clinicos/exame/${id}`);
+      setFiles(files.filter(file => file.id !== id));
+    } catch (error) {
+      console.error("Erro ao eliminar exame:", error);
+      alert("Erro ao eliminar exame.");
+    }
+  };
+
+  const handleNext = () => {
+    if (location.state?.isEditMode) {
+      navigate(`/backoffice/pacientes/${idPerfis}/exames-clinicos`);
+    } else {
+      navigate('/backoffice/pacientes/criar/habitos', { state: { id_perfis: idPerfis, nome: nomePaciente } });
+    }
   };
 
   return (
@@ -149,16 +179,38 @@ const ExamesClinicos = () => {
         {/* Header do Card */}
         <div className="ec-card-header">
           <div className="ec-avatar-placeholder">
-             {getInitials(nomePaciente)}
+            {getInitials(nomePaciente)}
           </div>
           <div className="ec-tabs-container">
             <div className="ec-tab">Exames Clínicos</div>
             <div className="ec-passos-info">
-              <span>passos 5/9</span>
+              {!location.state?.isEditMode && <span>passos 5/9</span>}
               <div className="ec-buttons-group">
-                <button type="button" className="ec-btn-proximo" onClick={handleNext}>
-                  Próximo <FaChevronRight style={{ marginLeft: '8px' }} />
-                </button>
+                {location.state?.isEditMode ? (
+                  <>
+                    <button 
+                      type="button" 
+                      className="ec-btn-anterior" 
+                      onClick={() => navigate(`/backoffice/pacientes/${idPerfis}/exames-clinicos`)}
+                      style={{ marginRight: '10px' }}
+                    >
+                      Cancelar edição
+                    </button>
+                    <button 
+                      type="button" 
+                      className="ec-btn-proximo" 
+                      onClick={handleNext}
+                    >
+                      Editar Perfil
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button type="button" className="ec-btn-proximo" onClick={handleNext}>
+                      Próximo <FaChevronRight style={{ marginLeft: '8px' }} />
+                    </button>
+                  </>
+                )}
               </div>
             </div>
           </div>

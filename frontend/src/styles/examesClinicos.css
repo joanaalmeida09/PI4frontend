@@ -235,12 +235,23 @@
 }
 
 .ec-actions {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.ec-action-btn {
   color: #757575;
   font-size: 18px;
   cursor: pointer;
   padding: 5px;
+  transition: color 0.2s;
 }
 
-.ec-actions:hover {
+.ec-action-btn:hover {
+  color: #907041;
+}
+
+.ec-action-btn.delete:hover {
   color: #E74C3C;
 }
