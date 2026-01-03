@@ -114,6 +114,13 @@ const Consentimentos = () => {
                     </span>
                   </div>
 
+                  {/* Mostrar rótulo 'assinado' se o consentimento estiver assinado */}
+                  {paciente.estado === 'assinado' && (
+                    <div style={{ marginLeft: 12 }}>
+                      <span style={{ color: '#2e7d32', fontWeight: 600 }}>assinado</span>
+                    </div>
+                  )}
+
                   <div className="action-container">
                     <button className="btn-actions" onClick={(e) => toggleMenu(e, paciente.id_perfis)}>
                       <FaEllipsisH />

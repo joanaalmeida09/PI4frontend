@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
+import { api } from "../../services/api";
 import "../../styles/alterarPassword.css";
 
 export default function AlterarPassword() {
@@ -23,24 +23,17 @@ export default function AlterarPassword() {
       return;
     }
 
-    if (nova.length < 2) {
+    if (nova.length < 8) {
       setErro("A nova palavra-passe deve ter pelo menos 8 caracteres.");
       return;
     }
 
     try {
-      const token = localStorage.getItem("token");
-
-      const response = await axios.post(
-        "http://localhost:3000/auth/change-password",
+      const response = await api.post(
+        "/auth/change-password",
         {
           palavra_passe_atual: atual,
           nova_palavra_passe: nova,
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
         }
       );
 
@@ -119,9 +112,6 @@ export default function AlterarPassword() {
               onChange={(e) => setConfirmacao(e.target.value)}
             />
           </div>
-
-          {erro && <p style={{ color: "red" }}>{erro}</p>}
-          {sucesso && <p style={{ color: "green" }}>{sucesso}</p>}
         </form>
       </div>
     </div>

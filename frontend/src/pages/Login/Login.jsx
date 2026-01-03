@@ -25,8 +25,16 @@ export default function Login() {
         localStorage.setItem("utilizador", JSON.stringify(resposta));
 
         if (resposta.id_tipo_utilizadores === 1) {
-          navigate("/paciente/termos");
+          // Paciente - verificar se tem consentimento assinado
+          if (resposta.consentimento_estado === "assinado") {
+            // Consentimento já assinado, vai para agenda
+            navigate("/paciente/consultas");
+          } else {
+            // Consentimento não assinado ou não existe, vai para termos
+            navigate("/paciente/termos");
+          }
         } else {
+          // Gestor/admin vai para backoffice
           navigate("/backoffice/pacientes");
         }
       } else {

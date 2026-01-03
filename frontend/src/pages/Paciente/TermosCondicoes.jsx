@@ -1,11 +1,64 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { api } from "../../services/api";
 import "../../styles/termosCondicoes.css";
 
 
 export default function TermosCondicoes() {
+  const [accepted, setAccepted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
 
-  
+  // Pequena função para decodificar o payload do JWT (não valida assinatura)
+  const parseJwt = (token) => {
+    try {
+      const parts = token.split('.');
+      if (parts.length !== 3) return null;
+      const payload = parts[1];
+      // base64url -> base64
+      const b64 = payload.replace(/-/g, '+').replace(/_/g, '/');
+      const padded = b64.padEnd(b64.length + (4 - (b64.length % 4)) % 4, '=');
+      return JSON.parse(window.atob(padded));
+    } catch (e) {
+      return null;
+    }
+  };
+
+  const handleToggle = () => {
+    setAccepted((s) => !s);
+    setError("");
+  };
+
+  const handleAccept = async () => {
+    setError("");
+    if (!accepted) {
+      setError("Tem de marcar a caixa para aceitar os termos.");
+      return;
+    }
+
+    try {
+      setLoading(true);
+      const token = localStorage.getItem("token");
+      if (!token) throw new Error("Usuário não autenticado.");
+
+      const payload = parseJwt(token);
+      const id_perfis = payload?.id_perfis;
+      if (!id_perfis) throw new Error("Perfil do utilizador não encontrado no token.");
+
+      await api.put(`/consentimentos/${id_perfis}/assinar`);
+
+      // Redirecionar para a página da agenda (consultas)
+      navigate("/paciente/consultas");
+    } catch (err) {
+      console.error(err);
+      setError(err.response?.data?.message || err.message || "Erro ao aceitar os termos.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
-
     <div className="termos-page">
       <div className="termos-card">
         <h1>Termos e Condições</h1>
@@ -59,9 +112,54 @@ export default function TermosCondicoes() {
             Nos termos legais, o titular dos dados tem o direito de apresentar uma reclamação em matéria de proteção de dados pessoais à autoridade de controlo competente, a Comissão Nacional de Proteção de Dados (CNPD).
           </p>
         </div>
+
+        <div style={{ marginTop: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <button
+              onClick={() => setAccepted(!accepted)}
+              aria-pressed={accepted}
+              title="Aceitar termos"
+              style={{
+                width: 24,
+                height: 24,
+                border: '1px solid #999',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                background: accepted ? '#8B7355' : 'white',
+                color: accepted ? 'white' : 'black',
+                cursor: 'pointer',
+                borderRadius: 4,
+                fontWeight: 'bold',
+                fontSize: 14
+              }}
+            >
+              {accepted ? 'X' : ''}
+            </button>
+            <span style={{ color: '#000' }}>Li e aceito os termos e condições</span>
+          </div>
+
+          <button
+            onClick={handleAccept}
+            disabled={!accepted || loading}
+            style={{
+              padding: '10px 20px',
+              background: accepted ? '#8B7355' : '#ccc',
+              color: 'white',
+              border: 'none',
+              borderRadius: 6,
+              cursor: accepted && !loading ? 'pointer' : 'not-allowed',
+              fontWeight: 600
+            }}
+          >
+            {loading ? 'A aceitar...' : 'Continuar'}
+          </button>
+        </div>
+
+        {error && <p style={{ color: 'red', marginTop: 10 }}>{error}</p>}
+
       </div>
     </div>
-
-  
   );
 }
+
