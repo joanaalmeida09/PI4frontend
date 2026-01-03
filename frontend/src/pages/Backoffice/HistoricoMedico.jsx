@@ -104,7 +104,6 @@ const HistoricoMedico = () => {
       setLoading(false);
     }
   };
-  };
 
   return (
     <div className="hm-container">
