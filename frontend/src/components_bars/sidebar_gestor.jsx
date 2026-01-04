@@ -46,10 +46,18 @@ export default function Sidebar() {
 
 
       <div className="sidebar-bottom">
-        <a className="textosidebar"><FaBell /> Notificações</a>
+        <Link
+          to="/backoffice/notificacoes"
+          className={`textosidebar ${location.pathname.includes("/backoffice/notificacoes") ? "active" : ""
+            }`}
+        >
+          <FaBell />
+          <span>Notificações</span>
+        </Link>
+      
 
-        <button className="logout" onClick={handleLogout} ><FaArrowRightToBracket /> Terminar Sessão</button>
-      </div>
-    </aside>
+      <button className="logout" onClick={handleLogout} ><FaArrowRightToBracket /> Terminar Sessão</button>
+    </div>
+    </aside >
   );
 }

@@ -58,6 +58,7 @@ function App() {
         />
         <Route path="/Backoffice/agenda" element={<AgendaMedico />} />
          <Route path="/Backoffice/Consentimentos" element={<Consentimentos />} />
+          <Route path="/backoffice/notificacoes" element={<Notificacoes />} />
 
         {/* Adicionar outras rotas de backoffice aqui, por exemplo: */}
         {/* <Route path="/backoffice/agenda" element={<Agenda />} /> */}
