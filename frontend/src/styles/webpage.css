@@ -1,0 +1,349 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Inter, sans-serif;
+  /* num da :(*/
+  font-size: 20px;
+}
+
+body {
+  background: #ffffff;
+  color: #5a4633;
+}
+
+/* NAV */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 60px;
+  background: #f4efe9;
+}
+
+.navbar a {
+  margin-right: 25px;
+  text-decoration: none;
+  color: #5a4633;
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  height: 60vh;
+  background: url("images/bannerdentes.png") center/cover no-repeat;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20%;
+  color: white;
+}
+
+.hero-text {
+  max-width: 500px;
+}
+
+.hero-text h1 {
+  font-size: 50px;
+  margin-bottom: 20px;
+}
+
+/* APP */
+.app-section {
+  background-color: #f4efe9;
+  padding: 110px 0;
+  position: relative;
+  /* MUITO IMPORTANTE */
+  overflow: visible;
+  /* deixa sair para fora */
+}
+
+.app-text {
+  max-width: 500px;
+  margin-left: 300px;
+
+}
+
+.app-text h2 {
+  margin-bottom: 30px;
+  font-size: 35px;
+}
+
+.app-phone {
+  position: absolute;
+  right: 15%;
+  top: -50px;
+  /* isto faz sair do retângulo bege */
+  width: 320px;
+  z-index: 10;
+  /* garante que fica por cima */
+}
+
+/* SOBRE NÓS/A NOSSA EQUIPA – TEXTO INTRO */
+.sobre-nos-intro {
+  background: white;
+  padding: 120px 10% 80px;
+  text-align: center;
+}
+
+.sobre-nos-intro h2 {
+  color: #9c7a4f;
+  /* tom castanho do mockup */
+  font-size: 35px;
+  margin-bottom: 30px;
+}
+
+.sobre-nos-intro p {
+  margin: 0 auto;
+  font-size: 24 px;
+  line-height: 1.3;
+  color: #5a4633;
+}
+
+/* SOBRE */
+.sobre-section {
+
+  padding: 80px 10%;
+  text-align: center;
+}
+
+
+/* CONTAINER DO MAPA */
+
+/* WRAPPER DO MAPA (CONTROLA MARGENS) */
+.sobre-mapa-wrapper {
+  margin-top: 60px;
+
+  padding: 0 10%;
+  /* espaço lateral igual ao resto do site */
+}
+
+.sobre-mapa-container {
+  display: flex;
+  background: #b08b5c;
+  border-radius: 30px;
+  overflow: hidden;
+  margin-top: 50px;
+  height: 420px;
+}
+
+/* LADO ESQUERDO (IMAGEM + TEXTO) */
+.sobre-imagem {
+  width: 50%;
+  background: url("images/localizacao2.png") center/cover no-repeat;
+  position: relative;
+}
+
+.sobre-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(176, 139, 92, 0.75);
+  color: white;
+  padding: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+}
+
+.endereco {
+  margin-top: 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.6);
+  padding-top: 15px;
+}
+
+/* MAPA DIREITO */
+.sobre-mapa {
+  width: 50%;
+}
+
+.sobre-mapa iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* -------------------EQUIPA------------------- */
+/* CONTAINER GERAL */
+.equipa-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  padding: 58px 40px 125px 47px;
+  align-items: center;
+}
+
+/* CARD */
+.equipa-card {
+  display: flex;
+  align-items: center;
+  background: #ece4d8;
+  border-radius: 80px;
+  overflow: hidden;
+  min-height: 260px;
+  max-width: 1000px;
+}
+
+/* IMAGEM */
+.equipa-img {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+}
+
+.equipa-img img {
+  width: 100%;
+  object-fit: cover;
+}
+
+/* TEXTO */
+.equipa-texto {
+  width: 55%;
+  padding: 73px 27px 60px 89px;
+}
+
+.equipa-texto-left {
+  width: 62%;
+  padding: 40px 85px 25px 120px;
+}
+
+.equipa-texto-left li {
+  margin-bottom: 15px;
+  color: #5a4633;
+  line-height: 1.5;
+}
+
+.equipa-texto ul {
+  padding-left: 20px;
+}
+
+.equipa-texto li {
+  margin-bottom: 15px;
+  color: #5a4633;
+  line-height: 1.5;
+}
+
+/* LINHA CENTRAL */
+.equipa-divider {
+  width: 5px;
+  height: 380px;
+  background: linear-gradient(to bottom, #907041, #CEAC84);
+}
+
+/* ORIENTAÇÃO */
+.equipa-card.left {
+  flex-direction: row;
+}
+
+.equipa-card.right {
+  flex-direction: row;
+}
+
+/* FOOTER */
+.footer {
+  color: white;
+  font-size: 16px;
+}
+
+/* PARTE DE CIMA */
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 50px 10%;
+  background: linear-gradient(to right, #8f6c3d, #c9a36b);
+}
+
+/* LOGO */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer-logo img {
+  width: 140px;
+}
+
+.footer-logo span {
+  font-size: 14px;
+}
+
+/* TÍTULOS */
+.footer h4 {
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+/* CONTACTOS */
+.footer-info p {
+  margin-bottom: 10px;
+}
+
+/* APP */
+.footer-app p {
+  margin-bottom: 15px;
+}
+
+.app-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.app-buttons img {
+  height: 40px;
+  cursor: pointer;
+}
+
+/* BARRA DE BAIXO */
+.footer-bottom {
+  background: #6f5634;
+  text-align: center;
+  padding: 15px;
+  font-size: 14px;
+}
+
+
+/* A NOSSA EQUIPA – INTRO */
+.equipa-intro-container {
+  background: white;
+  padding: 80px 10% 60px;
+  text-align: center;
+}
+
+/* TÍTULO COM LINHAS */
+.equipa-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.equipa-titulo h2 {
+  color: #9c7a4f;
+  font-size: 28px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.equipa-titulo .linha {
+  width: 80px;
+  height: 2px;
+  background: #9c7a4f;
+}
+
+/* TEXTO */
+.equipa-intro-container p {
+  max-width: 900px;
+  margin: 0 auto 20px;
+  font-size: 20px;
+  line-height: 1.6;
+  color: #5a4633;
+}
