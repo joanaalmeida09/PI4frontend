@@ -13,7 +13,7 @@ export default function Webpage() {
                 </div>
 
                 <Link
-                    to="login/Login"
+                    to="/login"
                     className="nav-right"
           
                 >
@@ -39,7 +39,7 @@ export default function Webpage() {
                     </div>
 
                     <div className="hero-logo">
-                        <img src="LogoCliniMolelosBranco.png" alt="Clinimolelos" />
+                        <img className="logobanner" src="../src/assets/webpage/LogoCliniMolelosBranco.png" alt="Clinimolelos" />
                     </div>
                 </div>
             </section>
@@ -57,7 +57,7 @@ export default function Webpage() {
                     </div>
 
                     <img
-                        src="/images/telemovelqrcode.png"
+                        src="../src/assets/webpage/telemovelqrcode.png"
                         className="app-phone"
                         alt="App"
                     />
@@ -129,7 +129,7 @@ export default function Webpage() {
                 {/* CARD 1 */}
                 <div className="equipa-card right">
                     <div className="equipa-img">
-                        <img src="/images/silviacoimbra.png" alt="Dra. Sílvia Coimbra" />
+                        <img src="../src/assets/webpage/silviacoimbra.png" alt="Dra. Sílvia Coimbra" />
                     </div>
 
                     <div className="equipa-divider"></div>
@@ -165,7 +165,7 @@ export default function Webpage() {
 
                     <div className="equipa-img">
                         <img
-                            src="/images/melissasousapinto.png"
+                            src="../src/assets/webpage/melissasousapinto.png"
                             alt="Dra. Melissa Sousa Pinto"
                         />
                     </div>
@@ -174,7 +174,7 @@ export default function Webpage() {
                 {/* CARD 3 */}
                 <div className="equipa-card right">
                     <div className="equipa-img">
-                        <img src="/images/diogocalcada.png" alt="Dr. Diogo Calçada" />
+                        <img src="../src/assets/webpage/diogocalcada.png" alt="Dr. Diogo Calçada" />
                     </div>
 
                     <div className="equipa-divider"></div>
@@ -196,7 +196,7 @@ export default function Webpage() {
                 <div className="footer-top">
                     <div className="footer-logo">
                         <img
-                            src="/images/LogoCliniMolelosBranco.png"
+                            src="../src/assets/webpage/LogoCliniMolelosBranco.png"
                             alt="Clinimolelos"
                         />
                     </div>
@@ -213,8 +213,8 @@ export default function Webpage() {
                         <p>Descarregar app Clinimolelos</p>
 
                         <div className="app-buttons">
-                            <img src="/images/googleplay.png" alt="Google Play" />
-                            <img src="/images/appstore.png" alt="App Store" />
+                            <img src="../src/assets/webpage/googleplay.png" alt="Google Play" />
+                            <img src="../src/assets/webpage/appstore.png" alt="App Store" />
                         </div>
                     </div>
                 </div>

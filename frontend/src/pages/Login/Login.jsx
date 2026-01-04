@@ -56,7 +56,7 @@ export default function Login() {
       {/* Botão de voltar fixo no canto superior esquerdo */}
       <button
         className="login-back"
-        onClick={() => navigate("/webpage")}
+        onClick={() => navigate("/")}
       >
         ⭠ Voltar à webpage
       </button>

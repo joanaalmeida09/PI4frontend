@@ -4,6 +4,9 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import BackofficeLayout from "./components_bars/layout_gestor";
 import PacienteLayout from "./components_bars/layout_paciente";
 
+// Webpage
+import Webpage from "./pages/Webpage/webpage";
+
 // Páginas de Login
 import Login from "./pages/Login/Login";
 import RecuperarPasse from "./pages/Login/RecuperarPasse";
@@ -38,7 +41,7 @@ function App() {
   return (
     <Routes>
       {/* Rota inicial */}
-      <Route path="/" element={<Navigate to="/login" />} />
+      <Route path="/" element={<Webpage />} />
 
       {/* Rota para Login */}
       <Route path="/login" element={<Login />} />

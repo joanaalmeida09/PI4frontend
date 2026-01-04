@@ -1,0 +1,228 @@
+/* Estilos para a página de Pacientes (Pacientes.css) */
+
+.consentimentos-container {
+    padding: 20px 30px;
+    background-color: #F8F9FB;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.consentimentos-header,
+.consentimentos-list-header {
+    width: 100%;
+    max-width: 100%;
+
+}
+
+.consentimentos-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.consentimentos-header h1 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #422C20;
+    margin: 0;
+}
+
+/* Cabeçalho da lista de pacientes */
+.consentimentos-list-header {
+    background-color: #FFFFFF;
+    padding: 20px 40px;
+    margin-bottom: 20px;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    display: flex;
+    justify-content: space-around;
+}
+
+.consentimentos-list-header span {
+    color: #D0D4D9;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.consentimentos-content {
+    width: 100%;
+    max-width: 100%;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-bottom: 20px;
+}
+
+.no-consentimentos-message {
+    text-align: center;
+    margin-top: 100px;
+}
+
+.no-consentimentos-message p {
+    font-size: 16px;
+    font-weight: 500;
+    color: #7C7C7C;
+}
+
+/* Lista de Pacientes */
+.consentimentos-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-top: 0;
+}
+
+.consentimentos-item {
+    background-color: #FFFFFF;
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #EAEAEA;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.consentimentos-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.consentimentos-avatar {
+    width: 40px;
+    height: 40px;
+    background-color: #E0E0E0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: #422C20;
+}
+
+.consentimentos-nome {
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+}
+
+.nome-consentimento {
+    margin-left: -119px;
+}
+
+.estado-consentimento {
+    margin-left: -50px;
+}
+
+/* Ações e Dropdown */
+.action-container {
+    position: relative;
+}
+
+.btn-actions {
+    background: transparent;
+    border: none;
+    color: #C0C4C9;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-actions:hover {
+    color: #422C20;
+}
+
+.dropdown-menu {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background: white;
+    border: 1px solid #EAEAEA;
+    border-radius: 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+    width: 160px;
+    display: flex;
+    flex-direction: column;
+}
+
+.dropdown-item {
+    padding: 12px 20px;
+    border: none;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+    color: #333;
+    font-weight: 500;
+    transition: background 0.2s;
+    width: 100%;
+}
+
+.dropdown-item:hover {
+    background-color: #F8F9FB;
+    color: #422C20;
+}
+
+.dropdown-item:first-child {
+    border-bottom: 1px solid #EAEAEA;
+}
+
+/* Paginação */
+.pagination-container {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 20px;
+    gap: 5px;
+    padding-right: 0;
+}
+
+.pagination-btn {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #EAEAEA;
+    background-color: #FFFFFF;
+    color: #422C20;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 0;
+    transition: all 0.2s;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background-color: #F8F9FB;
+    color: #422C20;
+    border-color: #D0D4D9;
+}
+
+.pagination-btn.active {
+    background-color: #422C20;
+    color: #FFFFFF;
+    border-color: #422C20;
+}
+
+.pagination-btn:disabled {
+    color: #A0A0A0;
+    opacity: 1;
+    cursor: not-allowed;
+    background-color: #FAFAFA;
+}
+
+.nav-btn {
+    font-size: 12px;
+}

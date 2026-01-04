@@ -30,7 +30,7 @@ body {
 .hero {
   position: relative;
   height: 60vh;
-  background: url("images/bannerdentes.png") center/cover no-repeat;
+  background: url("../../src/assets/webpage/bannerdentes.png") center/cover no-repeat;
 }
 
 .hero-content {
@@ -52,6 +52,14 @@ body {
   font-size: 50px;
   margin-bottom: 20px;
 }
+
+.logobanner {
+width: 285px;
+
+}
+
+
+
 
 /* APP */
 .app-section {
@@ -77,9 +85,9 @@ body {
 .app-phone {
   position: absolute;
   right: 15%;
-  top: -50px;
+  top: -40px;
   /* isto faz sair do retângulo bege */
-  width: 320px;
+  width: 335px;
   z-index: 10;
   /* garante que fica por cima */
 }
@@ -135,14 +143,14 @@ body {
 /* LADO ESQUERDO (IMAGEM + TEXTO) */
 .sobre-imagem {
   width: 50%;
-  background: url("images/localizacao2.png") center/cover no-repeat;
+  background: url("../../src/assets/webpage/localizacao2.png") center/cover no-repeat;
   position: relative;
 }
 
 .sobre-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(176, 139, 92, 0.75);
+  background: rgba(176, 139, 92, 0.35);
   color: white;
   padding: 100px;
   display: flex;
@@ -268,7 +276,7 @@ body {
 }
 
 .footer-logo img {
-  width: 140px;
+  width: 120px;
 }
 
 .footer-logo span {

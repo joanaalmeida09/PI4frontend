@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { FaPlus, FaSearch, FaEllipsisH, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import { api } from '../../services/api';
-import '../../styles/pacientes.css';
+import '../../styles/consentimentos.css';
 
 const Consentimentos = () => {
   const [consentimentos, setConsentimentos] = useState([]);
@@ -22,7 +22,7 @@ const Consentimentos = () => {
         const data = Array.isArray(response.data) ? response.data : [];
         // Ordenar por ID decrescente (mais recente primeiro)
         const sortedData = data.sort((a, b) => b.id_consentimentos - a.id_consentimentos);
-        
+
         setConsentimentos(sortedData);
 
       } catch (error) {
@@ -65,6 +65,12 @@ const Consentimentos = () => {
     return (names[0].charAt(0) + names[names.length - 1].charAt(0)).toUpperCase();
   };
 
+  const formatDate = (date) => {
+    if (!date) return '—';
+    return new Date(date).toLocaleDateString('pt-PT');
+  };
+
+
   // Lógica de paginação
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
@@ -78,38 +84,44 @@ const Consentimentos = () => {
   };
 
   return (
-    <div className="pacientes-container">
+    <div className="consentimentos-container">
       {/* Header da página */}
-      <div className="pacientes-header">
+      <div className="consentimentos-header">
         <h1>Consentimentos (RGPD)</h1>
 
       </div>
 
       {/* Cabeçalho da lista de pacientes */}
-      <div className="pacientes-list-header">
-        <span>Nome Paciente</span>
-        <span>Estado</span>
-        <span>Assinado em</span>
+      <div className="consentimentos-list-header">
+        <div className='nome-consentimento'>
+          <span>Nome Paciente</span>
+        </div>
+        <div className='estado-consentimento'>
+          <span>Estado</span>
+        </div>
+        <div className='assinado-consentimento'>
+          <span>Assinado em</span>
+        </div>
       </div>
 
       {/* Conteúdo principal */}
-      <div className="pacientes-content">
+      <div className="consentimentos-content">
         {loading ? (
           <p>A carregar...</p>
         ) : consentimentos.length === 0 ? (
-          <div className="no-pacientes-message">
+          <div className="no-consentimentos-message">
             <p>Não existem consentimentos criados</p>
           </div>
         ) : (
           <>
-            <div className="pacientes-list">
+            <div className="consentimentos-list">
               {currentItems.map((paciente) => (
-                <div key={paciente.id_perfis} className="paciente-item">
-                  <div className="paciente-info">
-                    <div className="paciente-avatar">
+                <div key={paciente.id_perfis} className="consentimentos-item">
+                  <div className="consentimentos-info">
+                    <div className="consentimentos-avatar">
                       {getInitials(paciente.perfil?.nome)}
                     </div>
-                    <span className="paciente-nome">
+                    <span className="consentimentos-nome">
                       {paciente.perfil?.nome || 'Sem nome'}
                     </span>
                   </div>
@@ -117,9 +129,17 @@ const Consentimentos = () => {
                   {/* Mostrar rótulo 'assinado' se o consentimento estiver assinado */}
                   {paciente.estado === 'assinado' && (
                     <div style={{ marginLeft: 12 }}>
-                      <span style={{ color: '#2e7d32', fontWeight: 600 }}>assinado</span>
+                      <span style={{ color: '#2e7d32', fontWeight: 600 }}>Assinado</span>
                     </div>
                   )}
+
+                  {/* Data de assinatura */}
+                  <div className='data-assinatura'>
+                    <span>
+                      {formatDate(paciente.data_assinatura)}
+                    </span>
+                  </div>
+
 
                   <div className="action-container">
                     <button className="btn-actions" onClick={(e) => toggleMenu(e, paciente.id_perfis)}>
