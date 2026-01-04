@@ -1,40 +1,75 @@
+
 .notificacoes-container {
+  width: 70%;
+  margin: 0 auto;
+  margin-top: 80px; 
+  
   padding: 30px;
-  color: #000; /* texto por defeito a preto */
+  color: #000;
+  background-color: #fff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(160, 145, 125, 0.2), 0 4px 12px rgba(160, 145, 125, 0.15);
+
+}
+
+.notificacoes-container h1 {
+  margin: 0 auto 16px auto; 
+    margin-top: 16px;
+
+  margin-left: 16px;
+  padding: 0;
+  font-size: 48px;
+  text-align: left;
+  color: #000;
 }
 
 .lista-notificacoes {
   list-style: none;
   padding: 0;
-  display: grid;
-  gap: 16px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  margin: 0 auto;
+  overflow-y: auto;
 }
 
 .notificacao-card {
   background-color: #fff;
-  padding: 18px;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  color: #000; /* garante texto preto dentro do card */
+  padding: 24px;
+  color: #000;
+  border-bottom: 1px solid #e0e0e0; 
 }
 
-.notificacao-card h3,
+.notificacao-card:last-child {
+  border-bottom: none;
+}
+
+.notificacao-card:first-child {
+  border-top: 1px solid #e0e0e0;
+}
 .notificacao-card p {
   color: #000;
 }
 
 .tipo-notificacao {
-  display: inline-block;
-  margin-bottom: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  background-color: #907041;
-  color: #000; /* texto a preto como pediste */
-  padding: 4px 12px;
-  border-radius: 20px;
+  display: block;
+  margin-bottom: 6px;
+
+  font-size: 20px;
+  font-weight: 700;
+  color: #000;
+
+  background: none;
+  padding: 0;
+  border-radius: 0;
 }
 
 .sem-notificacoes {
   font-style: italic;
-  color: #000; /* também a preto */
+  color: #000;
+}
+.notificacoes-page {
+  height: 25%;
+  background: linear-gradient(to right, #907041, #a68a68);
 }

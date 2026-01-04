@@ -89,6 +89,8 @@ function App() {
           path="/Backoffice/pacientes/criar/notas-observacoes"
           element={<NotasObservacoes />}
         />
+                        <Route path="/Backoffice/notificacoes" element={<Notificacoes />} />
+
         {/* Adicionar outras rotas de Backoffice aqui, por exemplo: */}
         {/* <Route path="/Backoffice/agenda" element={<Agenda />} /> */}
       </Route>

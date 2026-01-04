@@ -13,18 +13,12 @@ export default function Notificacoes() {
       setErro("");
 
       try {
-        const tiposRes =
-          await NotificacoesService.listarTiposNotificacoes();
-
+        const tiposRes = await NotificacoesService.listarTiposNotificacoes();
         if (!tiposRes) throw new Error();
-
         setTipos(tiposRes.tipos);
 
-        const notificacoesRes =
-          await NotificacoesService.listarNotificacoes();
-
+        const notificacoesRes = await NotificacoesService.listarNotificacoes();
         if (!notificacoesRes) throw new Error();
-
         setNotificacoes(notificacoesRes.notificacoes);
       } catch {
         setErro("Erro ao carregar notificações.");
@@ -37,9 +31,7 @@ export default function Notificacoes() {
   }, []);
 
   const obterDesignacaoTipo = (idTipo) => {
-    const tipo = tipos.find(
-      t => t.id_tipo_notificacoes === idTipo
-    );
+    const tipo = tipos.find((t) => t.id_tipo_notificacoes === idTipo);
     return tipo ? tipo.designacao : "Sem tipo";
   };
 
@@ -47,24 +39,25 @@ export default function Notificacoes() {
   if (erro) return <p className="login-error">{erro}</p>;
 
   return (
-    <div className="notificacoes-container">
-      <h1>Notificações</h1>
+    <div className="notificacoes-page">  {/* <-- wrapper da página */}
+      <div className="notificacoes-container">
+        <h1>Notificações</h1>
 
-      {notificacoes.length === 0 ? (
-        <p className="sem-notificacoes">Não existem notificações.</p>
-      ) : (
-        <ul className="lista-notificacoes">
-          {notificacoes.map((n) => (
-            <li key={n.id_notificacoes} className="notificacao-card">
-              <span className="tipo-notificacao">
-                {obterDesignacaoTipo(n.id_tipo_notificacoes)}
-              </span>
-              <h3>{n.designacao}</h3>
-              <p>{n.descricao}</p>
-            </li>
-          ))}
-        </ul>
-      )}
+        {notificacoes.length === 0 ? (
+          <p className="sem-notificacoes">Não existem notificações.</p>
+        ) : (
+          <ul className="lista-notificacoes">
+            {notificacoes.map((n) => (
+              <li key={n.id_notificacoes} className="notificacao-card">
+                <span className="tipo-notificacao">
+                  {obterDesignacaoTipo(n.id_tipo_notificacoes)}
+                </span>
+                <p>{n.descricao}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
     </div>
   );
 }
