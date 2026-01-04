@@ -68,26 +68,27 @@ export default function Sidebar() {
           <span>Declarações</span>
         </a>
 
-        <a
+        <Link
+          to="/paciente/notificacoes"
           className={activeItem === "notificacoes" ? "active" : ""}
           onClick={() => setActiveItem("notificacoes")}
         >
           <FaBell />
           <span> Notificações </span>
-        </a>
+        </Link>
+
         <Link
           to="/paciente/consultas"
-          className={`textosidebar ${
-            location.pathname === "/paciente/consultas" ? "active" : ""
-          }`}
+          className={`textosidebar ${location.pathname === "/paciente/consultas" ? "active" : ""
+            }`}
         >
           <IoMdSettings /> Sobre Consultas
         </Link>
+
         <Link
           to="/paciente/termos"
-          className={`textosidebar ${
-            location.pathname === "/paciente/termos" ? "active" : ""
-          }`}
+          className={`textosidebar ${location.pathname === "/paciente/termos" ? "active" : ""
+            }`}
         >
           <IoMdSettings /> Termos e Condições
         </Link>
@@ -96,9 +97,8 @@ export default function Sidebar() {
       <div className="sidebar-bottom">
         <Link
           to="/paciente/alterar-password"
-          className={`textosidebar ${
-            location.pathname === "/paciente/alterar-password" ? "active" : ""
-          }`}
+          className={`textosidebar ${location.pathname === "/paciente/alterar-password" ? "active" : ""
+            }`}
         >
           <IoMdSettings /> Alterar Palavra-passe
         </Link>
