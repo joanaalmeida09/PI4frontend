@@ -197,6 +197,31 @@
   background-color: #F9F9F9;
   border-radius: 6px;
   border-left: 3px solid #A68A68;
+  flex: 1;
+}
+
+.no-note-line-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.no-btn-delete-note {
+  background: none;
+  border: none;
+  color: #FF4D4F;
+  cursor: pointer;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: color 0.2s;
+}
+
+.no-btn-delete-note:hover {
+  color: #D9363E;
 }
 
 .no-empty-message {

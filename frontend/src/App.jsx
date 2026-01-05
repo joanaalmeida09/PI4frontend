@@ -21,8 +21,15 @@ import NotFound from "./pages/Login/NotFound";
 import CriarMedico from "./pages/Backoffice/CriarMedico";
 import Pacientes from "./pages/Backoffice/Pacientes";
 import CriarPaciente from "./pages/Backoffice/CriarPaciente";
-import HistoricoDentario from "./pages/Backoffice/HistoricoDentario";
+import VerPaciente from "./pages/Backoffice/VerPaciente";
+import VerHistoricoDentario from "./pages/Backoffice/VerHistoricoDentario";
+import VerHistoricoMedico from "./pages/Backoffice/VerHistoricoMedico";
+import VerExamesClinicos from "./pages/Backoffice/VerExamesClinicos";
+import VerHabitosEstiloVida from "./pages/Backoffice/VerHabitosEstiloVida";
+import VerHistoricoDeclaracoes from "./pages/Backoffice/VerHistoricoDeclaracoes";import VerDependentes from './pages/Backoffice/VerDependentes';
+import VerNotasObservacoes from './pages/Backoffice/VerNotasObservacoes';import HistoricoDentario from "./pages/Backoffice/HistoricoDentario";
 import AgendaMedico from "./pages/Backoffice/Agenda/AgendaMedico";
+import VerPlanoDeTratamento from "./pages/Backoffice/VerPlanoDeTratamento";
 import PlanoDeTratamento from "./pages/Backoffice/PlanoDeTratamento";
 import HistoricoMedico from "./pages/Backoffice/HistoricoMedico";
 import ExamesClinicos from "./pages/Backoffice/ExamesClinicos";
@@ -52,6 +59,39 @@ function App() {
         <Route path="/Backoffice/criar-medico" element={<CriarMedico />} />
         <Route path="/Backoffice/pacientes" element={<Pacientes />} />
         <Route path="/Backoffice/pacientes/criar" element={<CriarPaciente />} />
+        <Route path="/Backoffice/pacientes/ver" element={<VerPaciente />} />
+        <Route
+          path="/Backoffice/pacientes/ver/historico-dentario"
+          element={<VerHistoricoDentario />}
+        />
+        <Route
+          path="/Backoffice/pacientes/ver/plano-tratamento"
+          element={<VerPlanoDeTratamento />}
+        />
+        <Route
+          path="/Backoffice/pacientes/ver/historico-medico"
+          element={<VerHistoricoMedico />}
+        />
+        <Route
+          path="/Backoffice/pacientes/ver/exames-clinicos"
+          element={<VerExamesClinicos />}
+        />
+        <Route
+          path="/Backoffice/pacientes/ver/habitos"
+          element={<VerHabitosEstiloVida />}
+        />
+        <Route
+          path="/Backoffice/pacientes/ver/historico-declaracoes"
+          element={<VerHistoricoDeclaracoes />}
+        />
+        <Route
+          path="/Backoffice/pacientes/ver/dependentes"
+          element={<VerDependentes />}
+        />
+        <Route
+          path="/Backoffice/pacientes/ver/notas-observacoes"
+          element={<VerNotasObservacoes />}
+        />
         <Route
           path="/Backoffice/pacientes/criar/historico-dentario"
           element={<HistoricoDentario />}

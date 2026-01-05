@@ -1,6 +1,6 @@
 import axios from "axios";
 
-export const API_URL = "https://pi4backend.onrender.com";
+export const API_URL = import.meta.env.VITE_API_URL || "https://pi4backend.onrender.com";
 
 export const api = axios.create({
   baseURL: API_URL,
@@ -8,6 +8,7 @@ export const api = axios.create({
     "Content-Type": "application/json",
   },
 });
+
 api.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem("token");

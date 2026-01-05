@@ -38,15 +38,15 @@
   padding: 40px 40px 40px 40px;
   position: relative;
   z-index: 1;
-  height: calc(100% - 105px);
+  height: auto;
   display: flex;
   flex-direction: column;
 }
 
 .hev-form {
   margin-top: 10px;
-  overflow-y: auto;
-  flex: 1;
+  overflow-y: visible;
+  flex: none;
   padding-right: 10px;
 }
 

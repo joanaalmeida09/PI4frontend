@@ -1,14 +1,19 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import { FaChevronLeft, FaFilePdf, FaCheckCircle, FaEye } from 'react-icons/fa';
+import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { FaChevronLeft, FaChevronRight, FaCloudUploadAlt, FaFilePdf, FaCheckCircle, FaTrash, FaEye, FaEdit, FaSave } from 'react-icons/fa';
 import { api } from '../../services/api';
 import '../../styles/planoDeTratamento.css';
 
 const VerPlanoDeTratamento = () => {
   const navigate = useNavigate();
-  const { id } = useParams(); // ID do paciente
-  const [treatmentPlans, setTreatmentPlans] = useState([]);
+  const location = useLocation();
+  const fileInputRef = useRef(null);
+  
+  const [idPerfis, setIdPerfis] = useState(null);
   const [nomePaciente, setNomePaciente] = useState("");
+  const [treatmentPlans, setTreatmentPlans] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
 
   // Função para obter as iniciais
   const getInitials = (name) => {
@@ -20,19 +25,42 @@ const VerPlanoDeTratamento = () => {
   };
 
   useEffect(() => {
-    if (id) {
-      // Buscar nome do paciente
-      api.get(`/pacientes/${id}`)
-         .then(res => {
-           const paciente = res.data.paciente || res.data;
-           setNomePaciente(paciente.nome || "");
-         })
-         .catch(err => console.error("Erro ao buscar nome:", err));
+    let id = location.state?.id_perfis;
+    let nome = location.state?.nome;
 
-      // Buscar planos
-      fetchPlans(id);
+    if (!id) {
+      const storedData = localStorage.getItem('paciente_wizard_data');
+      if (storedData) {
+        const parsed = JSON.parse(storedData);
+        id = parsed.id_perfis;
+        nome = parsed.nome;
+      }
     }
-  }, [id]);
+
+    if (id) {
+      setIdPerfis(id);
+      setNomePaciente(nome || "");
+      
+      if (!nome) {
+        api.get(`/pacientes/${id}`)
+           .then(res => {
+             const paciente = res.data.paciente || res.data;
+             if (paciente && paciente.nome) {
+               setNomePaciente(paciente.nome);
+               localStorage.setItem('paciente_wizard_data', JSON.stringify({
+                 id_perfis: id,
+                 nome: paciente.nome
+               }));
+             }
+           })
+           .catch(err => console.error("Erro ao buscar nome:", err));
+      }
+
+      fetchPlans(id);
+    } else {
+        navigate('/backoffice/pacientes');
+    }
+  }, [location.state, navigate]);
 
   const fetchPlans = async (patientId) => {
     try {
@@ -40,11 +68,13 @@ const VerPlanoDeTratamento = () => {
       if (res.data && res.data.planos) {
         setTreatmentPlans(res.data.planos.map(plano => ({
           id: plano.id_planos_tratamento,
-          title: plano.nome_plano || 'Plano de Tratamento',
-          fileName: plano.ficheiro_url ? 'Plano de Tratamento.pdf' : 'Sem ficheiro',
+          nome: plano.nome_plano || 'Plano de Tratamento',
+          fileName: plano.nome_ficheiro || (plano.nome_plano ? (plano.nome_plano + '.pdf') : 'Ficheiro'),
           fileSize: 'N/A',
           status: 'Concluído',
-          fileUrl: plano.ficheiro_url
+          fileUrl: plano.ficheiro_url,
+          date: plano.data_criacao ? new Date(plano.data_criacao).toLocaleDateString('pt-PT') : 'N/A',
+          isStored: true // Flag para indicar que já está na BD
         })));
       }
     } catch (error) {
@@ -52,59 +82,237 @@ const VerPlanoDeTratamento = () => {
     }
   };
 
+  const handleAttachClick = () => {
+    fileInputRef.current.click();
+  };
+
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setTreatmentPlans([...treatmentPlans, {
+        id: Date.now(), // ID temporário
+        nome: file.name.split('.')[0],
+        fileName: file.name,
+        fileSize: (file.size / 1024).toFixed(2) + ' KB',
+        status: 'Pendente',
+        file: file,
+        isStored: false
+      }]);
+    }
+    e.target.value = null;
+  };
+
+  const handleDelete = async (id, isStored) => {
+    if (isStored) {
+        if (window.confirm("Tem a certeza que deseja eliminar este plano?")) {
+            try {
+                await api.delete(`/planos-tratamento/${id}`);
+                setTreatmentPlans(treatmentPlans.filter(plan => plan.id !== id));
+            } catch (error) {
+                console.error("Erro ao eliminar plano:", error);
+                alert("Erro ao eliminar plano.");
+            }
+        }
+    } else {
+        // Se ainda não foi guardado, apenas remove da lista local
+        setTreatmentPlans(treatmentPlans.filter(plan => plan.id !== id));
+    }
+  };
+
+  const handleSave = async () => {
+    if (!idPerfis) return false;
+
+    setLoading(true);
+    try {
+      // Upload apenas dos novos planos
+      for (const plan of treatmentPlans) {
+        if (!plan.isStored && plan.file) {
+            const formData = new FormData();
+            formData.append('nome_plano', plan.nome);
+            formData.append('observacoes', ''); 
+            formData.append('file', plan.file);
+            
+            await api.post(`/pacientes/${idPerfis}/plano-tratamento`, formData, {
+                headers: { 'Content-Type': 'multipart/form-data' }
+            });
+        }
+      }
+      
+      alert("Alterações guardadas com sucesso!");
+      setIsEditing(false);
+      fetchPlans(idPerfis); // Recarregar lista para atualizar IDs e status
+      return true;
+    } catch (error) {
+        console.error("Erro ao guardar planos:", error);
+        alert("Erro ao guardar alguns planos.");
+        return false;
+    } finally {
+        setLoading(false);
+    }
+  };
+
+  const handleNext = async () => {
+    if (isEditing) {
+        const saved = await handleSave();
+        if (!saved) return;
+    }
+
+    // Navegar para o próximo passo (VerHistoricoMedico - a criar futuramente)
+    navigate('/backoffice/pacientes/ver/historico-medico', { 
+      state: { 
+        id_perfis: idPerfis,
+        nome: nomePaciente 
+      } 
+    });
+  };
+
   return (
     <div className="pt-container">
-      {/* Banner Superior */}
-      <div className="pt-banner">
+      <div className="pt-banner" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <button className="pt-btn-voltar" onClick={() => navigate('/backoffice/pacientes')}>
           <FaChevronLeft />
         </button>
+
+        <div style={{ display: 'flex', gap: '10px', marginRight: '40px', marginTop: '5px' }}>
+          {isEditing && (
+            <button 
+              type="button" 
+              onClick={() => setIsEditing(false)}
+              style={{ 
+                backgroundColor: 'rgba(255, 255, 255, 0.2)', 
+                color: 'white', 
+                border: '1px solid white', 
+                borderRadius: '4px',
+                padding: '8px 16px',
+                cursor: 'pointer', 
+                display: 'flex', 
+                alignItems: 'center', 
+                gap: '8px',
+                fontWeight: '600',
+                fontSize: '14px'
+              }}
+            >
+              Cancelar
+            </button>
+          )}
+          <button 
+              type="button" 
+              onClick={() => {
+                  if (isEditing) {
+                      handleSave();
+                  } else {
+                      setIsEditing(true);
+                  }
+              }}
+              style={{ 
+                  backgroundColor: 'white', 
+                  color: '#a08b70', 
+                  border: 'none', 
+                  borderRadius: '4px',
+                  padding: '8px 16px',
+                  cursor: 'pointer', 
+                  display: 'flex', 
+                  alignItems: 'center', 
+                  gap: '8px',
+                  fontWeight: '600',
+                  fontSize: '14px'
+              }}
+          >
+              {isEditing ? <><FaSave /> Guardar</> : <><FaEdit /> Editar Perfil</>}
+          </button>
+        </div>
       </div>
 
-      {/* Card Principal */}
       <div className="pt-form-card">
-        {/* Header do Card */}
         <div className="pt-card-header">
-          <div className="pt-avatar-placeholder">
+          <div className="pt-avatar-placeholder" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px', color: '#666', fontWeight: 'bold' }}>
             {getInitials(nomePaciente)}
           </div>
           <div className="pt-tabs-container">
             <div className="pt-tab">Plano de Tratamento</div>
+            <div className="pt-passos-info">
+              <span>passos 3/9</span>
+              <div className="pt-buttons-group">
+                <button type="button" className="pt-btn-proximo" onClick={handleNext} disabled={loading}>
+                  {loading ? "A guardar..." : "Próximo"} <FaChevronRight style={{ marginLeft: '8px' }} />
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Conteúdo */}
         <div className="pt-content">
-          {treatmentPlans.length === 0 ? (
-            <div className="pt-empty-state">
-              <p>Sem registo de planos de tratamento.</p>
+          <input 
+            type="file" 
+            ref={fileInputRef} 
+            style={{ display: 'none' }} 
+            onChange={handleFileChange}
+            accept=".pdf,.jpg,.jpeg,.png"
+          />
+
+          {isEditing && (
+            <div className="pt-file-upload-wrapper" style={{ 
+                border: '2px dashed #ccc', 
+                borderRadius: '8px', 
+                padding: '30px', 
+                textAlign: 'center',
+                marginBottom: treatmentPlans.length > 0 ? '20px' : '0',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: '15px',
+                backgroundColor: '#fafafa'
+            }}>
+                    <FaCloudUploadAlt size={50} color="#D0D4D9" />
+                    <span style={{ color: '#666', fontSize: '16px' }}>
+                    {treatmentPlans.length > 0 ? "Adicionar outro plano" : "Anexar Plano de Tratamento (PDF ou Imagem)"}
+                    </span>
+                    <button type="button" onClick={handleAttachClick} className="pt-btn-anexar" style={{ marginTop: '10px' }}>
+                    Escolher ficheiro
+                    </button>
             </div>
-          ) : (
+          )}
+
+          {treatmentPlans.length > 0 ? (
             <div className="pt-plans-list">
               {treatmentPlans.map((plan) => (
-                <div key={plan.id} className="pt-plan-item">
-                  <div className="pt-plan-title">{plan.title}</div>
+                <div key={plan.id} className="pt-file-preview">
                   <div className="pt-file-info">
-                    <FaFilePdf className="pt-file-icon" />
+                    <div className="pt-file-icon-wrapper">
+                        <FaFilePdf size={20} />
+                    </div>
                     <div className="pt-file-details">
                       <span className="pt-file-name">{plan.fileName}</span>
-                      <div className="pt-file-meta">
-                        <span className="pt-status-concluido">
-                          <FaCheckCircle /> {plan.status}
-                        </span>
-                      </div>
+                      <span className="pt-file-status">
+                        <FaCheckCircle size={14} style={{ color: '#27AE60' }} />
+                        Concluído • {plan.date || new Date().toLocaleDateString('pt-PT')}
+                      </span>
                     </div>
-                    <div className="pt-actions">
+                  </div>
+                  
+                  <div className="pt-file-actions">
                       {plan.fileUrl && (
-                        <div className="pt-action-btn" onClick={() => window.open(plan.fileUrl, '_blank')} title="Ver ficheiro">
+                        <a href={plan.fileUrl} target="_blank" rel="noopener noreferrer" className="pt-btn-ver">
                           <FaEye />
-                        </div>
+                          <span>Ver Documento</span>
+                        </a>
                       )}
-                    </div>
+                      {isEditing && (
+                        <button type="button" className="pt-btn-remover" onClick={() => handleDelete(plan.id, plan.isStored)}>
+                            <FaTrash />
+                            <span>Remover</span>
+                        </button>
+                      )}
                   </div>
                 </div>
               ))}
             </div>
+          ) : (
+            !isEditing && (
+                <div className="pt-empty-state">
+                <p>Sem registo de planos de tratamento.</p>
+                </div>
+            )
           )}
         </div>
       </div>

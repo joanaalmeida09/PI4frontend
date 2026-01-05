@@ -15,9 +15,9 @@ const HistoricoMedico = () => {
     condicoes_saude: '',
     medicamentos: '',
     alergias: '',
-    cirurgias: '',
+    cirurgias_ant: '',
     internamentos: '',
-    gravidez: '' 
+    gravidez: 'Nao' 
   });
 
   // Função para obter as iniciais
@@ -58,7 +58,7 @@ const HistoricoMedico = () => {
       }
 
       // Carregar dados existentes se houver
-      api.get(`/pacientes/${id}/historico-medico`)
+      api.get(`/historico-medico/${id}`)
          .then(res => {
            const dados = res.data;
            if (dados) {
@@ -66,9 +66,9 @@ const HistoricoMedico = () => {
                condicoes_saude: dados.condicoes_saude || '',
                medicamentos: dados.medicamentos || '',
                alergias: dados.alergias || '',
-               cirurgias: dados.cirurgias || '',
+               cirurgias_ant: dados.cirurgias_ant || '',
                internamentos: dados.internamentos || '',
-               gravidez: dados.gravidez || 'Nao'
+               gravidez: dados.gravidez ? 'Sim' : 'Nao'
              });
            }
          })
@@ -88,7 +88,11 @@ const HistoricoMedico = () => {
     if (!idPerfis) return;
     setLoading(true);
     try {
-      await api.post(`/pacientes/${idPerfis}/historico-medico`, formData);
+      const dataToSend = {
+        ...formData,
+        gravidez: formData.gravidez === 'Sim'
+      };
+      await api.post(`/pacientes/${idPerfis}/historico-medico`, dataToSend);
       
       if (location.state?.isEditMode) {
         navigate(`/backoffice/pacientes/${idPerfis}/historico-medico`);
@@ -197,8 +201,8 @@ const HistoricoMedico = () => {
               <label>Cirurgias anteriores</label>
               <input 
                 type="text" 
-                name="cirurgias"
-                value={formData.cirurgias}
+                name="cirurgias_ant"
+                value={formData.cirurgias_ant}
                 onChange={handleChange}
                 placeholder="Escreva algo aqui..." 
               />

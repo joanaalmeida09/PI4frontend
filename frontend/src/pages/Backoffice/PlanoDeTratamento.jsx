@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { FaChevronLeft, FaChevronRight, FaCloudUploadAlt, FaFilePdf, FaCheckCircle, FaTrash, FaEye } from 'react-icons/fa';
+import { api } from '../../services/api';
 import '../../styles/planoDeTratamento.css';
 
 const PlanoDeTratamento = () => {
@@ -8,6 +9,7 @@ const PlanoDeTratamento = () => {
   const location = useLocation();
   const fileInputRef = useRef(null);
   const [treatmentPlans, setTreatmentPlans] = useState([]);
+  const [loading, setLoading] = useState(false);
   
   const [idPerfis, setIdPerfis] = useState(null);
   const [nomePaciente, setNomePaciente] = useState("");
@@ -47,8 +49,11 @@ const PlanoDeTratamento = () => {
         id: Date.now(),
         nome: file.name.split('.')[0], // Usa o nome do ficheiro como título do plano
         fileName: file.name,
-        fileSize: '60KB of 120KB', // Dados fictícios
-        status: 'Concluído' // Status fictício
+        fileSize: (file.size / 1024).toFixed(2) + ' KB',
+        status: 'Pendente',
+        file: file, // Guarda o objeto File para upload
+        fileUrl: URL.createObjectURL(file), // URL temporária para visualização
+        date: new Date().toLocaleDateString('pt-PT')
       }]);
     }
     // Reset do input para permitir selecionar o mesmo ficheiro novamente se necessário
@@ -59,14 +64,50 @@ const PlanoDeTratamento = () => {
     setTreatmentPlans(treatmentPlans.filter(plan => plan.id !== id));
   };
 
-  const handleNext = () => {
-    alert("Plano de Tratamento guardado com sucesso!");
-    navigate('/backoffice/pacientes/criar/historico-medico', { 
-      state: { 
-        id_perfis: idPerfis,
-        nome: nomePaciente 
-      } 
-    });
+  const handleNext = async () => {
+    if (!idPerfis) {
+        alert("Erro: ID do paciente não encontrado.");
+        return;
+    }
+
+    setLoading(true);
+    try {
+      // Upload de cada plano
+      for (const plan of treatmentPlans) {
+        if (plan.file) {
+            const formData = new FormData();
+            formData.append('nome_plano', plan.nome);
+            formData.append('observacoes', ''); 
+            formData.append('file', plan.file);
+            
+            await api.post(`/pacientes/${idPerfis}/plano-tratamento`, formData, {
+                headers: { 'Content-Type': 'multipart/form-data' }
+            });
+        }
+      }
+      
+      alert("Planos de Tratamento guardados com sucesso!");
+      navigate('/backoffice/pacientes/criar/historico-medico', { 
+        state: { 
+          id_perfis: idPerfis,
+          nome: nomePaciente 
+        } 
+      });
+    } catch (error) {
+        console.error("Erro ao guardar planos:", error);
+        alert("Erro ao guardar alguns planos.");
+    } finally {
+        setLoading(false);
+    }
+  };
+
+  // Função para obter as iniciais
+  const getInitials = (name) => {
+    if (!name) return '';
+    const names = name.trim().split(' ');
+    if (names.length === 0) return '';
+    if (names.length === 1) return names[0].charAt(0).toUpperCase();
+    return (names[0].charAt(0) + names[names.length - 1].charAt(0)).toUpperCase();
   };
 
   return (
@@ -82,14 +123,16 @@ const PlanoDeTratamento = () => {
       <div className="pt-form-card">
         {/* Header do Card */}
         <div className="pt-card-header">
-          <div className="pt-avatar-placeholder"></div>
+          <div className="pt-avatar-placeholder" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px', color: '#666', fontWeight: 'bold' }}>
+             {getInitials(nomePaciente)}
+          </div>
           <div className="pt-tabs-container">
             <div className="pt-tab">Plano de Tratamento</div>
             <div className="pt-passos-info">
               <span>passos 3/9</span>
               <div className="pt-buttons-group">
-                <button type="button" className="pt-btn-proximo" onClick={handleNext}>
-                  Próximo <FaChevronRight style={{ marginLeft: '8px' }} />
+                <button type="button" className="pt-btn-proximo" onClick={handleNext} disabled={loading}>
+                  {loading ? "A guardar..." : "Próximo"} <FaChevronRight style={{ marginLeft: '8px' }} />
                 </button>
               </div>
             </div>
@@ -133,46 +176,31 @@ const PlanoDeTratamento = () => {
           {treatmentPlans.length > 0 && (
             <div className="pt-plans-list">
               {treatmentPlans.map((plan) => (
-                <div key={plan.id} className="pt-plan-item" style={{ 
-                    display: 'flex', 
-                    alignItems: 'center', 
-                    justifyContent: 'space-between',
-                    padding: '15px',
-                    border: '1px solid #eee',
-                    borderRadius: '8px',
-                    marginTop: '10px',
-                    backgroundColor: '#fff',
-                    boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
-                }}>
-                  <div className="pt-file-info" style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-                    <div className="pt-file-icon-wrapper" style={{ 
-                        width: '40px', 
-                        height: '40px', 
-                        borderRadius: '50%', 
-                        backgroundColor: '#f0f2f5',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center'
-                    }}>
-                        <FaFilePdf size={20} color="#e74c3c" />
+                <div key={plan.id} className="pt-file-preview">
+                  <div className="pt-file-info">
+                    <div className="pt-file-icon-wrapper">
+                        <FaFilePdf size={20} />
                     </div>
-                    <div className="pt-file-details" style={{ display: 'flex', flexDirection: 'column' }}>
-                      <span className="pt-file-name" style={{ fontWeight: '500', color: '#333' }}>{plan.fileName}</span>
-                      <div className="pt-file-meta" style={{ fontSize: '12px', color: '#888', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <span>{plan.fileSize}</span>
-                        <span className="pt-status-concluido" style={{ color: '#27ae60', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                          <FaCheckCircle size={10} /> {plan.status}
-                        </span>
-                      </div>
+                    <div className="pt-file-details">
+                      <span className="pt-file-name">{plan.fileName}</span>
+                      <span className="pt-file-status">
+                        <FaCheckCircle size={14} style={{ color: plan.status === 'Concluído' ? '#27AE60' : '#F59E0B' }} />
+                        {plan.status} • {plan.date || new Date().toLocaleDateString('pt-PT')}
+                      </span>
                     </div>
-                    <div className="pt-actions">
-                      <div className="pt-action-btn" onClick={() => window.open(plan.fileUrl, '_blank')} title="Ver ficheiro">
-                        <FaEye />
-                      </div>
-                      <div className="pt-action-btn delete" onClick={() => handleDelete(plan.id)} title="Eliminar">
-                        <FaTrash />
-                      </div>
-                    </div>
+                  </div>
+                  
+                  <div className="pt-file-actions">
+                      {plan.fileUrl && (
+                        <a href={plan.fileUrl} target="_blank" rel="noopener noreferrer" className="pt-btn-ver">
+                          <FaEye />
+                          <span>Ver Documento</span>
+                        </a>
+                      )}
+                      <button type="button" className="pt-btn-remover" onClick={() => handleDelete(plan.id)}>
+                          <FaTrash />
+                          <span>Remover</span>
+                      </button>
                   </div>
                 </div>
               ))}

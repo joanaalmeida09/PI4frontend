@@ -156,102 +156,150 @@
   text-align: center;
 }
 
-.ec-header-actions {
+.ec-file-upload-wrapper {
   display: flex;
-  justify-content: flex-end;
+  flex-direction: column;
   align-items: center;
-  margin-bottom: 20px;
-}
-
-.ec-title {
-  font-size: 18px;
-  font-weight: 700;
-  color: #422C20;
-  margin-right: auto; /* Push title to left if needed, though we removed it in previous page */
-}
-
-.ec-btn-anexar {
-  background: linear-gradient(to right, #907041, #A68A68);
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 6px;
-  font-weight: 600;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-.ec-btn-anexar:hover {
-  background: linear-gradient(to right, #7a5e36, #8e7455);
-}
-
-/* List Item Style */
-.ec-file-item {
-  border: 1px solid #EAEAEA;
-  border-radius: 8px;
-  padding: 20px;
-  margin-bottom: 15px;
-  display: flex;
-  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  border: 2px dashed #EAEAEA;
+  border-radius: 12px;
+  background-color: #FAFAFA;
+  transition: all 0.3s ease;
   gap: 15px;
+  text-align: center;
 }
 
-.ec-file-icon-pdf {
-  font-size: 28px;
-  color: #E74C3C;
+.ec-file-upload-wrapper:hover {
+  border-color: #907041;
+  background-color: #FDFBF9;
 }
 
-.ec-file-icon-img {
-  font-size: 28px;
-  color: #422C20;
-}
-
-.ec-file-details {
-  flex: 1;
-}
-
-.ec-file-name {
-  font-weight: 700;
-  font-size: 15px;
-  color: #422C20;
-  display: block;
-  margin-bottom: 4px;
-}
-
-.ec-file-meta {
-  font-size: 13px;
-  color: #757575;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.ec-status-concluido {
-  color: #27AE60;
-  display: flex;
-  align-items: center;
-  gap: 4px;
+.ec-file-upload-wrapper span {
+  color: #888;
+  font-size: 14px;
   font-weight: 500;
 }
 
-.ec-actions {
-  display: flex;
-  gap: 15px;
-  align-items: center;
-}
-
-.ec-action-btn {
-  color: #757575;
-  font-size: 18px;
+.ec-btn-procurar {
+  background: linear-gradient(to right, #907041, #A68A68);
+  border: none;
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: white !important;
   cursor: pointer;
-  padding: 5px;
-  transition: color 0.2s;
+  font-weight: 600;
+  transition: opacity 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.ec-action-btn:hover {
+.ec-btn-procurar:hover {
+  opacity: 0.9;
+}
+
+.ec-file-preview {
+  margin-top: 15px;
+  padding: 16px 20px;
+  background: #FFFFFF;
+  border: 1px solid #E0E0E0;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.ec-file-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ec-file-icon-wrapper {
+  width: 42px;
+  height: 42px;
+  background-color: #FFF5E6;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: #907041;
+  flex-shrink: 0;
 }
 
-.ec-action-btn.delete:hover {
-  color: #E74C3C;
+.ec-file-details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ec-file-name {
+  font-weight: 600;
+  color: #2C3E50;
+  font-size: 14px;
+}
+
+.ec-file-status {
+  font-size: 12px;
+  color: #27AE60;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ec-file-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ec-btn-ver {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  color: #64748B;
+  padding: 0 12px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px;
+  height: 32px;
+  line-height: 1;
+}
+
+.ec-btn-ver:hover {
+  background: #F1F5F9;
+  color: #1E293B;
+  border-color: #CBD5E1;
+}
+
+.ec-btn-remover {
+  background: #FEF2F2;
+  border: 1px solid #FEE2E2;
+  color: #DC2626;
+  padding: 0 12px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 600;
+  font-size: 13px;
+  height: 32px;
+  line-height: 1;
+}
+
+.ec-btn-remover:hover {
+  background: #FEE2E2;
+  color: #B91C1C;
+  border-color: #FECACA;
 }

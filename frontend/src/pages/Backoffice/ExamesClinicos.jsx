@@ -178,39 +178,17 @@ const ExamesClinicos = () => {
       <div className="ec-form-card">
         {/* Header do Card */}
         <div className="ec-card-header">
-          <div className="ec-avatar-placeholder">
+          <div className="ec-avatar-placeholder" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px', color: '#666', fontWeight: 'bold' }}>
             {getInitials(nomePaciente)}
           </div>
           <div className="ec-tabs-container">
-            <div className="ec-tab">Exames Clínicos</div>
+            <div className="ec-tab active">Exames Clínicos</div>
             <div className="ec-passos-info">
-              {!location.state?.isEditMode && <span>passos 5/9</span>}
+              <span>passos 5/9</span>
               <div className="ec-buttons-group">
-                {location.state?.isEditMode ? (
-                  <>
-                    <button 
-                      type="button" 
-                      className="ec-btn-anterior" 
-                      onClick={() => navigate(`/backoffice/pacientes/${idPerfis}/exames-clinicos`)}
-                      style={{ marginRight: '10px' }}
-                    >
-                      Cancelar edição
-                    </button>
-                    <button 
-                      type="button" 
-                      className="ec-btn-proximo" 
-                      onClick={handleNext}
-                    >
-                      Editar Perfil
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <button type="button" className="ec-btn-proximo" onClick={handleNext}>
-                      Próximo <FaChevronRight style={{ marginLeft: '8px' }} />
-                    </button>
-                  </>
-                )}
+                <button type="button" className="ec-btn-proximo" onClick={handleNext}>
+                  Próximo <FaChevronRight style={{ marginLeft: '8px' }} />
+                </button>
               </div>
             </div>
           </div>
@@ -227,113 +205,47 @@ const ExamesClinicos = () => {
           />
 
           {/* Área de Upload estilo HistoricoDentario */}
-          <div className="ec-file-upload-wrapper" style={{ 
-              border: '2px dashed #ccc', 
-              borderRadius: '8px', 
-              padding: '30px', 
-              textAlign: 'center',
-              marginBottom: files.length > 0 ? '20px' : '0',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              gap: '15px',
-              backgroundColor: '#fafafa'
-           }}>
-                <FaCloudUploadAlt size={50} color="#D0D4D9" />
-                <span style={{ color: '#666', fontSize: '16px' }}>
-                  {files.length > 0 ? "Adicionar outro exame" : "Anexar Exame Clínico (PDF ou Imagem)"}
-                </span>
-                <button type="button" onClick={handleAttachClick} className="ec-btn-anexar" style={{ marginTop: '10px' }}>
-                  {uploading ? "A carregar..." : "Escolher ficheiro"}
-                </button>
-           </div>
+          <div className="ec-file-upload-wrapper" style={{ marginBottom: files.length > 0 ? '20px' : '0' }}>
+            <FaCloudUploadAlt size={40} color="#D0D4D9" />
+            <span>
+              {files.length > 0 ? "Adicionar outro exame ou documento" : "Anexar exames clínicos ou documentos (PDF ou Imagem)"}
+            </span>
+            <button type="button" onClick={handleAttachClick} className="ec-btn-procurar">
+              {uploading ? "A carregar..." : "Escolher ficheiro"}
+            </button>
+          </div>
 
-          {files.length > 0 && (
-            <div className="ec-files-list">
-              {files.map((file) => (
-                <div key={file.id} className="ec-file-item" style={{ 
-                    display: 'flex', 
-                    alignItems: 'center', 
-                    justifyContent: 'space-between',
-                    padding: '15px',
-                    border: '1px solid #eee',
-                    borderRadius: '8px',
-                    marginTop: '10px',
-                    backgroundColor: '#fff',
-                    boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
-                }}>
-                  <div className="ec-file-info" style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-                    <div className="ec-file-icon-wrapper" style={{ 
-                        width: '40px', 
-                        height: '40px', 
-                        borderRadius: '50%', 
-                        backgroundColor: '#f0f2f5',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center'
-                    }}>
-                        {file.type === 'pdf' ? (
-                            <FaFilePdf size={20} color="#e74c3c" />
-                        ) : (
-                            <FaImage size={20} color="#3498db" />
-                        )}
+          <div className="ec-files-list" style={{ overflowY: 'auto', flex: 1 }}>
+            {files.length === 0 ? (
+              <div className="ec-empty-state">
+                <p>Nenhum exame clínico registado.</p>
+              </div>
+            ) : (
+              files.map(file => (
+                <div key={file.id} className="ec-file-preview">
+                  <div className="ec-file-info">
+                    <div className="ec-file-icon-wrapper">
+                      {file.type === 'pdf' ? <FaFilePdf size={20} /> : <FaImage size={20} />}
                     </div>
-                    <div className="ec-file-details" style={{ display: 'flex', flexDirection: 'column' }}>
-                      <span className="ec-file-name" style={{ fontWeight: '500', color: '#333' }}>{file.name}</span>
-                      <div className="ec-file-meta" style={{ fontSize: '12px', color: '#888', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <span className="ec-status-concluido" style={{ color: '#27ae60', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                          <FaCheckCircle size={10} /> {file.status}
-                        </span>
+                    <div className="ec-file-details">
+                      <span className="ec-file-name">{file.name}</span>
+                      <div className="ec-file-status">
+                        <FaCheckCircle /> {file.status} {file.date && `• ${new Date(file.date).toLocaleDateString()}`}
                       </div>
                     </div>
                   </div>
-                  
-                  <div className="ec-actions" style={{ display: 'flex', gap: '15px' }}>
-                    <a 
-                        href={file.url} 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        style={{ 
-                          color: '#3498db', 
-                          cursor: 'pointer',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          padding: '5px',
-                          borderRadius: '4px',
-                          transition: 'background-color 0.2s'
-                        }}
-                        title="Ver"
-                        onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#f0f7fa'}
-                        onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
-                    >
-                        <FaEye size={20} />
+                  <div className="ec-file-actions">
+                    <a href={file.url} target="_blank" rel="noopener noreferrer" className="ec-btn-ver">
+                      <FaEye /> Ver Documento
                     </a>
-                    <button 
-                      onClick={() => handleDelete(file.id)} 
-                      style={{ 
-                        border: 'none', 
-                        background: 'none', 
-                        cursor: 'pointer', 
-                        color: '#e74c3c', 
-                        padding: '5px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        borderRadius: '4px',
-                        transition: 'background-color 0.2s'
-                      }} 
-                      title="Remover"
-                      onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#fce8e6'}
-                      onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
-                    >
-                        <FaTrash size={18} />
+                    <button className="ec-btn-remover" onClick={() => handleDelete(file.id)}>
+                      <FaTrash /> Remover
                     </button>
                   </div>
                 </div>
-              ))}
-            </div>
-          )}
+              ))
+            )}
+          </div>
         </div>
       </div>
     </div>

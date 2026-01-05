@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { FaPlus, FaSearch, FaEllipsisH, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import { api } from '../../services/api';
 import '../../styles/pacientes.css';
 
 const Pacientes = () => {
+  const navigate = useNavigate();
   const [pacientes, setPacientes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [openMenuId, setOpenMenuId] = useState(null); 
@@ -16,9 +17,9 @@ const Pacientes = () => {
   const fetchPacientes = async () => {
     try {
       const response = await api.get('/pacientes');
-      // Ordenar por ID decrescente (mais recente primeiro)
-      const listaOrdenada = (response.data.pacientes || []).sort((a, b) => b.id_perfis - a.id_perfis);
-      setPacientes(listaOrdenada);
+      // O backend agora envia a lista diretamente (array)
+      const data = Array.isArray(response.data) ? response.data : (response.data.pacientes || []);
+      setPacientes(data);
     } catch (error) {
       console.error("Erro ao buscar pacientes:", error);
     } finally {
@@ -118,7 +119,7 @@ const Pacientes = () => {
                     
                     {openMenuId === paciente.id_perfis && (
                       <div className="dropdown-menu">
-                        <button className="dropdown-item">Ver perfil</button>
+                        <button className="dropdown-item" onClick={() => navigate('/backoffice/pacientes/ver', { state: { id_perfis: paciente.id_perfis, nome: paciente.nome } })}>Ver perfil</button>
                         <button className="dropdown-item" onClick={() => handleDelete(paciente.id_perfis)}>Eliminar perfil</button>
                       </div>
                     )}

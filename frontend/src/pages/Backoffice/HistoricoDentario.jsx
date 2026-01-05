@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { FaChevronLeft, FaChevronRight, FaFilePdf, FaEye } from 'react-icons/fa';
+import { FaChevronLeft, FaChevronRight, FaFilePdf, FaEye, FaTrash } from 'react-icons/fa';
 import { api } from '../../services/api';
 import axios from 'axios';
 import '../../styles/historicoDentario.css';
@@ -163,10 +163,11 @@ const HistoricoDentario = () => {
 
     setLoading(true);
     try {
-      // Atualizar o campo com todos os URLs
+      // Atualizar o campo com todos os URLs e Nomes
       const finalFormData = {
         ...formData,
-        ficheiro_consentimento_url: files.map(f => f.url).join(',')
+        ficheiro_consentimento_url: files.map(f => f.url).join(','),
+        ficheiro_nomes: files.map(f => f.name).join(',')
       };
 
       await api.post(`/pacientes/${idPerfis}/historico-dentario`, finalFormData);
@@ -302,26 +303,25 @@ const HistoricoDentario = () => {
                           href={file.url} 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          className="btn-ver-documento"
+                          className="hd-btn-ver"
                         >
-                          <FaEye /> Ver
+                          <FaEye /> <span>Ver</span>
                         </a>
 
                         <a 
                           href={file.url.replace('/upload/', '/upload/fl_attachment/')} 
-                          className="btn-ver-documento"
-                          style={{ marginLeft: '5px' }}
+                          className="hd-btn-ver"
                           download
                         >
-                          <FaFilePdf /> Descarregar
+                          <FaFilePdf /> <span>Descarregar</span>
                         </a>
 
                         <button 
                           type="button"
                           onClick={() => handleRemoveFile(index)}
-                          className="btn-remover-documento"
+                          className="hd-btn-remover"
                         >
-                          Remover
+                          <FaTrash /> <span>Remover</span>
                         </button>
                       </div>
                     </div>
