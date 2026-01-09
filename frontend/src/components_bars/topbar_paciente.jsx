@@ -1,6 +1,7 @@
 import "../styles/layout.css";
 import { FaUser, FaChevronDown } from "react-icons/fa";
 import { useEffect, useState, useRef } from "react";
+import { AiFillPlusCircle } from "react-icons/ai";
 
 
 export default function Topbar() {
@@ -63,7 +64,8 @@ export default function Topbar() {
 
         {open && (
           <div className="dropdown">
-            <div className="dropdown-header">Dependentes</div>
+            <div className="dropdown-header">Dependentes  <div className="containers-botao"> <AiFillPlusCircle className="botao-dependentes"/> </div> </div>
+
 
             <div className="dropdown-item">
               <div className="avatar">SC</div>

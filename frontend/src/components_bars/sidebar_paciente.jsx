@@ -13,6 +13,8 @@ import { LuBookHeart, LuNotebookPen } from "react-icons/lu";
 import { CgNotes } from "react-icons/cg";
 import { IoMdSettings } from "react-icons/io";
 import { useNavigate } from "react-router-dom";
+import { RiContractLine } from "react-icons/ri";
+import { IoMdInformationCircleOutline } from "react-icons/io";
 import AuthService from "../pages/Login/AuthService";
 
 export default function Sidebar() {
@@ -82,7 +84,7 @@ export default function Sidebar() {
           className={`textosidebar ${location.pathname === "/paciente/consultas" ? "active" : ""
             }`}
         >
-          <IoMdSettings /> Sobre Consultas
+          <IoMdInformationCircleOutline /> Sobre Consultas
         </Link>
 
         <Link
@@ -90,7 +92,7 @@ export default function Sidebar() {
           className={`textosidebar ${location.pathname === "/paciente/termos" ? "active" : ""
             }`}
         >
-          <IoMdSettings /> Termos e Condições
+          <RiContractLine /> Termos e Condições
         </Link>
       </nav>
 
