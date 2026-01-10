@@ -64,7 +64,7 @@ export default function Topbar() {
 
         {open && (
           <div className="dropdown">
-            <div className="dropdown-header">Dependentes  <div className="containers-botao"> <AiFillPlusCircle className="botao-dependentes"/> </div> </div>
+            <div className="dropdown-header">Dependentes</div>
 
 
             <div className="dropdown-item">
