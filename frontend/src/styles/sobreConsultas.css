@@ -1,24 +1,20 @@
-* {
-  box-sizing: border-box;
-   font-family: 'Inter', sans-serif;
-}
 
 /* CONTENTOR DA PÁGINA */
-.page {
-  width: 100%;
-  padding: 40px 20px;
-  display: flex;
-  justify-content: center;
+
+.page-gradiante{
+   height: 25%;
+   background: linear-gradient(to right, #907041, #a68a68);
 }
 
 /* CAIXA CENTRAL */
 .card {
   background: #ffffff;
   width: 100%;
+  max-width: 1150px;
   border-radius: 14px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
   padding: 50px 80px;
-  
+  margin: 50px 50px;
 }
 
 /* TÍTULO */

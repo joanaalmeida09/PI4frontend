@@ -74,6 +74,7 @@ export default function CriarMedico() {
   };
 
   return (
+    <div className="medico-gradiante">
     <div className="medico-page">
       <div className="medico-card">
 
@@ -175,6 +176,7 @@ export default function CriarMedico() {
         </div>
 
       </div>
+    </div>
     </div>
   );
 }

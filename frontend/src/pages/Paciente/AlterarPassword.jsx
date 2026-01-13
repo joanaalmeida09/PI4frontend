@@ -8,6 +8,9 @@ export default function AlterarPassword() {
   const [confirmacao, setConfirmacao] = useState("");
   const [erro, setErro] = useState("");
   const [sucesso, setSucesso] = useState("");
+  const [showAtual, setShowAtual] = useState(false);
+  const [showNova, setShowNova] = useState(false);
+  const [showConfirmacao, setShowConfirmacao] = useState(false);
 
   const handleSubmit = async () => {
     setErro("");
@@ -29,13 +32,10 @@ export default function AlterarPassword() {
     }
 
     try {
-      const response = await api.post(
-        "/auth/change-password",
-        {
-          palavra_passe_atual: atual,
-          nova_palavra_passe: nova,
-        }
-      );
+      const response = await api.post("/auth/change-password", {
+        palavra_passe_atual: atual,
+        nova_palavra_passe: nova,
+      });
 
       setSucesso(response.data.message);
 
@@ -49,70 +49,100 @@ export default function AlterarPassword() {
   };
 
   return (
-    <div className="password-page">
-      <div className="password-card">
-        <div className="password-header">
-          <h1>Alterar Palavra-passe</h1>
+    <div className="password-gradiante">
+      <div className="password-page">
+        <div className="password-card">
+          <div className="password-header">
+            <h1>Alterar Palavra-passe</h1>
 
-          <button type="button" className="btn-guardar" onClick={handleSubmit}>
-            Guardar
-          </button>
+            <button
+              type="button"
+              className="btn-guardar"
+              onClick={handleSubmit}
+            >
+              Guardar
+            </button>
+          </div>
+          {sucesso && (
+            <div
+              style={{
+                backgroundColor: "#e6f4ea",
+                color: "#2e7d32",
+                padding: "10px 15px",
+                borderRadius: "6px",
+                marginBottom: "20px",
+              }}
+            >
+              {sucesso}
+            </div>
+          )}
+
+          {erro && (
+            <div
+              style={{
+                backgroundColor: "#fdecea",
+                color: "#c62828",
+                padding: "10px 15px",
+                borderRadius: "6px",
+                marginBottom: "20px",
+              }}
+            >
+              {erro}
+            </div>
+          )}
+          <form className="password-form">
+            <div className="form-group">
+              <label>Palavra-passe atual *</label>
+
+              <input
+                type={showAtual ? "text" : "password"}
+                placeholder="Digite a palavra-passe atual"
+                value={atual}
+                onChange={(e) => setAtual(e.target.value)}
+              />
+
+              <span
+                className="eye-icon material-icons"
+                onClick={() => setShowAtual(!showAtual)}
+              >
+                {showAtual ? "visibility_off" : "visibility"}
+              </span>
+            </div>
+
+            <div className="form-group">
+              <label>Nova palavra-passe *</label>
+
+              <input
+                type={showNova ? "text" : "password"}
+                placeholder="Digite a nova palavra-passe"
+                value={nova}
+                onChange={(e) => setNova(e.target.value)}
+              />
+
+              <span
+                className="eye-icon material-icons"
+                onClick={() => setShowNova(!showNova)}
+              >
+                {showNova ? "visibility_off" : "visibility"}
+              </span>
+            </div>
+
+            <div className="form-group">
+              <label>Confirmação da palavra-passe *</label>
+              <input
+                type={showConfirmacao ? "text" : "password"}
+                value={confirmacao}
+                onChange={(e) => setConfirmacao(e.target.value)}
+              />
+              <span
+                className="eye-icon material-icons"
+                onClick={() => setShowConfirmacao(!showConfirmacao)}
+              >
+                {showConfirmacao ? "visibility_off" : "visibility"}
+              </span>
+            </div>
+          </form>
         </div>
-        {sucesso && (
-          <div
-            style={{
-              backgroundColor: "#e6f4ea",
-              color: "#2e7d32",
-              padding: "10px 15px",
-              borderRadius: "6px",
-              marginBottom: "20px",
-            }}
-          >
-            {sucesso}
-          </div>
-        )}
-
-        {erro && (
-          <div
-            style={{
-              backgroundColor: "#fdecea",
-              color: "#c62828",
-              padding: "10px 15px",
-              borderRadius: "6px",
-              marginBottom: "20px",
-            }}
-          >
-            {erro}
-          </div>
-        )}
-        <form className="password-form">
-          <div className="form-group">
-            <label>Palavra-passe atual *</label>
-            <input
-              type="password"
-              value={atual}
-              onChange={(e) => setAtual(e.target.value)}
-            />
-          </div>
-
-          <div className="form-group">
-            <label>Nova palavra-passe *</label>
-            <input
-              type="password"
-              value={nova}
-              onChange={(e) => setNova(e.target.value)}
-            />
-          </div>
-
-          <div className="form-group">
-            <label>Confirmação da palavra-passe *</label>
-            <input
-              type="password"
-              value={confirmacao}
-              onChange={(e) => setConfirmacao(e.target.value)}
-            />
-          </div>
-        </form>
       </div>
     </div>
   );

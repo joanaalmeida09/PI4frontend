@@ -1,6 +1,6 @@
-* {
-  box-sizing: border-box;
-   font-family: 'Inter', sans-serif;
+.medico-gradiante {
+  height: 25%;
+  background: linear-gradient(to right, #907041, #a68a68);
 }
 
 .medico-page {

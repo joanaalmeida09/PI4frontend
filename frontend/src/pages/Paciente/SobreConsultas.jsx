@@ -2,7 +2,7 @@ import "../../styles/sobreConsultas.css";
 
 export default function SobreConsultas() {
   return (
-    
+    <div className="page-gradiante">
       <div className="card">
         <h1>Sobre Consultas</h1>
         <div className="sobre-content">
@@ -39,6 +39,6 @@ export default function SobreConsultas() {
           </div>
         </div>
       </div>
-    
+    </div>
   );
 }
