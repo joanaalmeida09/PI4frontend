@@ -40,6 +40,7 @@ import NotasObservacoes from "./pages/Backoffice/NotasObservacoes";
 import Consentimentos from "./pages/Backoffice/Consentimentos";
 
 // Páginas de Paciente
+import Perfil from "./pages/Paciente/Perfil";
 import AlterarPassword from "./pages/Paciente/AlterarPassword";
 import SobreConsultas from "./pages/Paciente/SobreConsultas";
 import TermosCondicoesPaciente from "./pages/Paciente/TermosCondicoes";
@@ -143,6 +144,7 @@ function App() {
           element={<AlterarPassword />}
         />
         <Route path="/paciente/consultas" element={<SobreConsultas />} />
+         <Route path="/paciente/perfil" element={<Perfil />} />
         <Route path="/paciente/termos" element={<TermosCondicoesPaciente />} />
                 <Route path="/paciente/notificacoes" element={<Notificacoes />} />
 

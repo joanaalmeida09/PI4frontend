@@ -1,0 +1,576 @@
+.hdec-container {
+  padding: 0;
+  background-color: #F8F9FB;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.hdec-banner {
+  height: 160px;
+  background: linear-gradient(to right, #907041, #A68A68);
+  width: 100%;
+  padding: 20px 30px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.hdec-btn-voltar {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin-top: 5px;
+  margin-left: 5px;
+}
+
+.hdec-form-card {
+  background-color: white;
+  margin: -85px 30px 30px 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+  padding: 40px 40px 40px 40px;
+  position: relative;
+  z-index: 1;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.hdec-content {
+  margin-top: 10px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.hdec-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  border-bottom: 1px solid #EAEAEA;
+  padding-bottom: 0;
+  position: relative;
+}
+
+.hdec-avatar-placeholder {
+  width: 90px;
+  height: 90px;
+  background-color: #D9D9D9;
+  border-radius: 50%;
+  border: none;
+  position: absolute;
+  top: -80px;
+  left: 25px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: #555;
+  font-weight: bold;
+}
+
+.hdec-tabs-container {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-left: 25px;
+}
+
+.hdec-tab {
+  width: 180px;
+  text-align: center;
+  padding: 12px 0;
+  font-weight: 600;
+  color: #422C20;
+  border-bottom: 3px solid #422C20;
+  cursor: pointer;
+  font-size: 15px;
+  margin-bottom: -1px;
+}
+
+.hdec-passos-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  justify-content: flex-end;
+}
+
+.hdec-passos-info span {
+  color: #C0C4C9;
+  font-size: 13px;
+}
+
+.hdec-btn-proximo {
+  background: #907041;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.hdec-btn-proximo:hover {
+  background: #7a5e36;
+}
+
+.hdec-files-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.hdec-file-card {
+  background: #FFFFFF;
+  border: 1px solid #EAEAEA;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: all 0.2s ease;
+}
+
+.hdec-file-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  border-color: #907041;
+}
+
+.hdec-file-icon {
+  width: 45px;
+  height: 45px;
+  background: #FDF8F3;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #907041;
+  font-size: 20px;
+}
+
+.hdec-file-info {
+  flex: 1;
+}
+
+.hdec-file-name {
+  font-weight: 600;
+  color: #422C20;
+  font-size: 14px;
+  margin: 0 0 4px 0;
+}
+
+.hdec-file-date {
+  color: #8E8E8E;
+  font-size: 12px;
+  margin: 0;
+}
+
+.hdec-file-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hdec-btn-view {
+  background: #FDF8F3;
+  color: #907041;
+  border: 1px solid #F3E9DE;
+  padding: 0 12px;
+  height: 32px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.hdec-btn-view:hover {
+  background: #907041;
+  color: white;
+}
+
+.hdec-btn-delete {
+  background: #FFF5F5;
+  color: #FF4D4F;
+  border: 1px solid #FFD8D8;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.hdec-btn-delete:hover {
+  background: #FF4D4F;
+  color: white;
+}
+
+.hdec-add-file-container {
+  margin-top: 10px;
+}
+
+.hdec-btn-add-file {
+  background: white;
+  color: #907041;
+  border: 2px dashed #D9C5B2;
+  width: 100%;
+  padding: 15px;
+  border-radius: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.hdec-btn-add-file:hover {
+  background: #FDF8F3;
+  border-color: #907041;
+}
+
+.hdec-no-data {
+  color: #8E8E8E;
+  font-style: italic;
+  text-align: center;
+  padding: 40px;
+  background: #F9F9F9;
+  border-radius: 12px;
+  border: 1px dashed #EAEAEA;
+}
+
+.hdec-consultations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hdec-consulta-card {
+  background: white;
+  border: 1px solid #EAEAEA;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+
+.hdec-consulta-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #F5F5F5;
+  padding-bottom: 15px;
+}
+
+.hdec-consulta-header h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #422C20;
+  margin: 0;
+}
+
+.hdec-btn-emitir {
+  background: none;
+  border: none;
+  color: #422C20;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hdec-btn-emitir:hover {
+  color: #907041;
+}
+
+.hdec-consulta-body {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 40px;
+}
+
+.hdec-consulta-info {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.hdec-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hdec-info-item label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #422C20;
+}
+
+.hdec-info-item span {
+  font-size: 14px;
+  color: #666;
+}
+
+.hdec-info-row {
+  display: flex;
+  gap: 30px;
+}
+
+.hdec-consulta-docs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hdec-doc-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 15px;
+  border: 1px solid #F0F0F0;
+  border-radius: 8px;
+  background-color: #FAFAFA;
+}
+
+.hdec-doc-icon {
+  width: 36px;
+  height: 36px;
+  background-color: #FFF5F5;
+  color: #E74C3C;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-size: 18px;
+}
+
+.hdec-doc-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hdec-doc-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+}
+
+.hdec-doc-status {
+  font-size: 11px;
+  color: #27AE60;
+  font-weight: 500;
+}
+
+.hdec-doc-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.hdec-doc-actions button,
+.hdec-doc-actions a {
+  background: none;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 5px;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.hdec-doc-actions button:hover,
+.hdec-doc-actions a:hover {
+  color: #422C20;
+}
+
+.hdec-doc-actions button.hdec-btn-delete:hover {
+  color: #E74C3C;
+}
+
+.hdec-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #EAEAEA;
+}
+
+.hdec-empty-state p {
+  color: #999;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Modal Styles */
+.hdec-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.hdec-modal-content {
+  background: white;
+  width: 600px;
+  border-radius: 15px;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.hdec-modal-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #422C20;
+  margin-bottom: 30px;
+}
+
+.hdec-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.hdec-modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hdec-modal-field label {
+  font-weight: 600;
+  color: #422C20;
+  font-size: 14px;
+}
+
+.hdec-modal-select {
+  padding: 12px;
+  border: 1px solid #EAEAEA;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #666;
+  background-color: #F9F9F9;
+}
+
+.hdec-upload-area {
+  border: 2px dashed #D9C5B2;
+  border-radius: 12px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.hdec-upload-area:hover {
+  background-color: #FDF8F3;
+  border-color: #907041;
+}
+
+.hdec-upload-icon {
+  font-size: 40px;
+  color: #907041;
+}
+
+.hdec-upload-text {
+  text-align: center;
+  color: #8E8E8E;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.hdec-upload-text b {
+  color: #422C20;
+}
+
+.hdec-btn-procurar {
+  background: white;
+  border: 1px solid #EAEAEA;
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #666;
+  margin-top: 10px;
+}
+
+.hdec-modal-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.hdec-btn-cancelar-modal {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #EAEAEA;
+  background: white;
+  border-radius: 8px;
+  font-weight: 600;
+  color: #666;
+  cursor: pointer;
+}
+
+.hdec-btn-guardar-modal {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: #907041;
+  color: white;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hdec-btn-guardar-modal:disabled {
+  background: #D9C5B2;
+  cursor: not-allowed;
+}
+
+.titulo-card {
+    margin: 0 0 25px 0;
+    font-size: 28px;
+    color: #4a2c1f;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 15px;
+    font-weight: bold;
+}

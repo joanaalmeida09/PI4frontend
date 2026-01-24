@@ -33,8 +33,8 @@ export default function Sidebar() {
       setActiveItem("historicomedicogeral");
     } else if (location.pathname.includes("/paciente/examesclinicos")) {
       setActiveItem("examesclinicos");
-    } else if (location.pathname.includes("/paciente/planosdetratamento")) {
-      setActiveItem("planosdetratamento");
+    } else if (location.pathname.includes("/paciente/perfil")) {
+      setActiveItem("perfil");
     } else if (location.pathname.includes("/paciente/declaracoes")) {
       setActiveItem("declaracoes");
     }
@@ -56,29 +56,14 @@ export default function Sidebar() {
           <span>Agenda</span>
         </a>
 
-        <a
-          className={activeItem === "historicomedicogeral" ? "active" : ""}
-          onClick={() => setActiveItem("historicomedicogeral")}
-        >
-          <LuBookHeart />
-          <span>Histórico Médico Geral </span>
-        </a>
-
-        <a
-          className={activeItem === "examesclinicos" ? "active" : ""}
-          onClick={() => setActiveItem("examesclinicos")}
-        >
-          <CgNotes />
-          <span>Exames Clínicos</span>
-        </a>
-
-        <a
-          className={activeItem === "planosdetratamento" ? "active" : ""}
-          onClick={() => setActiveItem("planosdetratamento")}
+        <Link
+          to="/paciente/perfil"
+          className={activeItem === "perfil" ? "active" : ""}
+          onClick={() => setActiveItem("perfil")}
         >
           <LuNotebookPen />
-          <span>Planos de Tratamento</span>
-        </a>
+          <span>Perfil</span>
+        </Link>
 
         <a
           className={activeItem === "declaracoes" ? "active" : ""}
