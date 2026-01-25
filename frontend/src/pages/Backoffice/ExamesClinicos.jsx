@@ -178,7 +178,7 @@ const ExamesClinicos = () => {
       <div className="ec-form-card">
         {/* Header do Card */}
         <div className="ec-card-header">
-          <div className="ec-avatar-placeholder" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px', color: '#666', fontWeight: 'bold' }}>
+          <div className="ec-avatar-placeholder" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px', color: '#4b4b4b', fontWeight: 'bold' }}>
             {getInitials(nomePaciente)}
           </div>
           <div className="ec-tabs-container">
@@ -216,35 +216,29 @@ const ExamesClinicos = () => {
           </div>
 
           <div className="ec-files-list" style={{ overflowY: 'auto', flex: 1 }}>
-            {files.length === 0 ? (
-              <div className="ec-empty-state">
-                <p>Nenhum exame clínico registado.</p>
-              </div>
-            ) : (
-              files.map(file => (
-                <div key={file.id} className="ec-file-preview">
-                  <div className="ec-file-info">
-                    <div className="ec-file-icon-wrapper">
-                      {file.type === 'pdf' ? <FaFilePdf size={20} /> : <FaImage size={20} />}
-                    </div>
-                    <div className="ec-file-details">
-                      <span className="ec-file-name">{file.name}</span>
-                      <div className="ec-file-status">
-                        <FaCheckCircle /> {file.status} {file.date && `• ${new Date(file.date).toLocaleDateString()}`}
-                      </div>
-                    </div>
+            {files.map(file => (
+              <div key={file.id} className="ec-file-preview">
+                <div className="ec-file-info">
+                  <div className="ec-file-icon-wrapper">
+                    {file.type === 'pdf' ? <FaFilePdf size={20} /> : <FaImage size={20} />}
                   </div>
-                  <div className="ec-file-actions">
-                    <a href={file.url} target="_blank" rel="noopener noreferrer" className="ec-btn-ver">
-                      <FaEye /> Ver Documento
-                    </a>
-                    <button className="ec-btn-remover" onClick={() => handleDelete(file.id)}>
-                      <FaTrash /> Remover
-                    </button>
+                  <div className="ec-file-details">
+                    <span className="ec-file-name">{file.name}</span>
+                    <div className="ec-file-status">
+                      <FaCheckCircle /> {file.status} {file.date && `• ${new Date(file.date).toLocaleDateString()}`}
+                    </div>
                   </div>
                 </div>
-              ))
-            )}
+                <div className="ec-file-actions">
+                  <a href={file.url} target="_blank" rel="noopener noreferrer" className="ec-btn-ver">
+                    <FaEye /> Ver Documento
+                  </a>
+                  <button className="ec-btn-remover" onClick={() => handleDelete(file.id)}>
+                    <FaTrash /> Remover
+                  </button>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

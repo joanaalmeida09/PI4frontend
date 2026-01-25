@@ -188,7 +188,7 @@ const VerHistoricoMedico = () => {
 
       <div className="hm-form-card">
         <div className="hm-card-header">
-          <div className="hm-avatar-placeholder" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px', color: '#666', fontWeight: 'bold' }}>
+          <div className="hm-avatar-placeholder" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px', color: '#4b4b4b', fontWeight: 'bold' }}>
             {getInitials(nomePaciente)}
           </div>
           <div className="hm-tabs-container">

@@ -218,7 +218,7 @@ const Dependentes = () => {
       <div className="dep-form-card">
         {/* Header do Card */}
         <div className="dep-card-header">
-          <div className="dep-avatar-placeholder">
+          <div className="dep-avatar-placeholder" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px', color: '#4b4b4b', fontWeight: 'bold' }}>
              {getInitials(nomePaciente)}
           </div>
           <div className="dep-tabs-container">

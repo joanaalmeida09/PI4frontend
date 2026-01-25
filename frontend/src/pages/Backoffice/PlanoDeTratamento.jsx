@@ -123,7 +123,7 @@ const PlanoDeTratamento = () => {
       <div className="pt-form-card">
         {/* Header do Card */}
         <div className="pt-card-header">
-          <div className="pt-avatar-placeholder" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px', color: '#666', fontWeight: 'bold' }}>
+          <div className="pt-avatar-placeholder" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px', color: '#4b4b4b', fontWeight: 'bold' }}>
              {getInitials(nomePaciente)}
           </div>
           <div className="pt-tabs-container">

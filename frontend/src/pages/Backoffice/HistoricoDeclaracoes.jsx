@@ -74,7 +74,7 @@ const HistoricoDeclaracoes = () => {
       <div className="hdec-form-card">
         {/* Header do Card */}
         <div className="hdec-card-header">
-          <div className="hdec-avatar-placeholder" style={{ fontSize: '30px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div className="hdec-avatar-placeholder" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px', color: '#4b4b4b', fontWeight: 'bold' }}>
              {getInitials(nomePaciente)}
           </div>
           <div className="hdec-tabs-container">

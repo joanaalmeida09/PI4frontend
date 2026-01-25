@@ -198,7 +198,7 @@ const CriarPaciente = () => {
       <div className="form-card">
         {/* Header do Card com Avatar e Tabs */}
         <div className="card-header">
-          <div className="avatar-placeholder">
+          <div className="avatar-placeholder" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px', color: '#4b4b4b', fontWeight: 'bold' }}>
             {getInitials(formData.nome)}
           </div>
           <div className="tabs-container">

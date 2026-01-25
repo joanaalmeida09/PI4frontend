@@ -95,7 +95,7 @@ const HabitosEstiloVida = () => {
       <div className="hev-form-card">
         {/* Header do Card */}
         <div className="hev-card-header">
-          <div className="hev-avatar-placeholder">
+          <div className="hev-avatar-placeholder" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px', color: '#4b4b4b', fontWeight: 'bold' }}>
              {getInitials(nomePaciente)}
           </div>
           <div className="hev-tabs-container">

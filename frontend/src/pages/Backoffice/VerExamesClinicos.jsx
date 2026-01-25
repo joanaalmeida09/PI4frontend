@@ -192,7 +192,7 @@ const VerExamesClinicos = () => {
 
       <div className="ec-form-card">
         <div className="ec-card-header">
-          <div className="ec-avatar-placeholder">
+          <div className="ec-avatar-placeholder" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px', color: '#4b4b4b', fontWeight: 'bold' }}>
             {getInitials(nomePaciente)}
           </div>
           <div className="ec-tabs-container">

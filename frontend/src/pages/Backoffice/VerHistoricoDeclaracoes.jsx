@@ -213,7 +213,7 @@ const VerHistoricoDeclaracoes = () => {
 
       <div className="hdec-form-card">
         <div className="hdec-card-header">
-          <div className="hdec-avatar-placeholder">
+          <div className="hdec-avatar-placeholder" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px', color: '#4b4b4b', fontWeight: 'bold' }}>
             {getInitials(nomePaciente)}
           </div>
           <div className="hdec-tabs-container">

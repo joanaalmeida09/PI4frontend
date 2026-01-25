@@ -184,7 +184,7 @@ const VerNotasObservacoes = () => {
 
       <div className="no-form-card">
         <div className="no-card-header">
-          <div className="no-avatar-placeholder">
+          <div className="no-avatar-placeholder" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px', color: '#4b4b4b', fontWeight: 'bold' }}>
              {getInitials(nomePaciente)}
           </div>
           <div className="no-tabs-container">

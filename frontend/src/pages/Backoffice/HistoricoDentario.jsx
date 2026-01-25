@@ -208,7 +208,7 @@ const HistoricoDentario = () => {
       <div className="hd-form-card">
         {/* Header do Card com Avatar e Tabs */}
         <div className="hd-card-header">
-          <div className="hd-avatar-placeholder">
+          <div className="hd-avatar-placeholder" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px', color: '#4b4b4b', fontWeight: 'bold' }}>
             {getInitials(nomePaciente)}
           </div>
           <div className="hd-tabs-container">
