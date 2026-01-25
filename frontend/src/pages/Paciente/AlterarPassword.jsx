@@ -26,11 +26,6 @@ export default function AlterarPassword() {
       return;
     }
 
-    if (nova.length < 8) {
-      setErro("A nova palavra-passe deve ter pelo menos 8 caracteres.");
-      return;
-    }
-
     try {
       const response = await api.post("/auth/change-password", {
         palavra_passe_atual: atual,
@@ -133,7 +128,13 @@ export default function AlterarPassword() {
                 type={showConfirmacao ? "text" : "password"}
                 value={confirmacao}
                 onChange={(e) => setConfirmacao(e.target.value)}
+                className={nova === confirmacao && nova !== "" ? "input-success" : ""}
               />
+
+              {nova === confirmacao && nova !== "" && (
+                <span className="success-text">As palavras-passes coincidem</span>
+              )}
+
               <span
                 className="eye-icon material-icons"
                 onClick={() => setShowConfirmacao(!showConfirmacao)}

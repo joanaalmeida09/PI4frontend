@@ -18,6 +18,7 @@ class AuthService {
           nome: res.data.user.nome,
           apelido: res.data.user.apelido,
           nome_completo: res.data.user.nome_completo,
+          consentimento_estado: res.data.consentimento_estado,
         };
 
         // Guarda no localStorage

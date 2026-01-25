@@ -91,17 +91,12 @@ const Consentimentos = () => {
 
       </div>
 
-      {/* Cabeçalho da lista de pacientes */}
+      {/* Cabeçalho da lista de consentimentos */}
       <div className="consentimentos-list-header">
-        <div className='nome-consentimento'>
-          <span>Nome Paciente</span>
-        </div>
-        <div className='estado-consentimento'>
-          <span>Estado</span>
-        </div>
-        <div className='assinado-consentimento'>
-          <span>Assinado em</span>
-        </div>
+        <span className="col-nome">Nome Paciente</span>
+        <span className="col-estado">Estado</span>
+        <span className="col-data">Assinado em</span>
+        <span className="col-acoes"></span>
       </div>
 
       {/* Conteúdo principal */}
@@ -117,8 +112,8 @@ const Consentimentos = () => {
             <div className="consentimentos-list">
               {currentItems.map((paciente) => (
                 <div key={paciente.id_perfis} className="consentimentos-item">
-                  <div className="consentimentos-info">
-                    <div className="consentimentos-avatar">
+                  <div className="consentimentos-info col-nome">
+                    <div className="consentimentos-avatar" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#D9D9D9', color: '#4b4b4b', fontWeight: 'bold' }}>
                       {getInitials(paciente.perfil?.nome)}
                     </div>
                     <span className="consentimentos-nome">
@@ -126,22 +121,21 @@ const Consentimentos = () => {
                     </span>
                   </div>
 
-                  {/* Mostrar rótulo 'assinado' se o consentimento estiver assinado */}
-                  {paciente.estado === 'assinado' && (
-                    <div style={{ marginLeft: 12 }}>
-                      <span style={{ color: '#2e7d32', fontWeight: 600 }}>Assinado</span>
-                    </div>
-                  )}
+                  <div className="col-estado">
+                    {paciente.estado === 'assinado' ? (
+                      <span className="status-assinado">Assinado</span>
+                    ) : (
+                      <span className="status-pendente">—</span>
+                    )}
+                  </div>
 
-                  {/* Data de assinatura */}
-                  <div className='data-assinatura'>
+                  <div className="col-data">
                     <span>
                       {formatDate(paciente.data_assinatura)}
                     </span>
                   </div>
 
-
-                  <div className="action-container">
+                  <div className="action-container col-acoes">
                     <button className="btn-actions" onClick={(e) => toggleMenu(e, paciente.id_perfis)}>
                       <FaEllipsisH />
                     </button>

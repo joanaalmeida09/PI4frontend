@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../../services/api";
 import "../../styles/termosCondicoes.css";
@@ -7,8 +7,17 @@ import "../../styles/termosCondicoes.css";
 export default function TermosCondicoes() {
   const [accepted, setAccepted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [isAlreadySigned, setIsAlreadySigned] = useState(false);
   const [error, setError] = useState("");
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const utilizador = JSON.parse(localStorage.getItem("utilizador") || "{}");
+    if (utilizador.id_tipo_utilizadores === 1 && utilizador.consentimento_estado === "assinado") {
+      setIsAlreadySigned(true);
+      setAccepted(true);
+    }
+  }, []);
 
   // Pequena função para decodificar o payload do JWT (não valida assinatura)
   const parseJwt = (token) => {
@@ -47,6 +56,11 @@ export default function TermosCondicoes() {
       if (!id_perfis) throw new Error("Perfil do utilizador não encontrado no token.");
 
       await api.put(`/consentimentos/${id_perfis}/assinar`);
+
+      // Atualizar o estado no localStorage para não mostrar a página novamente
+      const utilizador = JSON.parse(localStorage.getItem("utilizador") || "{}");
+      utilizador.consentimento_estado = "assinado";
+      localStorage.setItem("utilizador", JSON.stringify(utilizador));
 
       // Redirecionar para a página da agenda (consultas)
       navigate("/paciente/consultas");
@@ -113,48 +127,56 @@ export default function TermosCondicoes() {
           </p>
         </div>
 
-        <div style={{ marginTop: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        {!isAlreadySigned ? (
+          <div style={{ marginTop: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <button
+                onClick={() => setAccepted(!accepted)}
+                aria-pressed={accepted}
+                title="Aceitar termos"
+                style={{
+                  width: 24,
+                  height: 24,
+                  border: '1px solid #999',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  background: accepted ? '#8B7355' : 'white',
+                  color: accepted ? 'white' : 'black',
+                  cursor: 'pointer',
+                  borderRadius: 4,
+                  fontWeight: 'bold',
+                  fontSize: 14
+                }}
+              >
+                {accepted ? 'X' : ''}
+              </button>
+              <span style={{ color: '#000' }}>Li e aceito os termos e condições</span>
+            </div>
+
             <button
-              onClick={() => setAccepted(!accepted)}
-              aria-pressed={accepted}
-              title="Aceitar termos"
+              onClick={handleAccept}
+              disabled={!accepted || loading}
               style={{
-                width: 24,
-                height: 24,
-                border: '1px solid #999',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                background: accepted ? '#8B7355' : 'white',
-                color: accepted ? 'white' : 'black',
-                cursor: 'pointer',
-                borderRadius: 4,
-                fontWeight: 'bold',
-                fontSize: 14
+                padding: '10px 20px',
+                background: accepted ? '#8B7355' : '#ccc',
+                color: 'white',
+                border: 'none',
+                borderRadius: 6,
+                cursor: accepted && !loading ? 'pointer' : 'not-allowed',
+                fontWeight: 600
               }}
             >
-              {accepted ? 'X' : ''}
+              {loading ? 'A aceitar...' : 'Continuar'}
             </button>
-            <span style={{ color: '#000' }}>Li e aceito os termos e condições</span>
           </div>
-
-          <button
-            onClick={handleAccept}
-            disabled={!accepted || loading}
-            style={{
-              padding: '10px 20px',
-              background: accepted ? '#8B7355' : '#ccc',
-              color: 'white',
-              border: 'none',
-              borderRadius: 6,
-              cursor: accepted && !loading ? 'pointer' : 'not-allowed',
-              fontWeight: 600
-            }}
-          >
-            {loading ? 'A aceitar...' : 'Continuar'}
-          </button>
-        </div>
+        ) : (
+          <div style={{ marginTop: 20, textAlign: 'center', padding: '10px', backgroundColor: '#e6f4ea', borderRadius: '6px' }}>
+            <span style={{ color: '#2e7d32', fontWeight: 600 }}>
+              Você já aceitou estes termos e condições.
+            </span>
+          </div>
+        )}
 
         {error && <p style={{ color: 'red', marginTop: 10 }}>{error}</p>}
 
