@@ -2,6 +2,9 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import { useEffect } from "react";
 import { api } from "./services/api";
 
+// Componentes de proteção de rotas
+import { ProtectedBackofficeRoute, ProtectedPacienteRoute } from "./components/ProtectedRoute";
+
 // Layouts
 import BackofficeLayout from "./components_bars/layout_gestor";
 import PacienteLayout from "./components_bars/layout_paciente";
@@ -12,6 +15,7 @@ import Webpage from "./pages/Webpage/webpage";
 // Páginas de Login
 import Login from "./pages/Login/Login";
 import RecuperarPasse from "./pages/Login/RecuperarPasse";
+import Unauthorized from "./pages/Login/Unauthorized";
 
 // Página não encontrada
 import Notificacoes from "./pages/Notificações/Notificacoes";
@@ -63,9 +67,10 @@ function App() {
       {/* Rota para Login */}
       <Route path="/login" element={<Login />} />
       <Route path="/forgot-password" element={<RecuperarPasse />} />
+      <Route path="/unauthorized" element={<Unauthorized />} />
 
       {/* Rotas de Backoffice com o seu próprio layout */}
-      <Route element={<BackofficeLayout />}>
+      <Route element={<ProtectedBackofficeRoute><BackofficeLayout /></ProtectedBackofficeRoute>}>
         <Route path="/Backoffice/criar-medico" element={<CriarMedico />} />
         <Route path="/Backoffice/pacientes" element={<Pacientes />} />
         <Route path="/Backoffice/pacientes/criar" element={<CriarPaciente />} />
@@ -147,7 +152,7 @@ function App() {
       </Route>
 
       {/* Rotas de Paciente com o seu próprio layout */}
-      <Route element={<PacienteLayout />}>
+      <Route element={<ProtectedPacienteRoute><PacienteLayout /></ProtectedPacienteRoute>}>
         <Route path="/paciente/agenda" element={<Agenda />} />
         <Route path="/paciente/declaracoes" element={<Declaracoes />} />
         <Route
