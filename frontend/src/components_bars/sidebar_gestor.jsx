@@ -20,7 +20,7 @@ export default function Sidebar() {
   return (
     <aside className="sidebar">
       <nav className="menu">
-        <Link to="/backoffice/agenda" className={location.pathname.includes("/backoffice/agenda") ? "active" : ""}>
+        <Link to="/Backoffice/agenda" className={location.pathname.includes("/Backoffice/agenda") || location.pathname.includes("/backoffice/agenda") ? "active" : ""}>
           <FaCalendarAlt />
           <span>Agenda</span>
         </Link>
