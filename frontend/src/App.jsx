@@ -1,4 +1,6 @@
 import { Routes, Route, Navigate } from "react-router-dom";
+import { useEffect } from "react";
+import { api } from "./services/api";
 
 // Layouts
 import BackofficeLayout from "./components_bars/layout_gestor";
@@ -46,6 +48,11 @@ import SobreConsultas from "./pages/Paciente/SobreConsultas";
 import TermosCondicoesPaciente from "./pages/Paciente/TermosCondicoes";
 
 function App() {
+  useEffect(() => {
+    // Warm-up do backend (Render cold start)
+    api.get("/").catch(() => {});
+  }, []);
+
   return (
     <Routes>
       {/* Rota inicial */}

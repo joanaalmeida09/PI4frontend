@@ -1,10 +1,10 @@
-import axios from "axios";
+import { api } from "../../services/api";
 
 class AuthService {
   async login(email, palavra_passe) {
     try {
-      const res = await axios.post(
-        "https://pi4backend.onrender.com/auth/login",
+      const res = await api.post(
+        "/auth/login",
         { email, palavra_passe }
       );
 

@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import AuthService from "./AuthService";
+import { api } from "../../services/api";
 import "../../styles/login.css";
 import Logo from "../../assets/LogoCliniMolelosBranco.png";
 
@@ -12,6 +13,15 @@ export default function Login() {
   const [erro, setErro] = useState("");
   const [loading, setLoading] = useState(false);
 
+  // Efeito para "acordar" o backend assim que chegar à página de login
+  // Isso reduz o tempo de espera no botão "Entrar" devido ao cold start do Render
+  useEffect(() => {
+    api.get("/auth/login").catch(() => {
+      // Ignora erro pois o endpoint pode não aceitar GET, 
+      // o objetivo é apenas acordar o servidor.
+    });
+  }, []);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setErro("");
@@ -21,8 +31,7 @@ export default function Login() {
       const resposta = await AuthService.login(email, palavra_passe);
 
       if (resposta) {
-        localStorage.setItem("token", resposta.token);
-        localStorage.setItem("utilizador", JSON.stringify(resposta));
+        // Removido localStorage redundante pois o AuthService já o faz
 
         if (resposta.id_tipo_utilizadores === 1) {
           // Paciente - verificar se tem consentimento assinado
