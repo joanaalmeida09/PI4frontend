@@ -60,7 +60,7 @@
 }
 
 .status-pendente {
-    color: #7C7C7C;
+    color: #f44336;
     font-weight: 500;
 }
 
@@ -234,3 +234,397 @@
 .nav-btn {
     font-size: 12px;
 }
+/* Modais de Consentimento */
+.modal-consent-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    backdrop-filter: blur(5px);
+}
+
+.modal-consent-card {
+    background-color: #FFFFFF;
+    padding: 35px;
+    border-radius: 20px;
+    width: 95%;
+    max-width: 550px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    animation: modalPopIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+}
+
+@keyframes modalPopIn {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-consent-close {
+    background: none !important;
+    border: none;
+    font-size: 20px;
+    color: #CCCCCC;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+}
+
+.modal-consent-close:hover {
+    color: #422C20;
+    transform: scale(1.1);
+}
+
+.modal-consent-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #422C20;
+    margin: 0 0 25px 0;
+    text-align: left;
+}
+
+.modal-consent-upload-area {
+    border: 2px dashed #C4B5A0;
+    border-radius: 16px;
+    padding: 45px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #FFF9F0 0%, #FFF5E6 50%, #FFF0DB 100%);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.modal-consent-upload-area::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 30% 50%, rgba(144, 112, 65, 0.08) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal-consent-upload-area:hover {
+    border-color: #907041;
+    background: linear-gradient(135deg, #FFF5E6 0%, #FFEFD5 50%, #FFE4B5 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(144, 112, 65, 0.15);
+}
+
+.modal-consent-upload-area:hover::before {
+    opacity: 1;
+}
+
+.upload-icon {
+    font-size: 48px;
+    color: #D4A574;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 2px 4px rgba(144, 112, 65, 0.2));
+    transition: all 0.3s ease;
+}
+
+.modal-consent-upload-area:hover .upload-icon {
+    color: #907041;
+    transform: scale(1.1);
+}
+
+.upload-text-main {
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+    margin: 0;
+}
+
+.upload-text-sub {
+    font-size: 13px;
+    color: #8E8E8E;
+    line-height: 1.5;
+    margin: 0 0 10px 0;
+}
+
+.selected-file-info {
+    margin-top: 15px;
+    padding: 18px 22px;
+    background: linear-gradient(135deg, #FFFFFF 0%, #FFF9F5 100%);
+    border: 1.5px solid #E8DDD0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 16px rgba(144, 112, 65, 0.12);
+    transition: all 0.3s ease;
+}
+
+.selected-file-info:hover {
+    box-shadow: 0 6px 20px rgba(144, 112, 65, 0.18);
+    transform: translateY(-1px);
+}
+
+.selected-file-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.selected-file-icon-wrapper {
+    width: 46px;
+    height: 46px;
+    background: linear-gradient(135deg, #FFE4B5 0%, #FFDAB9 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #907041;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(144, 112, 65, 0.15);
+    font-size: 20px;
+}
+
+.selected-file-details {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    align-items: flex-start;
+}
+
+.selected-file-name {
+    font-weight: 600;
+    color: #2C3E50;
+    font-size: 14px;
+}
+
+.selected-file-status {
+    font-size: 12px;
+    color: #27AE60;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.btn-remove-selected {
+    background: #FEF2F2;
+    border: 1px solid #FEE2E2;
+    color: #DC2626;
+    padding: 0 12px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 600;
+    font-size: 13px;
+    height: 32px;
+}
+
+.btn-remove-selected:hover {
+    background: #FFECEC;
+    border-color: #FCA5A5;
+}
+
+.btn-escolher-ficheiro {
+    padding: 12px 32px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #D4A574 0%, #B8936A 50%, #907041 100%);
+    color: white;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 8px;
+    box-shadow: 0 4px 12px rgba(144, 112, 65, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-escolher-ficheiro::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn-escolher-ficheiro:hover {
+    background: linear-gradient(135deg, #B8936A 0%, #A67D54 50%, #7D6137 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(144, 112, 65, 0.4);
+}
+
+.btn-escolher-ficheiro:hover::before {
+    left: 100%;
+}
+
+.btn-escolher-ficheiro:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(144, 112, 65, 0.3);
+}
+
+.modal-consent-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.btn-cancelar-modal {
+    padding: 10px 24px;
+    border-radius: 8px;
+    border: 1px solid #E2E8F0;
+    background: white;
+    color: #64748B;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-cancelar-modal:hover {
+    background-color: #F8FAFC;
+    color: #334155;
+}
+
+.btn-guardar-modal {
+    padding: 10px 24px;
+    border-radius: 8px;
+    background-color: #907041;
+    color: white;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-guardar-modal:hover:not(.disabled) {
+    background-color: #7D6137;
+}
+
+.btn-guardar-modal.disabled {
+    background-color: #E2D9CF;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.document-preview {
+    margin: 20px 0;
+    border: 1px solid #EAEAEA;
+    border-radius: 16px;
+    min-height: 500px;
+    background-color: #F8F9FB;
+    overflow: hidden;
+}
+
+.modal-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* Modal Aviso - Documento não disponível */
+.modal-aviso-card {
+    max-width: 480px;
+    text-align: center;
+    padding: 40px 30px;
+}
+
+.modal-aviso-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.modal-aviso-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #FEF3C7 0%, #FCD34D 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+
+.modal-aviso-icon svg {
+    width: 36px;
+    height: 36px;
+    color: #D97706;
+}
+
+.modal-aviso-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #1E293B;
+    margin: 0;
+}
+
+.modal-aviso-text {
+    font-size: 15px;
+    color: #475569;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.modal-aviso-text-secondary {
+    font-size: 14px;
+    color: #64748B;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.btn-modal-aviso-fechar {
+    margin-top: 12px;
+    padding: 12px 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #907041 0%, #7D6137 100%);
+    color: white;
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(144, 112, 65, 0.25);
+}
+
+.btn-modal-aviso-fechar:hover {
+    background: linear-gradient(135deg, #7D6137 0%, #6B5330 100%);
+    box-shadow: 0 6px 20px rgba(144, 112, 65, 0.35);
+    transform: translateY(-2px);
+}
+
+.btn-modal-aviso-fechar:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(144, 112, 65, 0.25);
+}
+    color: #422C20;
+    transform: rotate(90deg);
+}
+

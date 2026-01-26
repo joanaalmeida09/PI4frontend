@@ -37,14 +37,14 @@ export default function Login() {
           // Paciente - verificar se tem consentimento assinado
           if (resposta.consentimento_estado === "assinado") {
             // Consentimento já assinado, vai para agenda
-            navigate("/paciente/consultas");
+            navigate("/paciente/agenda");
           } else {
             // Consentimento não assinado ou não existe, vai para termos
             navigate("/paciente/termos");
           }
         } else {
           // Gestor/admin vai para backoffice
-          navigate("/backoffice/pacientes");
+          navigate("/Backoffice/agenda");
         }
       } else {
         setErro("Email ou palavra-passe inválidos.");
