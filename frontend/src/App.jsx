@@ -43,6 +43,8 @@ import Consentimentos from "./pages/Backoffice/Consentimentos";
 
 // Páginas de Paciente
 import Perfil from "./pages/Paciente/Perfil";
+import Agenda from "./pages/Paciente/Agenda";
+import Declaracoes from "./pages/Paciente/Declaracoes";
 import AlterarPassword from "./pages/Paciente/AlterarPassword";
 import SobreConsultas from "./pages/Paciente/SobreConsultas";
 import TermosCondicoesPaciente from "./pages/Paciente/TermosCondicoes";
@@ -146,6 +148,8 @@ function App() {
 
       {/* Rotas de Paciente com o seu próprio layout */}
       <Route element={<PacienteLayout />}>
+        <Route path="/paciente/agenda" element={<Agenda />} />
+        <Route path="/paciente/declaracoes" element={<Declaracoes />} />
         <Route
           path="/paciente/alterar-password"
           element={<AlterarPassword />}

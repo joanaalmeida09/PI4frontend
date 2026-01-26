@@ -23,6 +23,8 @@ export default function Sidebar() {
   useEffect(() => {
     if (location.pathname.includes("/paciente/notificacoes")) {
       setActiveItem("notificacoes");
+    } else if (location.pathname.includes("/paciente/agenda")) {
+      setActiveItem("agenda");
     } else if (location.pathname.includes("/paciente/consultas")) {
       setActiveItem("consultas");
     } else if (location.pathname.includes("/paciente/termos")) {
@@ -48,13 +50,14 @@ export default function Sidebar() {
   return (
     <aside className="sidebar">
       <nav className="menu">
-        <a
+        <Link
+          to="/paciente/agenda"
           className={activeItem === "agenda" ? "active" : ""}
           onClick={() => setActiveItem("agenda")}
         >
           <FaCalendarAlt />
           <span>Agenda</span>
-        </a>
+        </Link>
 
         <Link
           to="/paciente/perfil"
@@ -65,13 +68,14 @@ export default function Sidebar() {
           <span>Perfil</span>
         </Link>
 
-        <a
+        <Link
+          to="/paciente/declaracoes"
           className={activeItem === "declaracoes" ? "active" : ""}
           onClick={() => setActiveItem("declaracoes")}
         >
           <FaCheck />
           <span>Declarações</span>
-        </a>
+        </Link>
 
         <Link
           to="/paciente/notificacoes"
