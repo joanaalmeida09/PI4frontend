@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import AuthService from "./AuthService";
 import { api } from "../../services/api";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
 import "../../styles/login.css";
 import Logo from "../../assets/LogoCliniMolelosBranco.png";
 
@@ -12,6 +13,7 @@ export default function Login() {
   const [palavra_passe, setPalavra_passe] = useState("");
   const [erro, setErro] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   // Efeito para "acordar" o backend assim que chegar à página de login
   // Isso reduz o tempo de espera no botão "Entrar" devido ao cold start do Render
@@ -93,13 +95,22 @@ export default function Login() {
           />
 
           <label><strong>Palavra-passe</strong></label>
-          <input
-            type="password"
-            placeholder="Insira a sua palavra-passe"
-            value={palavra_passe}
-            onChange={(e) => setPalavra_passe(e.target.value)}
-            required
-          />
+          <div className="password-input-wrapper">
+            <input
+              type={showPassword ? "text" : "password"}
+              placeholder="Insira a sua palavra-passe"
+              value={palavra_passe}
+              onChange={(e) => setPalavra_passe(e.target.value)}
+              required
+            />
+            <button
+              type="button"
+              className="password-toggle-btn"
+              onClick={() => setShowPassword(!showPassword)}
+            >
+              {showPassword ? <FaEyeSlash /> : <FaEye />}
+            </button>
+          </div>
 
           {erro && <p className="login-error">{erro}</p>}
 
