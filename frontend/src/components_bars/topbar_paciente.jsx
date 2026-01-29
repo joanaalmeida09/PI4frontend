@@ -2,6 +2,7 @@ import "../styles/layout.css";
 import { FaUser, FaChevronDown } from "react-icons/fa";
 import { useEffect, useState, useRef } from "react";
 import { AiFillPlusCircle } from "react-icons/ai";
+import { api } from "../../services/api";
 
 
 export default function Topbar() {
@@ -9,6 +10,9 @@ export default function Topbar() {
 
   const [nome, setNome] = useState("");
   const [open, setOpen] = useState(false);
+  const [dependentes, setDependentes] = useState([]);
+  const [loadingDependentes, setLoadingDependentes] = useState(false);
+  const [idPerfis, setIdPerfis] = useState(null);
   const dropdownRef = useRef(null);
 
   // vai buscar o nome do utilizador logado
@@ -25,8 +29,43 @@ export default function Topbar() {
       } else if (dados.email) {
         setNome(dados.email);
       }
+
+      // Buscar id_perfis para carregar dependentes
+      if (dados.id_perfis) {
+        setIdPerfis(dados.id_perfis);
+      }
     }
   }, []);
+
+  // Buscar dependentes quando o dropdown abre
+  useEffect(() => {
+    if (open && idPerfis && dependentes.length === 0 && !loadingDependentes) {
+      fetchDependentes();
+    }
+  }, [open, idPerfis]);
+
+  const fetchDependentes = async () => {
+    if (!idPerfis) return;
+    
+    setLoadingDependentes(true);
+    try {
+      const response = await api.get(`/dependentes/${idPerfis}`);
+      setDependentes(response.data.dependentes || []);
+    } catch (error) {
+      console.error("Erro ao buscar dependentes:", error);
+      setDependentes([]);
+    } finally {
+      setLoadingDependentes(false);
+    }
+  };
+
+  const getInitials = (name) => {
+    if (!name) return '';
+    const names = name.trim().split(' ');
+    if (names.length === 0) return '';
+    if (names.length === 1) return names[0].charAt(0).toUpperCase();
+    return (names[0].charAt(0) + names[names.length - 1].charAt(0)).toUpperCase();
+  };
 
   // fecha ao clicar fora
   useEffect(() => {
@@ -66,16 +105,22 @@ export default function Topbar() {
           <div className="dropdown">
             <div className="dropdown-header">Dependentes</div>
 
-
-            <div className="dropdown-item">
-              <div className="avatar">SC</div>
-              <span>Bernardo Silva</span>
-            </div>
-
-            <div className="dropdown-item">
-              <div className="avatar">SC</div>
-              <span>Ana Silva</span>
-            </div>
+            {loadingDependentes ? (
+              <div className="dropdown-item" style={{ justifyContent: 'center', color: '#999' }}>
+                A carregar...
+              </div>
+            ) : dependentes.length === 0 ? (
+              <div className="dropdown-item" style={{ justifyContent: 'center', color: '#999' }}>
+                Não tem dependentes associados
+              </div>
+            ) : (
+              dependentes.map((dep) => (
+                <div key={dep.id_perfis} className="dropdown-item">
+                  <div className="avatar">{getInitials(dep.nome)}</div>
+                  <span>{dep.nome}</span>
+                </div>
+              ))
+            )}
 
           </div>
         )}
