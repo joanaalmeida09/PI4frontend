@@ -2,7 +2,7 @@ import "../styles/layout.css";
 import { FaUser, FaChevronDown } from "react-icons/fa";
 import { useEffect, useState, useRef } from "react";
 import { AiFillPlusCircle } from "react-icons/ai";
-import api from "../services/api";
+import { api } from "../services/api";
 
 
 export default function Topbar() {
