@@ -100,7 +100,7 @@
   padding: 15px 40px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   border-bottom: 1px solid #EAEAEA; 
   border-radius: 0; 
   box-shadow: none; 
@@ -129,6 +129,19 @@
   font-size: 16px;
   font-weight: 500;
   color: #333;
+}
+
+.paciente-tipo {
+  font-size: 14px;
+  font-weight: 500;
+  color: #999;
+  margin-left: 472px;
+  min-width: 100px;
+  flex-shrink: 0;
+}
+
+.action-container {
+  margin-left: auto;
 }
 
 /* Ações e Dropdown */

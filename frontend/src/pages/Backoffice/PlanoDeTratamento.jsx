@@ -50,7 +50,7 @@ const PlanoDeTratamento = () => {
         nome: file.name.split('.')[0], // Usa o nome do ficheiro como título do plano
         fileName: file.name,
         fileSize: (file.size / 1024).toFixed(2) + ' KB',
-        status: 'Pendente',
+        status: 'Concluído',
         file: file, // Guarda o objeto File para upload
         fileUrl: URL.createObjectURL(file), // URL temporária para visualização
         date: new Date().toLocaleDateString('pt-PT')

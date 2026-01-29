@@ -47,6 +47,25 @@
   border: 1px solid #ccc;
 }
 
+/* Remove o fundo azul do autocomplete do browser */
+.modal-form input:-webkit-autofill,
+.modal-form input:-webkit-autofill:hover,
+.modal-form input:-webkit-autofill:focus,
+.modal-form input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px white inset !important;
+  -webkit-text-fill-color: #000 !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.modal-form select:-webkit-autofill,
+.modal-form select:-webkit-autofill:hover,
+.modal-form select:-webkit-autofill:focus,
+.modal-form select:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px white inset !important;
+  -webkit-text-fill-color: #000 !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
 .linha {
   display: grid;
   grid-template-columns: 1fr 1fr;

@@ -9,6 +9,7 @@ const Pacientes = () => {
   const [pacientes, setPacientes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [openMenuId, setOpenMenuId] = useState(null); 
+  const [dependentesIds, setDependentesIds] = useState(new Set());
   
   // Paginação
   const [currentPage, setCurrentPage] = useState(1);
@@ -17,13 +18,36 @@ const Pacientes = () => {
   const fetchPacientes = async () => {
     try {
       const response = await api.get('/pacientes');
-      // O backend agora envia a lista diretamente (array)
       const data = Array.isArray(response.data) ? response.data : (response.data.pacientes || []);
       setPacientes(data);
+      setLoading(false);
+      
+      // Buscar dependentes em background sem bloquear a UI
+      fetchDependentes(data);
     } catch (error) {
       console.error("Erro ao buscar pacientes:", error);
-    } finally {
       setLoading(false);
+    }
+  };
+
+  const fetchDependentes = async (pacientesList) => {
+    try {
+      const ids = new Set();
+      // Buscar todos os dependentes em paralelo
+      const promises = pacientesList.map(async (paciente) => {
+        try {
+          const response = await api.get(`/dependentes/${paciente.id_perfis}`);
+          const deps = response.data.dependentes || [];
+          deps.forEach(dep => ids.add(dep.id_perfis));
+        } catch (error) {
+          // Ignora erros de pacientes sem dependentes
+        }
+      });
+      
+      await Promise.all(promises);
+      setDependentesIds(ids);
+    } catch (error) {
+      console.error("Erro ao buscar dependentes:", error);
     }
   };
 
@@ -90,6 +114,7 @@ const Pacientes = () => {
       {/* Cabeçalho da lista de pacientes */}
       <div className="pacientes-list-header">
         <span>Nome Paciente</span>
+        <span style={{ marginLeft: '510px' }}>Tipo</span>
       </div>
 
       {/* Conteúdo principal */}
@@ -111,6 +136,10 @@ const Pacientes = () => {
                     </div>
                     <span className="paciente-nome">{paciente.nome}</span>
                   </div>
+                  
+                  <span className="paciente-tipo">
+                    {dependentesIds.has(paciente.id_perfis) ? 'Dependente' : ''}
+                  </span>
                   
                   <div className="action-container">
                     <button className="btn-actions" onClick={(e) => toggleMenu(e, paciente.id_perfis)}>

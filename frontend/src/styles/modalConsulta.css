@@ -164,3 +164,22 @@
   border: 1px solid #e5e7eb;
   font-size: 14px;
 }
+
+/* Remove o fundo azul do autocomplete do browser */
+.grid-paciente input:-webkit-autofill,
+.grid-paciente input:-webkit-autofill:hover,
+.grid-paciente input:-webkit-autofill:focus,
+.grid-paciente input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px white inset !important;
+  -webkit-text-fill-color: #000 !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.grid-paciente select:-webkit-autofill,
+.grid-paciente select:-webkit-autofill:hover,
+.grid-paciente select:-webkit-autofill:focus,
+.grid-paciente select:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px white inset !important;
+  -webkit-text-fill-color: #000 !important;
+  transition: background-color 5000s ease-in-out 0s;
+}

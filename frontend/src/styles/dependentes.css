@@ -108,13 +108,14 @@
 .dep-list-container {
   width: 100%;
   padding: 0 10px;
+  margin-top: -10px;
 }
 
 .dep-list-header-custom {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
 }
 
 .dep-list-header-custom h3 {
@@ -431,6 +432,36 @@
   outline: none;
   background-color: #FFFFFF;
   transition: border-color 0.2s;
+}
+
+/* Estilos para options dos selects */
+.dep-form-group select option {
+  color: #333;
+  background-color: #FFFFFF;
+  padding: 10px;
+}
+
+.dep-form-group select option:first-child {
+  color: #999;
+}
+
+/* Remove o fundo azul do autocomplete do browser */
+.dep-form-group input:-webkit-autofill,
+.dep-form-group input:-webkit-autofill:hover,
+.dep-form-group input:-webkit-autofill:focus,
+.dep-form-group input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px white inset !important;
+  -webkit-text-fill-color: #333 !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.dep-form-group select:-webkit-autofill,
+.dep-form-group select:-webkit-autofill:hover,
+.dep-form-group select:-webkit-autofill:focus,
+.dep-form-group select:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px white inset !important;
+  -webkit-text-fill-color: #333 !important;
+  transition: background-color 5000s ease-in-out 0s;
 }
 
 .dep-form-group input:focus, .dep-form-group select:focus {

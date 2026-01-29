@@ -331,6 +331,7 @@ const Dependentes = () => {
                   value={formData.n_utente} 
                   onChange={handleChange} 
                   placeholder="Escreva algo aqui..." 
+                  maxLength="9"
                 />
               </div>
               <div className="dep-form-group">
@@ -362,6 +363,7 @@ const Dependentes = () => {
                   value={formData.nif} 
                   onChange={handleChange} 
                   placeholder="Escreva algo aqui..." 
+                  maxLength="9"
                 />
               </div>
               <div className="dep-form-group">

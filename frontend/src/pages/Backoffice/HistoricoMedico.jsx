@@ -17,7 +17,7 @@ const HistoricoMedico = () => {
     alergias: '',
     cirurgias_ant: '',
     internamentos: '',
-    gravidez: 'Nao' 
+    gravidez: '' 
   });
 
   // Função para obter as iniciais

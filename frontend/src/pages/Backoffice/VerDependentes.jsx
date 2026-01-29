@@ -300,7 +300,6 @@ const VerDependentes = () => {
           ) : (
             <div className="dep-list-container">
               <div className="dep-list-header-custom">
-                <h3>Dependentes</h3>
                 {isEditing && (
                   <button className="dep-btn-adicionar-custom" onClick={handleOpenModal}>
                     Adicionar Dependente

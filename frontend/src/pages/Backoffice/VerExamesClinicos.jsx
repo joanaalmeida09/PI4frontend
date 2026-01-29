@@ -227,43 +227,53 @@ const VerExamesClinicos = () => {
             </div>
           )}
 
-          <div className="ec-files-list" style={{ overflowY: 'auto', flex: 1 }}>
-            {loading ? (
-              <p>A carregar exames...</p>
-            ) : files.length === 0 ? (
-              !isEditing && (
-                <div className="ec-empty-state">
-                  <p>Nenhum exame clínico registado.</p>
-                </div>
-              )
-            ) : (
-              files.map(file => (
-                <div key={file.id} className="ec-file-preview">
-                  <div className="ec-file-info">
-                    <div className="ec-file-icon-wrapper">
-                      {file.type === 'pdf' ? <FaFilePdf size={20} /> : <FaImage size={20} />}
-                    </div>
-                    <div className="ec-file-details">
-                      <span className="ec-file-name">{file.name}</span>
-                      <div className="ec-file-status">
-                        <FaCheckCircle /> {file.status} {file.date && `• ${new Date(file.date).toLocaleDateString()}`}
+          {!isEditing && files.length === 0 ? (
+            <div className="ec-empty-state" style={{ 
+              display: 'flex', 
+              flexDirection: 'column', 
+              alignItems: 'center', 
+              justifyContent: 'center',
+              padding: '60px 20px',
+              textAlign: 'center',
+              color: '#999',
+              flex: 1
+            }}>
+              <FaCloudUploadAlt size={60} color="#D0D4D9" style={{ marginBottom: '20px' }} />
+              <p style={{ fontSize: '16px', margin: 0 }}>Nenhum exame clínico registado.</p>
+            </div>
+          ) : isEditing && files.length === 0 ? null : (
+            <div className="ec-files-list" style={{ overflowY: 'auto', flex: 1 }}>
+              {loading ? (
+                <p>A carregar exames...</p>
+              ) : (
+                files.map(file => (
+                  <div key={file.id} className="ec-file-preview">
+                    <div className="ec-file-info">
+                      <div className="ec-file-icon-wrapper">
+                        {file.type === 'pdf' ? <FaFilePdf size={20} /> : <FaImage size={20} />}
+                      </div>
+                      <div className="ec-file-details">
+                        <span className="ec-file-name">{file.name}</span>
+                        <div className="ec-file-status">
+                          <FaCheckCircle /> {file.status} {file.date && `• ${new Date(file.date).toLocaleDateString()}`}
+                        </div>
                       </div>
                     </div>
+                    <div className="ec-file-actions">
+                      <a href={file.url} target="_blank" rel="noopener noreferrer" className="ec-btn-ver">
+                        <FaEye /> Ver Documento
+                      </a>
+                      {isEditing && (
+                        <button className="ec-btn-remover" onClick={() => handleDelete(file.id)}>
+                          <FaTrash /> Remover
+                        </button>
+                      )}
+                    </div>
                   </div>
-                  <div className="ec-file-actions">
-                    <a href={file.url} target="_blank" rel="noopener noreferrer" className="ec-btn-ver">
-                      <FaEye /> Ver Documento
-                    </a>
-                    {isEditing && (
-                      <button className="ec-btn-remover" onClick={() => handleDelete(file.id)}>
-                        <FaTrash /> Remover
-                      </button>
-                    )}
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
+                ))
+              )}
+            </div>
+          )}
         </div>
       </div>
     </div>

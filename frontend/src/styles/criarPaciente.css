@@ -159,6 +159,16 @@
   transition: border-color 0.2s;
 }
 
+/* Remove o fundo azul do autocomplete do browser */
+.form-group input:-webkit-autofill,
+.form-group input:-webkit-autofill:hover,
+.form-group input:-webkit-autofill:focus,
+.form-group input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px white inset !important;
+  -webkit-text-fill-color: #422C20 !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
 .form-group input:focus {
   border-color: #907041;
 }
@@ -214,6 +224,16 @@
   -webkit-appearance: none;
   -moz-appearance: none;
   cursor: pointer;
+}
+
+/* Remove o fundo azul do autocomplete para selects */
+.custom-select:-webkit-autofill,
+.custom-select:-webkit-autofill:hover,
+.custom-select:-webkit-autofill:focus,
+.custom-select:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px white inset !important;
+  -webkit-text-fill-color: #422C20 !important;
+  transition: background-color 5000s ease-in-out 0s;
 }
 
 .custom-select:focus {
