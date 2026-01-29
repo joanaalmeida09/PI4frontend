@@ -52,6 +52,31 @@ class NotificacoesService {
       return false;
     }
   }
+
+  async marcarTodasComoLidas() {
+    try {
+      const token = AuthService.getToken();
+      if (!token) return false;
+
+      await axios.put(
+        `${this.API_URL}/notificacoes/marcar-todas-lidas`,
+        {},
+        {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        }
+      );
+
+      return true;
+    } catch (err) {
+      console.error(
+        "Erro ao marcar notificações como lidas:",
+        err.response?.data || err
+      );
+      return false;
+    }
+  }
 }
 
 export default new NotificacoesService();

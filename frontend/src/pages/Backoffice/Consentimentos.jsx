@@ -6,7 +6,7 @@ import '../../styles/consentimentos.css';
 
 const Consentimentos = () => {
   const [consentimentos, setConsentimentos] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [openMenuId, setOpenMenuId] = useState(null);
 
   // Estados para o Modal de Upload
@@ -39,8 +39,6 @@ const Consentimentos = () => {
 
       } catch (error) {
         console.error("Erro ao buscar consentimentos:", error);
-      } finally {
-        setLoading(false);
       }
     };
 

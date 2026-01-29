@@ -5,7 +5,7 @@ import {
   FaCheck,
 } from "react-icons/fa";
 import { FaArrowRightToBracket } from "react-icons/fa6";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { LuBookHeart, LuNotebookPen } from "react-icons/lu";
 import { CgNotes } from "react-icons/cg";
@@ -13,11 +13,43 @@ import { IoMdSettings } from "react-icons/io";
 import { RiContractLine } from "react-icons/ri";
 import { IoMdInformationCircleOutline } from "react-icons/io";
 import AuthService from "../pages/Login/AuthService";
+import api from "../services/api";
 
 export default function Sidebar() {
   const [activeItem, setActiveItem] = useState("agenda");
+  const [notificacoesNaoLidas, setNotificacoesNaoLidas] = useState(0);
   const location = useLocation();
   const navigate = useNavigate();
+  const intervalRef = useRef(null);
+
+  // Buscar notificações não lidas
+  const fetchNotificacoes = async () => {
+    try {
+      const token = AuthService.getToken();
+      if (!token) return;
+
+      const res = await api.get("/notificacoes/paciente", {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+
+      const naoLidas = res.data.notificacoes.filter(n => !n.lida).length;
+      setNotificacoesNaoLidas(naoLidas);
+    } catch (error) {
+      console.error("Erro ao buscar notificações:", error);
+    }
+  };
+
+  // Atualizar notificações a cada 5 segundos
+  useEffect(() => {
+    fetchNotificacoes();
+    intervalRef.current = setInterval(fetchNotificacoes, 5000);
+
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
+  }, [location.pathname]);
 
   // Atualizar activeItem com base na URL atual
   useEffect(() => {
@@ -84,6 +116,9 @@ export default function Sidebar() {
         >
           <FaBell />
           <span> Notificações </span>
+          {notificacoesNaoLidas > 0 && (
+            <span className="notification-badge">{notificacoesNaoLidas}</span>
+          )}
         </Link>
 
         <Link
