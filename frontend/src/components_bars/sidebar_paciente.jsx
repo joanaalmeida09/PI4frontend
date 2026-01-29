@@ -13,7 +13,7 @@ import { IoMdSettings } from "react-icons/io";
 import { RiContractLine } from "react-icons/ri";
 import { IoMdInformationCircleOutline } from "react-icons/io";
 import AuthService from "../pages/Login/AuthService";
-import api from "../services/api";
+import { api } from "../services/api";
 
 export default function Sidebar() {
   const [activeItem, setActiveItem] = useState("agenda");
