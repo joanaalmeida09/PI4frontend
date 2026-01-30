@@ -19,6 +19,7 @@ class AuthService {
           nome_completo: res.data.user.nome_completo,
           email: res.data.user.email,
           consentimento_estado: res.data.consentimento_estado,
+          email: email, 
         };
 
         console.log("DEBUG - Objeto guardado no localStorage:", utilizador);
