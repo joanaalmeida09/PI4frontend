@@ -49,7 +49,8 @@ import Consentimentos from "./pages/Backoffice/Consentimentos";
 import Perfil from "./pages/Paciente/Perfil";
 import Agenda from "./pages/Paciente/Agenda";
 import Declaracoes from "./pages/Paciente/Declaracoes";
-import AlterarPassword from "./pages/Paciente/AlterarPassword";
+import AlterarPasswordPaciente from "./pages/Paciente/AlterarPassword";
+import AlterarPasswordGestor from "./pages/Backoffice/AlterarPassword";
 import SobreConsultas from "./pages/Paciente/SobreConsultas";
 import TermosCondicoesPaciente from "./pages/Paciente/TermosCondicoes";
 
@@ -114,6 +115,7 @@ function App() {
         <Route path="/Backoffice/agenda" element={<AgendaMedico />} />
          <Route path="/Backoffice/Consentimentos" element={<Consentimentos />} />
           <Route path="/backoffice/notificacoes" element={<Notificacoes />} />
+          <Route path="/backoffice/alterar-password" element={<AlterarPasswordGestor />} />
 
         {/* Adicionar outras rotas de backoffice aqui, por exemplo: */}
         {/* <Route path="/backoffice/agenda" element={<Agenda />} /> */}
@@ -157,7 +159,7 @@ function App() {
         <Route path="/paciente/declaracoes" element={<Declaracoes />} />
         <Route
           path="/paciente/alterar-password"
-          element={<AlterarPassword />}
+          element={<AlterarPasswordPaciente />}
         />
         <Route path="/paciente/consultas" element={<SobreConsultas />} />
          <Route path="/paciente/perfil" element={<Perfil />} />
