@@ -15,11 +15,9 @@ class AuthService {
           id_tipo_utilizadores: res.data.user.id_tipo_utilizadores,
           id_perfis: res.data.user.id_perfis,
           nome_completo: res.data.user.nome_completo,
+          email: res.data.user.email,
           consentimento_estado: res.data.consentimento_estado,
-          email: email, 
         };
-
-
 
         // Guarda no localStorage apenas dados essenciais
         localStorage.setItem("utilizador", JSON.stringify(utilizador));
