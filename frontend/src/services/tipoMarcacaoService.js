@@ -1,8 +1,6 @@
 import { api } from "./api";
 
-export const tipoMarcacaoService = {
-  async listar() {
-    const res = await api.get("/tipo-marcacao");
-    return res.data;
-  },
-};
+export async function listarTiposMarcacao() {
+  const res = await api.get("/tipos-marcacao");
+  return res.data;
+}

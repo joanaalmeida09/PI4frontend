@@ -34,7 +34,6 @@ import VerExamesClinicos from "./pages/Backoffice/VerExamesClinicos";
 import VerHabitosEstiloVida from "./pages/Backoffice/VerHabitosEstiloVida";
 import VerHistoricoDeclaracoes from "./pages/Backoffice/VerHistoricoDeclaracoes";import VerDependentes from './pages/Backoffice/VerDependentes';
 import VerNotasObservacoes from './pages/Backoffice/VerNotasObservacoes';import HistoricoDentario from "./pages/Backoffice/HistoricoDentario";
-import AgendaMedico from "./pages/Backoffice/Agenda/AgendaMedico";
 import VerPlanoDeTratamento from "./pages/Backoffice/VerPlanoDeTratamento";
 import PlanoDeTratamento from "./pages/Backoffice/PlanoDeTratamento";
 import HistoricoMedico from "./pages/Backoffice/HistoricoMedico";
@@ -44,7 +43,7 @@ import HistoricoDeclaracoes from "./pages/Backoffice/HistoricoDeclaracoes";
 import Dependentes from "./pages/Backoffice/Dependentes";
 import NotasObservacoes from "./pages/Backoffice/NotasObservacoes";
 import Consentimentos from "./pages/Backoffice/Consentimentos";
-
+import AgendaMedico from "./pages/Backoffice/Agenda/AgendaMedico";
 // Páginas de Paciente
 import Perfil from "./pages/Paciente/Perfil";
 import Agenda from "./pages/Paciente/Agenda";
@@ -112,7 +111,7 @@ function App() {
           path="/Backoffice/pacientes/criar/historico-dentario"
           element={<HistoricoDentario />}
         />
-        <Route path="/Backoffice/agenda" element={<AgendaMedico />} />
+        <Route path="/Backoffice/Agenda" element={<AgendaMedico />} />
          <Route path="/Backoffice/Consentimentos" element={<Consentimentos />} />
           <Route path="/backoffice/notificacoes" element={<Notificacoes />} />
           <Route path="/backoffice/alterar-password" element={<AlterarPasswordGestor />} />

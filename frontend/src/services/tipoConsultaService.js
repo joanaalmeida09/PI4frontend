@@ -1,8 +1,6 @@
 import { api } from "./api";
 
-export const tiposConsultaService = {
-  async listar() {
-    const res = await api.get("/tipos-consulta");
-    return res.data;
-  },
-};
+export async function listarTiposConsulta() {
+  const res = await api.get("/tipos-consulta");
+  return res.data;
+}

@@ -1,7 +1,10 @@
 import { api } from "./api";
 
-export const medicosService = {
-  listar() {
-    return api.get("/medicos").then(res => res.data);
-  },
+/* ===============================
+   LISTAR MÉDICOS
+   GET /medicos
+================================ */
+export const listarMedicos = async () => {
+  const res = await api.get("/medicos");
+  return res.data;
 };

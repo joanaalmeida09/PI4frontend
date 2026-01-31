@@ -1,3 +1,4 @@
+/* BASE */
 .agenda-page {
   padding: 24px;
 }
@@ -13,7 +14,13 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
+}
+
+.agenda-titulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .agenda-header h1 {
@@ -22,11 +29,51 @@
 }
 
 .agenda-mes {
+  background: none;
+  border: none;
   font-size: 14px;
   color: #8b6a4f;
+  cursor: pointer;
 }
 
-/* AÇÕES HEADER */
+.semana-navegacao {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-seta {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #8b6a4f;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.btn-seta:hover {
+  color: #5d4737;
+}
+
+.periodo-semana {
+  font-size: 14px;
+  color: #666;
+  min-width: 120px;
+  text-align: center;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.periodo-semana:hover {
+  background: rgba(139, 106, 79, 0.1);
+  color: #5d4737;
+}
+
+/* AÇÕES */
 .agenda-acoes {
   display: flex;
   align-items: center;
@@ -43,7 +90,7 @@
 .toggle-vista button {
   border: none;
   background: transparent;
-  padding: 6px 12px;
+  padding: 6px 14px;
   cursor: pointer;
   font-size: 13px;
 }
@@ -53,7 +100,6 @@
   font-weight: 600;
 }
 
-/* BOTÃO AGENDAR */
 .btn-agendar {
   background: #8b6a4f;
   color: white;
@@ -64,7 +110,7 @@
   font-size: 13px;
 }
 
-/* GRID PRINCIPAL */
+/* LAYOUT */
 .agenda-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 360px;
@@ -72,30 +118,745 @@
   align-items: start;
 }
 
-/* CALENDÁRIO */
 .agenda-calendario {
   min-width: 0;
 }
 
-/* PAINEL DIREITO */
-.agenda-painel {
-  width: 360px;
-}
-/* GARANTIR HEADER CLICÁVEL */
-.agenda-header {
-  position: relative;
-  z-index: 10;
+/* CALENDÁRIO MENSAL */
+.calendario {
+  background: white;
+  border-radius: 16px;
+  padding: 12px;
 }
 
-/* GARANTIR BOTÃO CLICÁVEL */
-.btn-agendar {
-  position: relative;
-  z-index: 20;
+.calendario-semana {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.calendario-grelha {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.dia {
+  border: 1px solid #e6e3df;
+  min-height: 85px;
+  padding: 8px;
   cursor: pointer;
 }
 
-/* EVITAR CALENDÁRIO TAPAR HEADER */
-.agenda-layout {
+.dia.vazio {
+  background: #e2dacc;
+}
+
+.dia.bloqueado {
+  background: #f0e8df;
+  opacity: 0.7;
+  cursor: not-allowed;
   position: relative;
-  z-index: 1;
+}
+
+.dia.bloqueado .numero-dia {
+  color: #999;
+}
+
+.etiqueta-bloqueio {
+  font-size: 20px;
+  text-align: center;
+  margin-top: 4px;
+}
+
+.numero-dia {
+  font-weight: 600;
+}
+
+/* CALENDÁRIO SEMANAL */
+.calendario-semanal {
+  background: white;
+  border-radius: 16px;
+  height: 700px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cabecalho {
+  display: grid;
+  grid-template-columns: 80px repeat(5, 1fr);
+  background: #f6f4f1;
+  flex-shrink: 0;
+  gap: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.col-hora,
+.col-dia {
+  padding: 12px;
+  text-align: center;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-radius: 8px;
+  margin: 2px;
+}
+
+.col-dia:hover {
+  background: #f0e8df;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.col-dia.dia-bloqueado {
+  background: #e8dfd4;
+  opacity: 0.9;
+}
+
+.col-dia.dia-bloqueado:hover {
+  background: #dcc9ba;
+  opacity: 1;
+}
+
+.col-dia .icone-bloqueio {
+  font-size: 18px;
+  margin-top: 4px;
+}
+
+.corpo-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.linha-hora {
+  display: grid;
+  grid-template-columns: 80px repeat(5, 1fr);
+  min-height: 50px;
+  width: 100%;
+  box-sizing: border-box;
+  gap: 0;
+  border-bottom: 1px solid #eee;
+}
+
+.hora {
+  background: #faf9f7;
+  font-size: 12px;
+  text-align: center;
+  border-right: 1px solid #eee;
+}
+
+.celula {
+  border-right: 1px solid #eee;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.celula:hover:not(.bloqueada):not(:has(.consulta-bloco)) {
+  background: #f5f0e8;
+  box-shadow: inset 0 0 4px rgba(139, 106, 79, 0.1);
+}
+
+.celula.bloqueada {
+  background: #f0e8df;
+  opacity: 0.7;
+  cursor: not-allowed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.celula:has(.consulta-bloco) {
+  cursor: default;
+}
+
+.celula.consulta-continuacao {
+  background: #c4b5a0;
+  opacity: 0.95;
+  padding: 0;
+}
+
+.consulta-bloco {
+  background: #c4b5a0;
+  color: #333;
+  padding: 0;
+  border-radius: 0;
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: center;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.consulta-bloco strong {
+  display: none;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.consulta-bloco div {
+  display: none;
+  font-size: 9px;
+  color: #555;
+}
+
+.consulta-bloco small {
+  display: block;
+  font-size: 8px;
+  color: #666;
+  margin-top: 0;
+}
+
+.consulta-bloco .alcunha-medico {
+  font-size: 12px !important;
+  font-weight: 700;
+  color: #333;
+  margin-top: 0;
+}
+
+.bloqueio-visual {
+  font-size: 24px;
+  opacity: 0.6;
+}
+
+/* PAINEL */
+.painel-consultas {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.painel-consultas h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.data-consultas {
+  font-size: 13px;
+  color: #777;
+  margin-bottom: 12px;
+}
+
+.btn-bloquear-dia {
+  width: 100%;
+  background: #f0e8df;
+  color: #8b6a4f;
+  border: 1px solid #d1c4b8;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn-bloquear-dia:hover {
+  background: #e8dfd4;
+  border-color: #8b6a4f;
+}
+
+.sem-consultas {
+  color: #777;
+  font-size: 14px;
+}
+
+.consulta-card {
+  border: 1px solid #e6e3df;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: all 0.2s ease;
+}
+
+.consulta-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-ver-detalhes {
+  background: transparent;
+  border: 1px solid #8b6a4f;
+  border-radius: 6px;
+  color: #8b6a4f;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 8px;
+}
+
+.btn-ver-detalhes:hover {
+  background: #8b6a4f;
+  color: white;
+}
+
+/* ======================
+   MODAL (AJUSTADO)
+====================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal {
+  background: white;
+  border-radius: 20px;
+  padding: 28px;
+  width: 620px;
+  max-width: 95%;
+}
+
+.modal h3 {
+  margin: 0 0 20px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Header do modal agendar com botão criar paciente */
+.modal-header-agendar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modal-header-agendar h3 {
+  margin: 0;
+}
+
+.btn-criar-paciente-modal {
+  background: #8b6a4f;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.btn-criar-paciente-modal:hover {
+  background: #6b4f38;
+}
+
+.btn-criar-paciente-modal:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Botão voltar no modal de detalhes */
+.btn-voltar-modal {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  color: #666;
+  cursor: pointer;
+  margin-bottom: 12px;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.btn-voltar-modal:hover {
+  color: #333;
+}
+
+/* Botões de ação no modal de detalhes */
+.btn-editar-consulta {
+  background: #8b6a4f;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-editar-consulta:hover {
+  background: #6b4f38;
+}
+
+.btn-cancelar-consulta {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-cancelar-consulta:hover {
+  background: #c0392b;
+}
+
+/* Botão desbloquear */
+.btn-desbloquear {
+  background: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 36px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-desbloquear:hover {
+  background: #229954;
+}
+
+.btn-desbloquear:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.modal-bloquear {
+  width: 480px;
+}
+
+.modal-desbloquear {
+  width: 480px;
+}
+
+.modal-criar-paciente {
+  width: 680px;
+  max-height: 90vh;
+
+}
+
+.modal-detalhes-consulta {
+  width: 620px;
+  position: relative;
+}
+
+.modal-detalhes-consulta-grande {
+  width: 1000px;
+  position: relative;
+}
+
+.modal-bloquear form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal-erro {
+  background: #fee;
+  border: 1px solid #fcc;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 16px;
+  color: #c33;
+  font-size: 13px;
+}
+
+/* Layout do formulário */
+.modal.modal-agendar form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 18px;
+}
+
+.modal.modal-criar-paciente form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 18px;
+}
+
+.modal.modal-detalhes-consulta form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.modal-agendar label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+}
+
+.modal-criar-paciente label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+}
+
+.modal-bloquear label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+}
+
+/* Inputs */
+.modal input,
+.modal select,
+.modal textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+  background: white;
+}
+
+.modal input:disabled,
+.modal select:disabled,
+.modal textarea:disabled {
+  background: #f5f5f5;
+  color: #999;
+  cursor: not-allowed;
+}
+
+/* Focus */
+.modal input:focus,
+.modal select:focus,
+.modal textarea:focus {
+  outline: none;
+  border-color: #8b6a4f;
+  box-shadow: 0 0 0 1px #8b6a4f;
+}
+
+/* Campos full-width */
+.modal.modal-agendar textarea,
+.sugestoes-pacientes {
+  grid-column: span 2;
+}
+
+.modal.modal-agendar textarea {
+  min-height: 90px;
+  resize: none;
+}
+
+.modal-bloquear input[disabled] {
+  background-color: #f5f5f5;
+  color: #666;
+}
+
+.modal-bloquear textarea {
+  min-height: 90px;
+  resize: none;
+}
+
+/* Sugestões */
+.sugestoes-pacientes {
+  list-style: none;
+  padding: 0;
+  margin: -6px 0 6px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: white;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.sugestoes-pacientes li {
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.sugestoes-pacientes li:hover {
+  background: #f5f0e8;
+}
+
+/* Ações */
+.modal-acoes {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.modal.modal-agendar .modal-acoes {
+  grid-column: span 2;
+}
+
+.modal.modal-detalhes-consulta .modal-acoes {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+  flex-direction: row;
+}
+
+.btn-cancelar {
+  background: white;
+  border: 1px solid #c2b6a8;
+  border-radius: 999px;
+  padding: 10px 32px;
+}
+
+.btn-cancelar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-guardar {
+  background: #8b6a4f;
+  color: white;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 36px;
+  font-weight: 600;
+}
+
+.btn-guardar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================
+   HEADER AGENDA (EXTRA)
+========================= */
+
+.agenda-titulo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.agenda-mes {
+  background: transparent;
+  border: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: #6b5a47;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.seta-mes {
+  font-size: 14px;
+}
+
+.agenda-acoes {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Pills semanal / mensal */
+.toggle-vista {
+  display: flex;
+  background: #eee;
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.toggle-vista button {
+  border: none;
+  background: transparent;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  border-radius: 999px;
+}
+
+.toggle-vista .ativo {
+  background: white;
+  font-weight: 600;
+}
+
+/* Dropdown médicos */
+.filtro-medicos-dropdown {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background: white;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* TIME SELECT */
+.time-select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: white;
+  font-size: 14px;
+  cursor: pointer;
+  color: #333;
+}
+
+.time-select option {
+  padding: 8px;
+  font-size: 14px;
+  background: white;
+  color: #333;
+}
+
+.time-select:focus {
+  outline: none;
+  border-color: #8b6a4f;
+  box-shadow: 0 0 0 2px rgba(139, 106, 79, 0.1);
+}
+
+.modal-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.btn-fechar {
+  background-color: transparent;
+}
+
+.botoes-detalhesconsulta {
+  display: flex;
+}
+
+.btn-cancelardetalhes {
+  background: linear-gradient(to right, #907041, #a68a68);
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-left: 20px;
+}
+
+.btn-editar {
+  background: linear-gradient(to right, #907041, #a68a68);
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-left: 20px;
 }

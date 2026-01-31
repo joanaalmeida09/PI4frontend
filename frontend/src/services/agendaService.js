@@ -1,64 +1,78 @@
 import { api } from "./api";
 
-export const agendaService = {
-  /* =======================
-     AGENDA
-  ======================= */
+/* ===============================
+   AGENDA MENSAL
+   GET /agenda/mensal
+================================ */
+export const obterAgendaMensal = async ({ ano, mes, id_medicos }) => {
+  const res = await api.get("/agenda/mensal", {
+    params: {
+      ano,
+      mes,
+      ...(id_medicos && { id_medicos }),
+    },
+  });
 
-  mensal(ano, mes, id_medicos) {
-    return api
-      .get("/agenda/mensal", {
-        params: { ano, mes, id_medicos },
-      })
-      .then((res) => res.data);
-  },
+  return res.data;
+};
 
-  consultasPorDia(data, id_medicos) {
-    return api
-      .get("/agenda/dia", {
-        params: { data, id_medicos },
-      })
-      .then((res) => res.data);
-  },
+/* ===============================
+   AGENDA SEMANAL
+   GET /agenda/semanal
+================================ */
+export const obterAgendaSemanal = async ({ inicio, fim, id_medicos }) => {
+  const res = await api.get("/agenda/semanal", {
+    params: {
+      inicio,
+      fim,
+      ...(id_medicos && { id_medicos }),
+    },
+  });
 
-  /* =======================
-     DIAS BLOQUEADOS
-  ======================= */
+  return res.data;
+};
 
-  bloquearDia(payload) {
-    // payload esperado:
-    // { data: "YYYY-MM-DD", motivo: "texto" }
-    return api
-      .post("/dias-bloqueados", payload)
-      .then((res) => res.data);
-  },
+/* ===============================
+   CONSULTAS DE UM DIA
+   GET /agenda/dia
+================================ */
+export const obterConsultasPorDia = async ({ data, id_medicos }) => {
+  const res = await api.get("/agenda/dia", {
+    params: {
+      data,
+      ...(id_medicos && { id_medicos }),
+    },
+  });
 
-  /* =======================
-     HORÁRIOS PONTUAIS
-  ======================= */
+  return res.data;
+};
 
-  criarHorarioPontual(payload) {
-    // payload esperado:
-    // {
-    //   data: "YYYY-MM-DD",
-    //   horario_inicio: "HH:mm",
-    //   horario_fim: "HH:mm",
-    //   notas: "texto"
-    // }
-    return api
-      .post("/horarios-pontuais", payload)
-      .then((res) => res.data);
-  },
+/* ===============================
+   VERIFICAR DIA BLOQUEADO
+   GET /agenda/dia-bloqueado
+================================ */
+export const verificarDiaBloqueado = async ({ data, id_medicos }) => {
+  const res = await api.get("/agenda/dia-bloqueado", {
+    params: {
+      data,
+      ...(id_medicos && { id_medicos }),
+    },
+  });
 
-  listarHorariosPontuais(id_medicos) {
-    return api
-      .get(`/horarios-pontuais/medico/${id_medicos}`)
-      .then((res) => res.data.horarios);
-  },
+  return res.data;
+};
 
-  removerHorarioPontual(id_horarios_pontuais) {
-    return api
-      .delete(`/horarios-pontuais/${id_horarios_pontuais}`)
-      .then((res) => res.data);
-  },
+/* ===============================
+   HORÁRIOS PONTUAIS DO DIA
+   GET /agenda/horarios-pontuais
+================================ */
+export const obterHorariosPontuais = async ({ data, id_medicos }) => {
+  const res = await api.get("/agenda/horarios-pontuais", {
+    params: {
+      data,
+      ...(id_medicos && { id_medicos }),
+    },
+  });
+
+  return res.data;
 };

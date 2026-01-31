@@ -3,7 +3,7 @@ import { api } from "./api";
 export const pacientesService = {
   criar(dados) {
     return api
-      .post("/pacientes", dados)
+      .post("/pacientes/criar", dados)
       .then(res => res.data);
   },
 
