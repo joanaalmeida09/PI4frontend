@@ -301,7 +301,7 @@ function ModalAgendarConsulta({ dataSelecionada, medicos, aoFechar, aoGuardar, a
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-
+    
     setForm(prev => {
       const novoForm = { ...prev, [name]: value };
 
@@ -309,13 +309,13 @@ function ModalAgendarConsulta({ dataSelecionada, medicos, aoFechar, aoGuardar, a
       if (name === "id_tipo_consultas" || name === "horario_inicio") {
         const tipoSelecionado = tiposConsulta.find(t => String(t.id_tipo_consultas) === String(novoForm.id_tipo_consultas));
         const duracao = tipoSelecionado?.duracao_estimada || 30; // 30 min por defeito
-
+        
         if (novoForm.horario_inicio) {
           const [h, m] = novoForm.horario_inicio.split(":").map(Number);
           const dataAux = new Date();
           dataAux.setHours(h, m + duracao);
           const horaFimAuto = `${String(dataAux.getHours()).padStart(2, "0")}:${String(dataAux.getMinutes()).padStart(2, "0")}`;
-
+          
           setHorasFim(gerarSlots(novoForm.horario_inicio, "23:45", 15).slice(1, 12));
           novoForm.horario_fim = horaFimAuto;
         }
@@ -354,14 +354,14 @@ function ModalAgendarConsulta({ dataSelecionada, medicos, aoFechar, aoGuardar, a
       <div className="modal modal-detalhes-consulta-grande">
         <div className="modal-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <h3>Agendar Consulta</h3>
-
+          
           {/* BOTÃO CRIAR PACIENTE (FOTO 2/3) */}
-          <button
-            type="button"
-            className="btn-criar-paciente"
+          <button 
+            type="button" 
+            className="btn-criar-paciente" 
             onClick={aoAbrirCriarPaciente}
-            style={{
-              backgroundColor: '#b09677', color: 'white', border: 'none',
+            style={{ 
+              backgroundColor: '#b09677', color: 'white', border: 'none', 
               padding: '8px 15px', borderRadius: '8px', cursor: 'pointer',
               display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 'bold'
             }}
@@ -458,12 +458,12 @@ function ModalAgendarConsulta({ dataSelecionada, medicos, aoFechar, aoGuardar, a
             </select>
 
             <label>Observações</label>
-            <textarea
-              name="observacoes"
-              placeholder="Escreva aqui algo..."
-              value={form.observacoes}
-              onChange={handleChange}
-              rows="3"
+            <textarea 
+               name="observacoes" 
+               placeholder="Escreva aqui algo..." 
+               value={form.observacoes} 
+               onChange={handleChange} 
+               rows="3" 
             />
           </div>
 
@@ -1035,59 +1035,50 @@ export default function AgendaMedico() {
         </div>
 
         {mostrarModalAgendar && (
-          <ModalAgendarConsulta
-            dataSelecionada={dataSelecionada}
-            medicos={medicos}
-            aoFechar={() => setMostrarModalAgendar(false)}
-            // 1. Reativado o botão que redireciona para criar novo paciente (Foto 3)
-            aoAbrirCriarPaciente={() => {
-              setMostrarModalAgendar(false);
-              if (typeof setMostrarModalCriarPaciente === "function") {
-                setMostrarModalCriarPaciente(true);
-              }
-            }}
-            aoGuardar={async (payload) => {
-              try {
-                // 2. Formatação de horas para o formato aceito pelo MySQL (HH:mm:ss)
-                const formatarHora = (hora) => {
-                  if (!hora) return null;
-                  return hora.length === 5 ? `${hora}:00` : hora;
-                };
+  <ModalAgendarConsulta
+    dataSelecionada={dataSelecionada}
+    medicos={medicos}
+    aoFechar={() => setMostrarModalAgendar(false)}
+    // 1. Adicionada a função para abrir o modal de criar paciente
+    aoAbrirCriarPaciente={() => {
+      setMostrarModalAgendar(false); // Fecha o de agendar
+      setMostrarModalCriarPaciente(true); // Abre o de criar (ajusta o nome do teu estado aqui)
+    }}
+    aoGuardar={async (payload) => {
+      try {
+        // 2. Garantir que o horário tem o formato HH:mm:ss sem duplicar
+        const formatarHora = (hora) => {
+          if (!hora) return null;
+          return hora.length === 5 ? `${hora}:00` : hora;
+        };
 
-                // 3. Chamada ao serviço - Importante: verificar se o URL no service é /consultas/criar
-                await criarConsulta({
-                  id_perfis: payload.id_perfis || null,
-                  id_medicos: payload.id_medicos,
-                  id_tipo_marcacao: 1,
-                  id_tipo_consultas: payload.id_tipo_consultas,
-                  data_consulta: payload.data_consulta,
-                  horario_inicio: formatarHora(payload.horario_inicio),
-                  horario_fim: formatarHora(payload.horario_fim),
-                  observacoes: payload.observacoes || "",
-                });
+        await criarConsulta({
+          id_perfis: payload.id_perfis || null, // Garante null se for string vazia
+          id_medicos: payload.id_medicos,
+          id_tipo_marcacao: 1, // Normal
+          id_tipo_consultas: payload.id_tipo_consultas,
+          data_consulta: payload.data_consulta,
+          horario_inicio: formatarHora(payload.horario_inicio),
+          horario_fim: formatarHora(payload.horario_fim),
+          observacoes: payload.observacoes,
+        });
 
-                // 4. Sucesso: Fecha o modal e atualiza a lista da agenda
-                setMostrarModalAgendar(false);
+        // 3. Feedback e Atualização
+        setMostrarModalAgendar(false);
+        
+        // Atualiza a lista de consultas para o dia selecionado
+        const dataFormatada = dataSelecionada.toISOString().split("T")[0];
+        const novasConsultas = await obterConsultasPorDia({ data: dataFormatada });
+        setConsultas(novasConsultas);
 
-                const dataFormatada = dataSelecionada.toISOString().split("T")[0];
-                const novasConsultas = await obterConsultasPorDia({ data: dataFormatada });
-
-                if (typeof setConsultas === "function") {
-                  setConsultas(novasConsultas);
-                }
-
-              } catch (error) {
-                // Log para ajudar a identificar o 404 exato no Console (F12)
-                console.error("Erro no Agendamento. Verifique se o URL está correto:", {
-                  status: error.response?.status,
-                  url_tentado: error.config?.url,
-                  detalhes: error.response?.data
-                });
-                throw error;
-              }
-            }}
-          />
-        )}
+      } catch (error) {
+        console.error("Erro ao criar consulta:", error);
+        // Opcional: alert("Erro ao guardar: " + (error.response?.data?.message || "Servidor offline"));
+        throw error; // Re-lança para o Modal mostrar a mensagem de erro vermelha
+      }
+    }}
+  />
+)}
 
         {/* MODAL BLOQUEAR */}
         {mostrarModalBloquear && (
