@@ -860,3 +860,14 @@
   cursor: pointer;
   margin-left: 20px;
 }
+
+.etiqueta-ocupacao {
+  font-size: 11px;
+  padding: 3px 6px;
+  border-radius: 8px;
+  color: #fff;
+}
+
+.etiqueta-ocupacao.baixa { background: #7cbf8e; }
+.etiqueta-ocupacao.media { background: #d6a44a; }
+.etiqueta-ocupacao.cheia { background: #c95c5c; }

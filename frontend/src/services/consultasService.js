@@ -54,3 +54,14 @@ export const verConsultaDetalhes = async (id_consultas) => {
   const res = await api.get(`/consultas/${id_consultas}`);
   return res.data;
 };
+
+/* ===============================
+   ATUALIZAR CONSULTA
+   PUT /consultas/:id
+================================ */
+// No seu arquivo consultasService.js
+export const atualizarConsulta = async (id_consultas, dados) => {
+  // O seu backend exige a palavra /editar/ antes do ID
+  const res = await api.put(`/consultas/editar/${id_consultas}`, dados);
+  return res.data;
+};
