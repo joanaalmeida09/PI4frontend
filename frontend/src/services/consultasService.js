@@ -11,7 +11,7 @@ export const listarPacientes = async () => {
 
 /* ===============================
    CRIAR CONSULTA
-   POST /consultas
+   POST /consultas/criar  <-- CORRIGIDO AQUI
 ================================ */
 export const criarConsulta = async ({
   id_perfis,
@@ -23,7 +23,8 @@ export const criarConsulta = async ({
   horario_fim,
   observacoes,
 }) => {
-  const res = await api.post("/consultas", {
+  // ADICIONADO O /criar PARA EVITAR O ERRO 404
+  const res = await api.post("/consultas/criar", {
     id_perfis,
     id_medicos,
     id_tipo_marcacao,
@@ -57,11 +58,9 @@ export const verConsultaDetalhes = async (id_consultas) => {
 
 /* ===============================
    ATUALIZAR CONSULTA
-   PUT /consultas/:id
+   PUT /consultas/editar/:id
 ================================ */
-// No seu arquivo consultasService.js
 export const atualizarConsulta = async (id_consultas, dados) => {
-  // O seu backend exige a palavra /editar/ antes do ID
   const res = await api.put(`/consultas/editar/${id_consultas}`, dados);
   return res.data;
 };

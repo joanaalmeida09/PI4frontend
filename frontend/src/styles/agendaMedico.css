@@ -861,13 +861,28 @@
   margin-left: 20px;
 }
 
-.etiqueta-ocupacao {
-  font-size: 11px;
-  padding: 3px 6px;
-  border-radius: 8px;
-  color: #fff;
+.lista-sugestoes-input {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #d3ad7f;
+  z-index: 1000;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 150px;
+  overflow-y: auto;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
-.etiqueta-ocupacao.baixa { background: #7cbf8e; }
-.etiqueta-ocupacao.media { background: #d6a44a; }
-.etiqueta-ocupacao.cheia { background: #c95c5c; }
+.lista-sugestoes-input li {
+  padding: 8px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+.lista-sugestoes-input li:hover {
+  background-color: #f9f5f0;
+}

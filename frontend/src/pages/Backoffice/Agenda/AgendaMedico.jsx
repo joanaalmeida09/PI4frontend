@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react";
+import React, { useState, useEffect } from 'react';
 import "../../../styles/agendaMedico.css";
-
 import { obterMatrizCalendario } from "../../../utils/CalendarioUtils";
 
 // SERVICES
@@ -219,6 +218,262 @@ function CalendarioSemanal({ dataSelecionada, consultas, diasBloqueados = [] }) 
             })}
           </div>
         ))}
+      </div>
+    </div>
+  );
+}
+
+/* MODAL AGENDAR CONSULTA - VERSÃO COMPLETA COM BOTÃO CRIAR PACIENTE */
+function ModalAgendarConsulta({ dataSelecionada, medicos, aoFechar, aoGuardar, aoAbrirCriarPaciente }) {
+  const [form, setForm] = useState({
+    id_perfis: "",
+    id_medicos: "",
+    id_tipo_consultas: "",
+    horario_inicio: "",
+    horario_fim: "",
+    data_consulta: dataSelecionada ? dataSelecionada.toISOString().split("T")[0] : "",
+    observacoes: "",
+  });
+
+  const [tiposConsulta, setTiposConsulta] = useState([]);
+  const [horariosDisponiveis, setHorariosDisponiveis] = useState([]);
+  const [horasFim, setHorasFim] = useState([]);
+  const [queryPaciente, setQueryPaciente] = useState("");
+  const [sugestoesPacientes, setSugestoesPacientes] = useState([]);
+  const [mostrarSugestoes, setMostrarSugestoes] = useState(false);
+  const [carregando, setCarregando] = useState(false);
+  const [erro, setErro] = useState("");
+
+  const gerarSlots = (inicio, fim, intervalo = 15) => {
+    if (!inicio || !fim) return [];
+    const slots = [];
+    try {
+      let [h, m] = inicio.split(":").map(Number);
+      const [hf, mf] = fim.split(":").map(Number);
+      while (h < hf || (h === hf && m < mf)) {
+        slots.push(`${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`);
+        m += intervalo;
+        if (m >= 60) { h++; m = 0; }
+      }
+    } catch (e) { return []; }
+    return slots;
+  };
+
+  useEffect(() => {
+    if (typeof listarTiposConsulta === "function") {
+      listarTiposConsulta()
+        .then((res) => {
+          const dados = Array.isArray(res) ? res : (res.tipos || res.data || []);
+          setTiposConsulta(dados);
+        })
+        .catch(() => setTiposConsulta([]));
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!form.id_medicos) return;
+    listarHorariosPontuais(form.id_medicos)
+      .then((horarios) => {
+        if (!horarios || horarios.length === 0) {
+          setHorariosDisponiveis(gerarSlots("08:00", "20:00", 15));
+        } else {
+          const slots = horarios.flatMap(h => gerarSlots(h.horario_inicio, h.horario_fim, 15));
+          setHorariosDisponiveis([...new Set(slots)].sort());
+        }
+      })
+      .catch(() => setHorariosDisponiveis(gerarSlots("08:00", "20:00", 15)));
+  }, [form.id_medicos]);
+
+  useEffect(() => {
+    if (queryPaciente.length < 2) {
+      setSugestoesPacientes([]);
+      return;
+    }
+    const delayDebounceFn = setTimeout(() => {
+      pacientesService.pesquisar(queryPaciente)
+        .then((res) => {
+          setSugestoesPacientes(Array.isArray(res) ? res : []);
+        })
+        .catch(() => setSugestoesPacientes([]));
+    }, 300);
+    return () => clearTimeout(delayDebounceFn);
+  }, [queryPaciente]);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setForm(prev => {
+      const novoForm = { ...prev, [name]: value };
+
+      // Lógica de Duração Automática (Anotação Rosa da Foto)
+      if (name === "id_tipo_consultas" || name === "horario_inicio") {
+        const tipoSelecionado = tiposConsulta.find(t => String(t.id_tipo_consultas) === String(novoForm.id_tipo_consultas));
+        const duracao = tipoSelecionado?.duracao_estimada || 30; // 30 min por defeito
+
+        if (novoForm.horario_inicio) {
+          const [h, m] = novoForm.horario_inicio.split(":").map(Number);
+          const dataAux = new Date();
+          dataAux.setHours(h, m + duracao);
+          const horaFimAuto = `${String(dataAux.getHours()).padStart(2, "0")}:${String(dataAux.getMinutes()).padStart(2, "0")}`;
+
+          setHorasFim(gerarSlots(novoForm.horario_inicio, "23:45", 15).slice(1, 12));
+          novoForm.horario_fim = horaFimAuto;
+        }
+      }
+      return novoForm;
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setErro("");
+    const dadosParaEnviar = {
+      ...form,
+      observacoes: !form.id_perfis
+        ? `[PACIENTE NOVO: ${queryPaciente.toUpperCase()}] ${form.observacoes}`.trim()
+        : form.observacoes
+    };
+    if (!form.id_perfis && !queryPaciente.trim()) {
+      setErro("Erro: Por favor, indique o nome do paciente.");
+      return;
+    }
+    setCarregando(true);
+    try {
+      if (!dadosParaEnviar.id_perfis) dadosParaEnviar.id_perfis = null;
+      await aoGuardar(dadosParaEnviar);
+      aoFechar();
+    } catch (err) {
+      setErro("Erro ao guardar consulta.");
+    } finally {
+      setCarregando(false);
+    }
+  };
+
+  return (
+    <div className="modal-overlay" style={{ zIndex: 1000 }}>
+      <div className="modal modal-detalhes-consulta-grande">
+        <div className="modal-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <h3>Agendar Consulta</h3>
+
+          {/* BOTÃO CRIAR PACIENTE (FOTO 2/3) */}
+          <button
+            type="button"
+            className="btn-criar-paciente"
+            onClick={aoAbrirCriarPaciente}
+            style={{
+              backgroundColor: '#b09677', color: 'white', border: 'none',
+              padding: '8px 15px', borderRadius: '8px', cursor: 'pointer',
+              display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 'bold'
+            }}
+          >
+            <span style={{ fontSize: '20px' }}>+</span> Criar Paciente
+          </button>
+
+          <button type="button" className="btn-fechar" onClick={aoFechar}>✕</button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="modal-conteudo">
+          {erro && <p style={{ color: "red", gridColumn: "1/-1", fontWeight: "bold", margin: "10px 0" }}>{erro}</p>}
+
+          <div className="coluna-esquerda">
+            <label>Paciente</label>
+            <div style={{ position: "relative" }}>
+              <input
+                type="text"
+                placeholder="Pesquisar ou escrever nome..."
+                value={queryPaciente}
+                onChange={(e) => {
+                  setQueryPaciente(e.target.value);
+                  setMostrarSugestoes(true);
+                  setForm(prev => ({ ...prev, id_perfis: "" }));
+                }}
+                autoComplete="off"
+                required
+              />
+
+              {mostrarSugestoes && sugestoesPacientes.length > 0 && (
+                <ul className="lista-sugestoes-input" style={{
+                  position: 'absolute', width: '100%', background: 'white',
+                  border: '1px solid #ccc', zIndex: 2000, padding: 0, listStyle: 'none',
+                  maxHeight: '180px', overflowY: 'auto', boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
+                }}>
+                  {sugestoesPacientes.map(p => (
+                    <li key={p.id_perfis}
+                      style={{ padding: '10px', cursor: 'pointer', borderBottom: '1px solid #eee' }}
+                      onClick={() => {
+                        setForm(prev => ({ ...prev, id_perfis: p.id_perfis }));
+                        setQueryPaciente(p.nome);
+                        setMostrarSugestoes(false);
+                      }}>
+                      {p.nome}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {!form.id_perfis && queryPaciente.length > 2 && (
+                <small style={{ color: "#e67e22", marginTop: "4px", display: "block" }}>
+                  ℹ️ Paciente novo. Será registado como externo.
+                </small>
+              )}
+            </div>
+
+            <label>Médico/a</label>
+            <select name="id_medicos" value={form.id_medicos} onChange={handleChange} required>
+              <option value="">Escolha um médico...</option>
+              {medicos?.map(m => (
+                <option key={m.id_medicos} value={m.id_medicos}>{m.nome_med}</option>
+              ))}
+            </select>
+
+            <label>Data</label>
+            <input type="date" name="data_consulta" value={form.data_consulta} onChange={handleChange} required />
+          </div>
+
+          <div className="coluna-direita">
+            <div style={{ display: "flex", gap: "10px" }}>
+              <div style={{ flex: 1 }}>
+                <label>Início</label>
+                <select name="horario_inicio" value={form.horario_inicio} onChange={handleChange} required>
+                  <option value="">--:--</option>
+                  {horariosDisponiveis.map(h => <option key={h} value={h}>{h}</option>)}
+                </select>
+              </div>
+              <div style={{ flex: 1 }}>
+                <label>Fim</label>
+                <select name="horario_fim" value={form.horario_fim} onChange={handleChange} required>
+                  <option value="">--:--</option>
+                  {horasFim.map(h => <option key={h} value={h}>{h}</option>)}
+                </select>
+              </div>
+            </div>
+
+            <label>Tipo de Consulta</label>
+            <select name="id_tipo_consultas" value={form.id_tipo_consultas} onChange={handleChange} required>
+              <option value="">Escolha a especialidade...</option>
+              {tiposConsulta.map(t => (
+                <option key={t.id_tipo_consultas} value={t.id_tipo_consultas}>
+                  {t.designacao} ({t.duracao_estimada || 30} min)
+                </option>
+              ))}
+            </select>
+
+            <label>Observações</label>
+            <textarea
+              name="observacoes"
+              placeholder="Escreva aqui algo..."
+              value={form.observacoes}
+              onChange={handleChange}
+              rows="3"
+            />
+          </div>
+
+          <div className="modal-acoes" style={{ gridColumn: "1/-1", display: "flex", justifyContent: "flex-end", gap: "10px", marginTop: "20px" }}>
+            <button type="button" className="btn-cancelar" onClick={aoFechar}>Cancelar</button>
+            <button type="submit" className="btn-guardar" disabled={carregando} style={{ backgroundColor: '#b09677', color: 'white' }}>
+              {carregando ? "A processar..." : "Guardar"}
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   );
@@ -560,369 +815,6 @@ function ModalCriarPaciente({ aoFechar, aoGuardar }) {
 }
 
 
-/*MODAL AGENDAR CONSULTA */
-function ModalAgendarConsulta({ dataSelecionada, medicos, aoFechar, aoGuardar }) {
-  const [form, setForm] = useState({
-    id_perfis: "",
-    id_medicos: "",
-    id_tipo_consultas: "",
-    horario_inicio: "",
-    horario_fim: "",
-    data_consulta: "",
-    observacoes: "",
-  });
-
-  const [tiposConsulta, setTiposConsulta] = useState([]);
-  const [horariosDisponiveis, setHorariosDisponiveis] = useState([]);
-  const [horasFim, setHorasFim] = useState([]);
-
-  const [queryPaciente, setQueryPaciente] = useState("");
-  const [sugestoesPacientes, setSugestoesPacientes] = useState([]);
-  const [pacienteSelecionado, setPacienteSelecionado] = useState(null);
-  const [mostrarModalCriarPaciente, setMostrarModalCriarPaciente] = useState(false);
-
-  const [carregando, setCarregando] = useState(false);
-  const [erro, setErro] = useState("");
-
-  function gerarSlots(inicio, fim, intervalo = 15) {
-    const slots = [];
-    let [h, m] = inicio.split(":").map(Number);
-    const [hf, mf] = fim.split(":").map(Number);
-
-    while (h < hf || (h === hf && m < mf)) {
-      slots.push(`${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`);
-      m += intervalo;
-      if (m >= 60) {
-        h++;
-        m = 0;
-      }
-    }
-    return slots;
-  }
-
-  function handleChange(e) {
-    const { name, value } = e.target;
-    setForm((prev) => ({
-      ...prev,
-      [name]: value
-    }));
-  }
-
-  async function handleSubmit(e) {
-    e.preventDefault();
-    setErro("");
-
-    // Validar campos obrigatórios
-    if (!form.id_medicos) {
-      setErro("Selecione um médico");
-      return;
-    }
-
-    if (!form.horario_inicio) {
-      setErro("Selecione a hora de início");
-      return;
-    }
-
-    if (!form.horario_fim) {
-      setErro("Selecione a hora de fim");
-      return;
-    }
-
-    if (!form.id_tipo_consultas) {
-      setErro("Selecione o tipo de consulta");
-      return;
-    }
-
-    const dataConsulta =
-      form.data_consulta || dataSelecionada.toISOString().split("T")[0];
-
-    setCarregando(true);
-
-    try {
-      await aoGuardar({
-        ...form,
-        data_consulta: dataConsulta,
-      });
-    } catch (err) {
-      console.error("Erro ao criar consulta:", err);
-      const serverMsg =
-        err.response?.data?.mensagem ||
-        err.response?.data?.message ||
-        err.response?.data?.detalhe ||
-        err.message;
-
-      setErro(serverMsg || "Erro ao criar consulta. Tente novamente.");
-      setCarregando(false);
-    }
-  }
-
-
-
-  useEffect(() => {
-    listarTiposConsulta()
-      .then((res) => {
-        // Normalizar resposta: aceitar array direto ou objeto com chave previsível
-        if (Array.isArray(res)) return setTiposConsulta(res);
-        if (res && typeof res === "object") {
-          return setTiposConsulta(res.tipos || res.tipos_consulta || res.data || []);
-        }
-        setTiposConsulta([]);
-      })
-      .catch(() => setTiposConsulta([]));
-
-    listarTiposMarcacao().catch(() => { });
-  }, []);
-
-  useEffect(() => {
-    if (!form.id_medicos) {
-      setHorariosDisponiveis([]);
-      setHorasFim([]);
-      return;
-    }
-
-    const dataIso =
-      form.data_consulta || dataSelecionada.toISOString().split("T")[0];
-
-    listarHorariosPontuais(form.id_medicos)
-      .then((horarios) => {
-        // Se não há horários para esse médico, gerar slots padrão
-        if (!horarios || horarios.length === 0) {
-          const slotsDefault = gerarSlots("09:30", "19:30", 15);
-          setHorariosDisponiveis(slotsDefault);
-          return;
-        }
-
-        const horariosParaData = horarios.filter((h) => {
-          const dataHorario = h.data || h.data_consulta || "";
-          return dataHorario === dataIso;
-        });
-
-        // Se há horários para essa data específica
-        if (horariosParaData.length > 0) {
-          const slots = horariosParaData.flatMap((h) =>
-            gerarSlots(h.horario_inicio, h.horario_fim, 15)
-          );
-          setHorariosDisponiveis(slots);
-        } else {
-          // Se não há horários para essa data, usar todos disponíveis
-          const slots = horarios.flatMap((h) =>
-            gerarSlots(h.horario_inicio, h.horario_fim, 15)
-          );
-          setHorariosDisponiveis(slots);
-        }
-      })
-      .catch(() => {
-        // Se houver erro, gerar slots padrão
-        const slotsDefault = gerarSlots("09:30", "19:30", 15);
-        setHorariosDisponiveis(slotsDefault);
-        setHorasFim([]);
-      });
-  }, [form.id_medicos, form.data_consulta, dataSelecionada]);
-
-  // Gerar horas de fim quando a hora de início muda
-  useEffect(() => {
-    if (!form.horario_inicio) {
-      setHorasFim([]);
-      return;
-    }
-
-    // Gerar horas de fim a partir da hora de início
-    const [h, m] = form.horario_inicio.split(":").map(Number);
-    let nh = h;
-    let nm = m + 15; // começa com 15 minutos depois
-
-    const fimSlots = [];
-
-    // Gerar até 19:30
-    while (nh < 19 || (nh === 19 && nm <= 30)) {
-      fimSlots.push(
-        `${String(nh).padStart(2, "0")}:${String(nm).padStart(2, "0")}`
-      );
-      nm += 15;
-      if (nm >= 60) {
-        nh++;
-        nm = 0;
-      }
-    }
-
-    setHorasFim(fimSlots);
-  }, [form.horario_inicio]);
-
-  useEffect(() => {
-    if (queryPaciente.length < 3) return setSugestoesPacientes([]);
-
-    pacientesService
-      .pesquisar(queryPaciente)
-      .then(setSugestoesPacientes)
-      .catch(() => setSugestoesPacientes([]));
-  }, [queryPaciente]);
-
-  return (
-    <div className="modal-overlay">
-      <div className="modal modal-agendar">
-        <div className="modal-header">
-          <h3>Agendar Consulta</h3>
-          <button
-            type="button"
-            className="btn-guardar"
-            onClick={() => setMostrarModalCriarPaciente(true)}
-          >
-            + Criar Paciente
-          </button>
-        </div>
-
-        {erro && <div className="modal-erro">{erro}</div>}
-
-        <form onSubmit={handleSubmit}>
-          <label>Paciente</label>
-          <input
-            type="text"
-            placeholder="Procurar paciente..."
-            value={
-              pacienteSelecionado ? pacienteSelecionado.nome : queryPaciente
-            }
-            onChange={(e) => {
-              setPacienteSelecionado(null);
-              setQueryPaciente(e.target.value);
-            }}
-            disabled={carregando}
-          />
-
-          {sugestoesPacientes.length > 0 && !pacienteSelecionado && (
-            <ul className="sugestoes-pacientes">
-              {sugestoesPacientes.map((p) => (
-                <li
-                  key={p.id_perfis}
-                  onClick={() => {
-                    setPacienteSelecionado(p);
-                    setQueryPaciente("");
-                    setForm((prev) => ({ ...prev, id_perfis: p.id_perfis }));
-                  }}
-                >
-                  {p.nome}
-                </li>
-              ))}
-            </ul>
-          )}
-
-          <label>Data</label>
-          <input
-            type="date"
-            name="data_consulta"
-            value={
-              form.data_consulta ||
-              dataSelecionada.toISOString().split("T")[0]
-            }
-            onChange={(e) =>
-              setForm((prev) => ({
-                ...prev,
-                data_consulta: e.target.value,
-              }))
-            }
-            disabled={carregando}
-            required
-          />
-
-          <label>Médico</label>
-          <select
-            name="id_medicos"
-            value={form.id_medicos}
-            onChange={handleChange}
-            required
-          >
-            <option value="">Selecionar médico</option>
-            {medicos.map((m) => (
-              <option key={m.id_medicos} value={m.id_medicos}>
-                {m.nome_med}
-              </option>
-            ))}
-          </select>
-
-          <label>Hora início</label>
-          <select
-            name="horario_inicio"
-            value={form.horario_inicio}
-            onChange={handleChange}
-            required
-            className="time-select"
-          >
-            <option value="">Selecionar hora</option>
-            {horariosDisponiveis.map((hora) => (
-              <option key={hora} value={hora}>
-                {hora}
-              </option>
-            ))}
-          </select>
-
-          <label>Hora fim</label>
-          <select
-            name="horario_fim"
-            value={form.horario_fim}
-            onChange={handleChange}
-            required
-            className="time-select"
-          >
-            <option value="">Selecionar hora fim</option>
-            {horasFim.map((hora) => (
-              <option key={hora} value={hora}>
-                {hora}
-              </option>
-            ))}
-          </select>
-
-          <label>Tipo de Consulta</label>
-          <select
-            name="id_tipo_consultas"
-            value={form.id_tipo_consultas}
-            onChange={handleChange}
-            required
-          >
-            <option value="">Escolha o tipo de consulta</option>
-            {tiposConsulta.map((t) => (
-              <option key={t.id_tipo_consultas} value={t.id_tipo_consultas}>
-                {t.designacao}
-              </option>
-            ))}
-          </select>
-
-          <label>Observações</label>
-          <textarea
-            name="observacoes"
-            value={form.observacoes}
-            onChange={handleChange}
-          />
-
-          <div className="modal-acoes">
-            <button type="button" className="btn-cancelar" onClick={aoFechar}>
-              Cancelar
-            </button>
-            <button type="submit" className="btn-guardar">
-              Guardar
-            </button>
-          </div>
-        </form>
-      </div>
-      {/* 🔽 AQUI ESTAVA A FALTAR */}
-      {mostrarModalCriarPaciente && (
-        <ModalCriarPaciente
-          aoFechar={() => setMostrarModalCriarPaciente(false)}
-          aoGuardar={async (dados) => {
-            const pacienteCriado = await pacientesService.criar(dados);
-
-            setMostrarModalCriarPaciente(false);
-            setPacienteSelecionado(pacienteCriado);
-
-            setForm((prev) => ({
-              ...prev,
-              id_perfis: pacienteCriado.id_perfis,
-            }));
-          }}
-        />
-      )}
-    </div>
-  );
-}
-
 /*PÁGINA PRINCIPAL*/
 export default function AgendaMedico() {
   const [dataSelecionada, setDataSelecionada] = useState(new Date());
@@ -1147,22 +1039,52 @@ export default function AgendaMedico() {
             dataSelecionada={dataSelecionada}
             medicos={medicos}
             aoFechar={() => setMostrarModalAgendar(false)}
-            aoGuardar={async (payload) => {
-              await criarConsulta({
-                id_perfis: payload.id_perfis ?? null,
-                id_medicos: payload.id_medicos,
-                id_tipo_marcacao: 1,
-                id_tipo_consultas: payload.id_tipo_consultas,
-                data_consulta: payload.data_consulta,
-                horario_inicio: payload.horario_inicio + ":00",
-                horario_fim: payload.horario_fim + ":00",
-                observacoes: payload.observacoes,
-              });
-
+            // 1. Reativado o botão que redireciona para criar novo paciente (Foto 3)
+            aoAbrirCriarPaciente={() => {
               setMostrarModalAgendar(false);
+              if (typeof setMostrarModalCriarPaciente === "function") {
+                setMostrarModalCriarPaciente(true);
+              }
+            }}
+            aoGuardar={async (payload) => {
+              try {
+                // 2. Formatação de horas para o formato aceito pelo MySQL (HH:mm:ss)
+                const formatarHora = (hora) => {
+                  if (!hora) return null;
+                  return hora.length === 5 ? `${hora}:00` : hora;
+                };
 
-              const data = dataSelecionada.toISOString().split("T")[0];
-              obterConsultasPorDia({ data }).then(setConsultas);
+                // 3. Chamada ao serviço - Importante: verificar se o URL no service é /consultas/criar
+                await criarConsulta({
+                  id_perfis: payload.id_perfis || null,
+                  id_medicos: payload.id_medicos,
+                  id_tipo_marcacao: 1,
+                  id_tipo_consultas: payload.id_tipo_consultas,
+                  data_consulta: payload.data_consulta,
+                  horario_inicio: formatarHora(payload.horario_inicio),
+                  horario_fim: formatarHora(payload.horario_fim),
+                  observacoes: payload.observacoes || "",
+                });
+
+                // 4. Sucesso: Fecha o modal e atualiza a lista da agenda
+                setMostrarModalAgendar(false);
+
+                const dataFormatada = dataSelecionada.toISOString().split("T")[0];
+                const novasConsultas = await obterConsultasPorDia({ data: dataFormatada });
+
+                if (typeof setConsultas === "function") {
+                  setConsultas(novasConsultas);
+                }
+
+              } catch (error) {
+                // Log para ajudar a identificar o 404 exato no Console (F12)
+                console.error("Erro no Agendamento. Verifique se o URL está correto:", {
+                  status: error.response?.status,
+                  url_tentado: error.config?.url,
+                  detalhes: error.response?.data
+                });
+                throw error;
+              }
             }}
           />
         )}
