@@ -818,7 +818,7 @@
 
 .toggle-vista button {
   border: none;
-  background: transparent;
+  background: white;
   padding: 6px 14px;
   font-size: 13px;
   cursor: pointer;
