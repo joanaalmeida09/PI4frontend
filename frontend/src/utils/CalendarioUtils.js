@@ -11,19 +11,34 @@ export const obterMatrizCalendario = (ano, mes) => {
 
   const dias = []
 
-  // Dias vazios antes do dia 1
-  for (let i = 0; i < diaInicio; i++) {
-    dias.push(null)
+  // Adicionar dias do mês anterior
+  if (diaInicio > 0) {
+    const mesAnterior = mes === 0 ? 11 : mes - 1
+    const anoAnterior = mes === 0 ? ano - 1 : ano
+    const ultimoDiaMesAnterior = new Date(anoAnterior, mesAnterior + 1, 0).getDate()
+    
+    for (let i = diaInicio - 1; i >= 0; i--) {
+      const dia = new Date(anoAnterior, mesAnterior, ultimoDiaMesAnterior - i)
+      dia.outroMes = true
+      dias.push(dia)
+    }
   }
 
-  // Dias do mês
+  // Adicionar dias do mês atual
   for (let dia = 1; dia <= ultimoDiaDoMes.getDate(); dia++) {
     dias.push(new Date(ano, mes, dia))
   }
 
-  // Completar até múltiplo de 7
+  // Adicionar dias do mês seguinte para completar
+  const mesSeguinte = mes === 11 ? 0 : mes + 1
+  const anoSeguinte = mes === 11 ? ano + 1 : ano
+  let diaProximo = 1
+  
   while (dias.length % 7 !== 0) {
-    dias.push(null)
+    const dia = new Date(anoSeguinte, mesSeguinte, diaProximo)
+    dia.outroMes = true
+    dias.push(dia)
+    diaProximo++
   }
 
   return dias
