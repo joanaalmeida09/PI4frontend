@@ -893,3 +893,47 @@
   cursor: pointer;
   margin-left: 20px;
 }
+
+
+
+
+/* ===========================
+   FIX GLOBAL DE TEXTO (ANTI-DARKMODE / ANTI-TEMA)
+=========================== */
+
+/* Base global */
+html, body {
+  color: #000;
+  background-color: #fff;
+}
+
+/* Forçar texto preto em todos os elementos comuns */
+body,
+body * {
+  color: #000;
+}
+
+/* Inputs, selects e textareas (onde mais falha) */
+input,
+textarea,
+select,
+button {
+  color: #000 !important;
+  background-color: #fff;
+  caret-color: #000;
+}
+
+/* Placeholder */
+input::placeholder,
+textarea::placeholder {
+  color: #777;
+  opacity: 1;
+}
+
+/* Autofill do Chrome */
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: #000 !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
