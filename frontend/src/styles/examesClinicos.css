@@ -19,7 +19,8 @@
 .ec-btn-voltar {
   background: transparent;
   border: none;
-  color: white;
+  color: white !important;
+  -webkit-text-fill-color: white !important;
   font-size: 24px;
   cursor: pointer;
   display: flex;
@@ -28,6 +29,12 @@
   padding: 0;
   margin-top: 5px;
   margin-left: 5px;
+}
+
+.ec-btn-voltar *,
+.ec-btn-voltar svg {
+  color: white !important;
+  fill: white !important;
 }
 
 .ec-form-card {
@@ -121,7 +128,8 @@
 
 .ec-btn-proximo, .ec-btn-anterior {
   background: #907041;
-  color: white;
+  color: white !important;
+  -webkit-text-fill-color: white !important;
   border: none;
   padding: 8px 20px;
   border-radius: 6px;
@@ -130,6 +138,14 @@
   align-items: center;
   cursor: pointer;
   font-size: 14px;
+}
+
+.ec-btn-proximo *,
+.ec-btn-proximo svg,
+.ec-btn-anterior *,
+.ec-btn-anterior svg {
+  color: white !important;
+  fill: white !important;
 }
 
 .ec-btn-proximo:hover, .ec-btn-anterior:hover {
@@ -147,6 +163,11 @@
   justify-content: center;
   margin-top: 10px;
   background-color: #FFFFFF;
+}
+
+.ec-empty-state svg {
+  color: #CCCCCC !important;
+  fill: #CCCCCC !important;
 }
 
 .ec-empty-state p {

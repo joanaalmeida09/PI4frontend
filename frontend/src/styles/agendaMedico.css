@@ -107,7 +107,7 @@
 
 .btn-agendar {
   background: #8b6a4f;
-  color: white;
+  color: white !important;
   border: none;
   border-radius: 8px;
   padding: 8px 14px;
@@ -442,8 +442,9 @@
 }
 
 .btn-criar-paciente-modal {
-  background: #8b6a4f;
-  color: white;
+  background: #8b6a4f !important;
+  color: white !important;
+  -webkit-text-fill-color: white !important;
   border: none;
   border-radius: 6px;
   padding: 8px 14px;
@@ -454,8 +455,17 @@
   transition: background 0.2s;
 }
 
+.btn-criar-paciente-modal *,
+.btn-criar-paciente-modal span,
+.btn-criar-paciente-modal svg {
+  color: white !important;
+  -webkit-text-fill-color: white !important;
+  fill: white !important;
+}
+
 .btn-criar-paciente-modal:hover {
-  background: #6b4f38;
+  background: #6b4f38 !important;
+  color: white !important;
 }
 
 .btn-criar-paciente-modal:disabled {
@@ -740,6 +750,14 @@
   border: 1px solid #c2b6a8;
   border-radius: 999px;
   padding: 10px 32px;
+  color: #c2b6a8 !important;
+  -webkit-text-fill-color: #c2b6a8 !important;
+}
+
+.btn-cancelar *,
+.btn-cancelar svg {
+  color: #c2b6a8 !important;
+  fill: #c2b6a8 !important;
 }
 
 .btn-cancelar:disabled {
@@ -749,11 +767,17 @@
 
 .btn-guardar {
   background: #8b6a4f;
-  color: white;
+  color: white !important;
+  -webkit-text-fill-color: white !important;
   border: none;
   border-radius: 999px;
   padding: 10px 36px;
   font-weight: 600;
+}
+
+.btn-guardar * {
+  color: white !important;
+  -webkit-text-fill-color: white !important;
 }
 
 .btn-guardar:disabled {
@@ -866,12 +890,19 @@
 
 .btn-cancelardetalhes {
   background: linear-gradient(to right, #907041, #a68a68);
-  color: white;
+  color: white !important;
+  -webkit-text-fill-color: white !important;
   border: none;
   padding: 10px 22px;
   border-radius: 8px;
   cursor: pointer;
   margin-left: 20px;
+}
+
+.btn-cancelardetalhes *,
+.btn-cancelardetalhes svg {
+  color: white !important;
+  fill: white !important;
 }
 
 .btn-editar {

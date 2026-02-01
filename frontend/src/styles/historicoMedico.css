@@ -19,7 +19,8 @@
 .hm-btn-voltar {
   background: transparent;
   border: none;
-  color: white;
+  color: white !important;
+  -webkit-text-fill-color: white !important;
   font-size: 24px;
   cursor: pointer;
   display: flex;
@@ -28,6 +29,12 @@
   padding: 0;
   margin-top: 5px;
   margin-left: 5px;
+}
+
+.hm-btn-voltar *,
+.hm-btn-voltar svg {
+  color: white !important;
+  fill: white !important;
 }
 
 .hm-form-card {
@@ -136,7 +143,8 @@
 
 .hm-btn-proximo, .hm-btn-anterior {
   background: #907041;
-  color: white;
+  color: white !important;
+  -webkit-text-fill-color: white !important;
   border: none;
   padding: 8px 20px;
   border-radius: 6px;
@@ -145,6 +153,14 @@
   align-items: center;
   cursor: pointer;
   font-size: 14px;
+}
+
+.hm-btn-proximo *,
+.hm-btn-proximo svg,
+.hm-btn-anterior *,
+.hm-btn-anterior svg {
+  color: white !important;
+  fill: white !important;
 }
 
 .hm-btn-proximo:hover, .hm-btn-anterior:hover {

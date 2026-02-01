@@ -71,6 +71,10 @@ const Consentimentos = () => {
     if (paciente.estado === 'assinado' && paciente.ficheiro_assinado) {
       setDocumentUrl(paciente.ficheiro_assinado);
       setIsModalVerOpen(true);
+    } else if (paciente.estado === 'assinado' && !paciente.ficheiro_assinado) {
+      // Já assinou pela app, mas não há documento físico
+      setSelectedPaciente(paciente); // Guardar paciente para mostrar mensagem personalizada
+      setIsModalAvisoOpen(true);
     } else {
       setIsModalAvisoOpen(true);
     }
@@ -377,13 +381,27 @@ const Consentimentos = () => {
                   <path fillRule="evenodd" d="M9.401 3.003c1.155-2 4.043-2 5.197 0l7.355 12.748c1.154 2-.29 4.5-2.599 4.5H4.645c-2.309 0-3.752-2.5-2.598-4.5L9.4 3.003zM12 8.25a.75.75 0 01.75.75v3.75a.75.75 0 01-1.5 0V9a.75.75 0 01.75-.75zm0 8.25a.75.75 0 100-1.5.75.75 0 000 1.5z" clipRule="evenodd" />
                 </svg>
               </div>
-              <h3 className="modal-aviso-title">Documento não disponível</h3>
-              <p className="modal-aviso-text">
-                Ainda não existe um documento assinado para este paciente.
-              </p>
-              <p className="modal-aviso-text-secondary">
-                É necessário primeiro carregar o ficheiro assinado para poder visualizá-lo.
-              </p>
+              {selectedPaciente?.estado === 'assinado' && !selectedPaciente?.ficheiro_assinado ? (
+                <>
+                  <h3 className="modal-aviso-title">Consentimento assinado pela aplicação</h3>
+                  <p className="modal-aviso-text">
+                    Este paciente já assinou o consentimento através da aplicação móvel.
+                  </p>
+                  <p className="modal-aviso-text-secondary">
+                    Não existe documento físico disponível para visualização.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <h3 className="modal-aviso-title">Documento não disponível</h3>
+                  <p className="modal-aviso-text">
+                    Ainda não existe um documento assinado para este paciente.
+                  </p>
+                  <p className="modal-aviso-text-secondary">
+                    É necessário primeiro carregar o ficheiro assinado para poder visualizá-lo.
+                  </p>
+                </>
+              )}
               <button className="btn-modal-aviso-fechar" onClick={() => setIsModalAvisoOpen(false)}>
                 Fechar
               </button>

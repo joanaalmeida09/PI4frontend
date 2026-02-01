@@ -118,6 +118,14 @@
   padding: 10px 22px;
   border-radius: 8px;
   cursor: pointer;
+  color: #666 !important;
+  -webkit-text-fill-color: #666 !important;
+}
+
+.btn-cancelar *,
+.btn-cancelar svg {
+  color: #666 !important;
+  fill: #666 !important;
 }
 
 .btn-guardar {

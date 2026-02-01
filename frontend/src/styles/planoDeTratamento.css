@@ -19,7 +19,8 @@
 .pt-btn-voltar {
   background: transparent;
   border: none;
-  color: white;
+  color: white !important;
+  -webkit-text-fill-color: white !important;
   font-size: 24px;
   cursor: pointer;
   display: flex;
@@ -28,6 +29,12 @@
   padding: 0;
   margin-top: 5px;
   margin-left: 5px;
+}
+
+.pt-btn-voltar *,
+.pt-btn-voltar svg {
+  color: white !important;
+  fill: white !important;
 }
 
 .pt-form-card {
@@ -113,7 +120,8 @@
 
 .pt-btn-proximo, .pt-btn-anterior {
   background: #907041;
-  color: white;
+  color: white !important;
+  -webkit-text-fill-color: white !important;
   border: none;
   padding: 8px 20px;
   border-radius: 6px;
@@ -122,6 +130,14 @@
   align-items: center;
   cursor: pointer;
   font-size: 14px;
+}
+
+.pt-btn-proximo *,
+.pt-btn-proximo svg,
+.pt-btn-anterior *,
+.pt-btn-anterior svg {
+  color: white !important;
+  fill: white !important;
 }
 
 .pt-btn-proximo:hover, .pt-btn-anterior:hover {
@@ -286,12 +302,19 @@
 .pt-btn-cancelar {
   background: white;
   border: 1px solid #A68A68;
-  color: #A68A68;
+  color: #A68A68 !important;
+  -webkit-text-fill-color: #A68A68 !important;
   padding: 10px 40px;
   border-radius: 20px;
   font-weight: 600;
   cursor: pointer;
   font-size: 16px;
+}
+
+.pt-btn-cancelar *,
+.pt-btn-cancelar svg {
+  color: #A68A68 !important;
+  fill: #A68A68 !important;
 }
 
 .pt-btn-guardar {

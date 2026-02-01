@@ -19,7 +19,8 @@
 .hdec-btn-voltar {
   background: transparent;
   border: none;
-  color: white;
+  color: white !important;
+  -webkit-text-fill-color: white !important;
   font-size: 24px;
   cursor: pointer;
   display: flex;
@@ -28,6 +29,12 @@
   padding: 0;
   margin-top: 5px;
   margin-left: 5px;
+}
+
+.hdec-btn-voltar *,
+.hdec-btn-voltar svg {
+  color: white !important;
+  fill: white !important;
 }
 
 .hdec-form-card {
@@ -112,7 +119,8 @@
 
 .hdec-btn-proximo {
   background: #907041;
-  color: white;
+  color: white !important;
+  -webkit-text-fill-color: white !important;
   border: none;
   padding: 8px 20px;
   border-radius: 6px;
@@ -121,6 +129,12 @@
   align-items: center;
   cursor: pointer;
   font-size: 14px;
+}
+
+.hdec-btn-proximo *,
+.hdec-btn-proximo svg {
+  color: white !important;
+  fill: white !important;
 }
 
 .hdec-btn-proximo:hover {
@@ -546,8 +560,15 @@
   background: white;
   border-radius: 8px;
   font-weight: 600;
-  color: #666;
+  color: #666 !important;
+  -webkit-text-fill-color: #666 !important;
   cursor: pointer;
+}
+
+.hdec-btn-cancelar-modal *,
+.hdec-btn-cancelar-modal svg {
+  color: #666 !important;
+  fill: #666 !important;
 }
 
 .hdec-btn-guardar-modal {

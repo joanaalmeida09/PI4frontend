@@ -137,7 +137,7 @@
 .btn-actions {
     background: transparent;
     border: none;
-    color: #C0C4C9;
+    color: #C0C4C9 !important;
     cursor: pointer;
     font-size: 18px;
     padding: 5px;
@@ -146,8 +146,16 @@
     justify-content: center;
 }
 
+.btn-actions * {
+    color: #C0C4C9 !important;
+}
+
 .btn-actions:hover {
-    color: #422C20;
+    color: #422C20 !important;
+}
+
+.btn-actions:hover * {
+    color: #422C20 !important;
 }
 
 .dropdown-menu {
@@ -220,7 +228,8 @@
 
 .pagination-btn.active {
     background-color: #422C20;
-    color: #FFFFFF;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
     border-color: #422C20;
 }
 
@@ -338,7 +347,8 @@
 
 .upload-icon {
     font-size: 48px;
-    color: #D4A574;
+    color: #D4A574 !important;
+    fill: #D4A574 !important;
     margin-bottom: 8px;
     filter: drop-shadow(0 2px 4px rgba(144, 112, 65, 0.2));
     transition: all 0.3s ease;
@@ -426,7 +436,8 @@
 .btn-remove-selected {
     background: #FEF2F2;
     border: 1px solid #FEE2E2;
-    color: #DC2626;
+    color: #DC2626 !important;
+    -webkit-text-fill-color: #DC2626 !important;
     padding: 0 12px;
     border-radius: 6px;
     display: flex;
@@ -439,6 +450,12 @@
     height: 32px;
 }
 
+.btn-remove-selected *,
+.btn-remove-selected svg {
+    color: #DC2626 !important;
+    fill: #DC2626 !important;
+}
+
 .btn-remove-selected:hover {
     background: #FFECEC;
     border-color: #FCA5A5;
@@ -448,7 +465,8 @@
     padding: 12px 32px;
     border-radius: 10px;
     background: linear-gradient(135deg, #D4A574 0%, #B8936A 50%, #907041 100%);
-    color: white;
+    color: white !important;
+    -webkit-text-fill-color: white !important;
     border: none;
     font-size: 14px;
     font-weight: 600;
@@ -498,11 +516,18 @@
     border-radius: 8px;
     border: 1px solid #E2E8F0;
     background: white;
-    color: #64748B;
+    color: #64748B !important;
+    -webkit-text-fill-color: #64748B !important;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s;
+}
+
+.btn-cancelar-modal *,
+.btn-cancelar-modal svg {
+    color: #64748B !important;
+    fill: #64748B !important;
 }
 
 .btn-cancelar-modal:hover {
@@ -514,7 +539,8 @@
     padding: 10px 24px;
     border-radius: 8px;
     background-color: #907041;
-    color: white;
+    color: white !important;
+    -webkit-text-fill-color: white !important;
     border: none;
     font-size: 14px;
     font-weight: 600;
@@ -576,7 +602,8 @@
 .modal-aviso-icon svg {
     width: 36px;
     height: 36px;
-    color: #D97706;
+    color: #D97706 !important;
+    fill: #D97706 !important;
 }
 
 .modal-aviso-title {
@@ -605,7 +632,8 @@
     padding: 12px 40px;
     border-radius: 10px;
     background: linear-gradient(135deg, #907041 0%, #7D6137 100%);
-    color: white;
+    color: white !important;
+    -webkit-text-fill-color: white !important;
     border: none;
     font-size: 15px;
     font-weight: 600;

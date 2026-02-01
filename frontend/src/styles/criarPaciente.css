@@ -19,7 +19,8 @@
 .btn-voltar {
   background: transparent;
   border: none;
-  color: white;
+  color: white !important;
+  -webkit-text-fill-color: white !important;
   font-size: 24px;
   cursor: pointer;
   display: flex;
@@ -28,6 +29,12 @@
   padding: 0;
   margin-top: 5px;
   margin-left: 5px;
+}
+
+.btn-voltar *,
+.btn-voltar svg {
+  color: white !important;
+  fill: white !important;
 }
 
 .form-card {
@@ -109,7 +116,8 @@
 
 .btn-proximo {
   background: #907041;
-  color: white;
+  color: white !important;
+  -webkit-text-fill-color: white !important;
   border: none;
   padding: 8px 20px;
   border-radius: 6px;
@@ -118,6 +126,12 @@
   align-items: center;
   cursor: pointer;
   font-size: 14px;
+}
+
+.btn-proximo *,
+.btn-proximo svg {
+  color: white !important;
+  fill: white !important;
 }
 
 .paciente-form {

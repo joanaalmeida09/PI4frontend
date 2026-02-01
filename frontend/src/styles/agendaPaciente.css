@@ -1106,7 +1106,8 @@
 /* Botões de ação no modal de detalhes */
 .btn-editar-consulta {
   background: #8b6a4f;
-  color: white;
+  color: white !important;
+  -webkit-text-fill-color: white !important;
   border: none;
   border-radius: 6px;
   padding: 10px 18px;
@@ -1114,6 +1115,11 @@
   font-weight: 600;
   cursor: pointer;
   transition: background 0.2s;
+}
+
+.btn-editar-consulta * {
+  color: white !important;
+  -webkit-text-fill-color: white !important;
 }
 
 .btn-editar-consulta:hover {
@@ -1122,7 +1128,8 @@
 
 .btn-cancelar-consulta {
   background: #e74c3c;
-  color: white;
+  color: white !important;
+  -webkit-text-fill-color: white !important;
   border: none;
   border-radius: 6px;
   padding: 10px 18px;
@@ -1130,6 +1137,11 @@
   font-weight: 600;
   cursor: pointer;
   transition: background 0.2s;
+}
+
+.btn-cancelar-consulta * {
+  color: white !important;
+  -webkit-text-fill-color: white !important;
 }
 
 .btn-cancelar-consulta:hover {

@@ -40,13 +40,19 @@
   padding: 12px 15px;
   margin: 5px 0;
   cursor: pointer;
-  color: #422C20;
+  color: #422C20 !important;
   text-decoration: none;
 }
 
 .menu a.active {
   font-weight: 600;
-  color: #97774D;
+  color: #97774D !important;
+}
+
+.menu a.active svg,
+.menu a.active * {
+  color: #97774D !important;
+  fill: #97774D !important;
 }
 
 
@@ -76,10 +82,21 @@
     align-items: center;
     gap: 12px;
     padding: 12px 15px;
-    color: #422C20;
+    color: #422C20 !important;
     cursor: pointer;
     text-decoration: none;
     position: relative;
+}
+
+.textosidebar.active {
+    font-weight: 600;
+    color: #97774D !important;
+}
+
+.textosidebar.active svg,
+.textosidebar.active * {
+    color: #97774D !important;
+    fill: #97774D !important;
 }
 
 /* Badge de notificações não lidas */
@@ -88,7 +105,7 @@
     top: 8px;
     left: 22px;
     background: #d9534f;
-    color: white;
+    color: white !important;
     font-size: 11px;
     font-weight: bold;
     padding: 2px 6px;
@@ -102,7 +119,7 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    color: #fff;
+    color: #fff !important;
     background: linear-gradient(to right, #907041, #A68A68);
     border: none;
     padding: 12px;
@@ -110,6 +127,15 @@
     cursor: pointer;
     font-weight: 600;
     margin-top: 5px;
+}
+
+.logout svg {
+    color: #fff !important;
+    fill: #fff !important;
+}
+
+.logout * {
+    color: #fff !important;
 }
 
 .logout:hover {
@@ -161,7 +187,7 @@
 }
 
 .nome {
-    color: #422C20;
+    color: #422C20 !important;
 }
 
 .user {
@@ -204,7 +230,7 @@
   padding: 12px 24px;
   font-weight: 600;
   border-bottom: 1px solid #eaeaea;
-  color: #422C20;
+  color: #422C20 !important;
   padding-bottom: 20px;
 }
 
@@ -244,7 +270,7 @@
   background: none;
   text-align: left;
   cursor: pointer;
-  color: #a00;
+  color: #a00 !important;
 }
 
 .dropdown-logout:hover {

@@ -19,7 +19,8 @@
 .dep-btn-voltar {
   background: transparent;
   border: none;
-  color: white;
+  color: white !important;
+  -webkit-text-fill-color: white !important;
   font-size: 24px;
   cursor: pointer;
   display: flex;
@@ -28,6 +29,12 @@
   padding: 0;
   margin-top: 5px;
   margin-left: 5px;
+}
+
+.dep-btn-voltar *,
+.dep-btn-voltar svg {
+  color: white !important;
+  fill: white !important;
 }
 
 .dep-form-card {
@@ -127,13 +134,20 @@
 
 .dep-btn-adicionar-custom {
     background-color: #A68A68;
-    color: white;
+    color: white !important;
+    -webkit-text-fill-color: white !important;
     border: none;
     padding: 10px 20px;
     border-radius: 6px;
     font-weight: 600;
     cursor: pointer;
     font-size: 14px;
+}
+
+.dep-btn-adicionar-custom *,
+.dep-btn-adicionar-custom svg {
+    color: white !important;
+    fill: white !important;
 }
 
 .dep-btn-adicionar-custom:hover {
@@ -288,7 +302,8 @@
 
 .dep-btn-proximo, .dep-btn-anterior {
   background: #907041;
-  color: white;
+  color: white !important;
+  -webkit-text-fill-color: white !important;
   border: none;
   padding: 8px 20px;
   border-radius: 6px;
@@ -297,6 +312,14 @@
   align-items: center;
   cursor: pointer;
   font-size: 14px;
+}
+
+.dep-btn-proximo *,
+.dep-btn-proximo svg,
+.dep-btn-anterior *,
+.dep-btn-anterior svg {
+  color: white !important;
+  fill: white !important;
 }
 
 .dep-btn-proximo:hover, .dep-btn-anterior:hover {
@@ -487,7 +510,8 @@
 .dep-btn-cancelar {
   background: white;
   border: 1px solid #A68A68;
-  color: #A68A68;
+  color: #A68A68 !important;
+  -webkit-text-fill-color: #A68A68 !important;
   padding: 12px 0;
   width: 180px;
   border-radius: 30px;
@@ -499,6 +523,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.dep-btn-cancelar *,
+.dep-btn-cancelar svg {
+  color: #A68A68 !important;
+  fill: #A68A68 !important;
 }
 
 .dep-btn-cancelar:hover {
