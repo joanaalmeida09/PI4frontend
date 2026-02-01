@@ -398,24 +398,9 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-.btn-ver-detalhes {
-  background: transparent;
-  border: 1px solid #8b6a4f;
-  border-radius: 6px;
-  color: #8b6a4f;
-  padding: 6px 12px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-  margin-top: 8px;
+.btn-ver-mais {
+  background-color: rgb(243, 238, 234);
 }
-
-.btn-ver-detalhes:hover {
-  background: #8b6a4f;
-  color: white;
-}
-
 /* ======================
    MODAL (AJUSTADO)
 ====================== */
@@ -818,7 +803,7 @@
 
 .toggle-vista button {
   border: none;
-  background: white;
+  background: transparent;
   padding: 6px 14px;
   font-size: 13px;
   cursor: pointer;
