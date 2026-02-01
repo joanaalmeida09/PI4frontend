@@ -1,3 +1,8 @@
+/* Impede o browser de reescrever cores */
+:root {
+  color-scheme: light;
+}
+
 /* BASE */
 .agenda-page {
   padding: 24px;
@@ -393,24 +398,9 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-.btn-ver-detalhes {
-  background: transparent;
-  border: 1px solid #8b6a4f;
-  border-radius: 6px;
-  color: #8b6a4f;
-  padding: 6px 12px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-  margin-top: 8px;
+.btn-ver-mais {
+  background-color: rgb(243, 238, 234);
 }
-
-.btn-ver-detalhes:hover {
-  background: #8b6a4f;
-  color: white;
-}
-
 /* ======================
    MODAL (AJUSTADO)
 ====================== */
@@ -894,39 +884,41 @@
   margin-left: 20px;
 }
 
-
-
-
 /* ===========================
-   FIX GLOBAL DE TEXTO (ANTI-DARKMODE / ANTI-TEMA)
+   NORMALIZAÇÃO GLOBAL DE TEXTO
+   (IGNORA TEMA DO BROWSER)
 =========================== */
 
-/* Base global */
-html, body {
-  color: #000;
+/* Texto base da aplicação */
+body {
+  color: #8b6a4f; /* castanho base */
   background-color: #fff;
 }
 
-/* Forçar texto preto em todos os elementos comuns */
-body,
-body * {
-  color: #000;
+/* Texto normal */
+p,
+span,
+div,
+label,
+li,
+td,
+th {
+  color: inherit;
 }
 
-/* Inputs, selects e textareas (onde mais falha) */
+/* Inputs, selects, textareas */
 input,
 textarea,
-select,
-button {
-  color: #000 !important;
+select {
+  color: #8b6a4f;
   background-color: #fff;
-  caret-color: #000;
+  caret-color: #8b6a4f;
 }
 
 /* Placeholder */
 input::placeholder,
 textarea::placeholder {
-  color: #777;
+  color: #9a9a9a;
   opacity: 1;
 }
 
@@ -934,6 +926,16 @@ textarea::placeholder {
 input:-webkit-autofill,
 textarea:-webkit-autofill,
 select:-webkit-autofill {
-  -webkit-text-fill-color: #000 !important;
+  -webkit-text-fill-color: #8b6a4f;
   transition: background-color 5000s ease-in-out 0s;
 }
+
+/* Campos desativados */
+input:disabled,
+textarea:disabled,
+select:disabled {
+  color: #b0b0b0;
+  background-color: #f5f5f5;
+}
+
+
