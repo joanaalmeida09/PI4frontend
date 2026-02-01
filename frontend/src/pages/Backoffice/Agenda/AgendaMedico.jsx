@@ -20,7 +20,7 @@ import { listarEstadosCivis } from "../../../services/estadocivilService";
 import { listarSubsistemasSaude } from "../../../services/subsistemaService";
 import { atualizarConsulta } from "../../../services/consultasService";
 
-/*CALENDÁRIO MENSAL*/
+/* CALENDÁRIO MENSAL */
 function CalendarioMensal({
   dataSelecionada,
   agendaMensal,
@@ -34,12 +34,15 @@ function CalendarioMensal({
   const mes = dataSelecionada.getMonth();
   const matriz = obterMatrizCalendario(ano, mes);
 
+  // Mapa da agenda mensal (caso precises no futuro)
   const mapaDias = {};
   agendaMensal.forEach((d) => {
-    mapaDias[d.data] = d;
+    if (d.data) {
+      mapaDias[d.data] = d;
+    }
   });
 
-  // Criar mapa de dias bloqueados
+  // Mapa de dias bloqueados
   const mapaBloqueos = {};
   diasBloqueados.forEach((d) => {
     if (d.data) {
@@ -51,25 +54,29 @@ function CalendarioMensal({
 
   return (
     <div className="calendario">
+      {/* CABEÇALHO DOS DIAS DA SEMANA */}
       <div className="calendario-semana">
         {["SEG", "TER", "QUA", "QUI", "SEX", "SÁB", "DOM"].map((d) => (
           <div key={d}>{d}</div>
         ))}
       </div>
 
+      {/* GRELHA DO CALENDÁRIO */}
       <div className="calendario-grelha">
         {matriz.map((data, idx) => {
-          if (!data) return <div key={idx} className="dia vazio" />;
+          if (!data) {
+            return <div key={idx} className="dia vazio" />;
+          }
 
           const iso = data.toISOString().split("T")[0];
-          const info = mapaDias[iso];
           const bloqueio = mapaBloqueos[iso];
+          const consultasDoDia = consultasPorDiaMapa?.[iso] || [];
 
           return (
             <div
               key={idx}
-              className={`dia ${bloqueio ? "bloqueado" : ""} ${iso === hojeISO ? "hoje" : ""
-                }`}
+              className={`dia ${bloqueio ? "bloqueado" : ""
+                } ${iso === hojeISO ? "hoje" : ""}`}
               onClick={() => {
                 if (bloqueio) {
                   setDiaBloqueadoSelecionado(bloqueio);
@@ -78,10 +85,31 @@ function CalendarioMensal({
                   aoSelecionarData(data);
                 }
               }}
-              title={bloqueio ? `Dia bloqueado: ${bloqueio.motivo || "Sem motivo"}` : ""}
+              title={
+                bloqueio
+                  ? `Dia bloqueado: ${bloqueio.motivo || "Sem motivo"}`
+                  : ""
+              }
             >
+              {/* NÚMERO DO DIA */}
               <span className="numero-dia">{data.getDate()}</span>
 
+              {/* ETIQUETAS DAS CONSULTAS */}
+              <div className="etiquetas-consultas">
+                {consultasDoDia.slice(0, 3).map((c, i) => (
+                  <div key={i} className="etiqueta-consulta">
+                    {c.Medico?.nome_med || "—"}
+                  </div>
+                ))}
+
+                {consultasDoDia.length > 3 && (
+                  <div className="mais-consultas">
+                    +{consultasDoDia.length - 3}
+                  </div>
+                )}
+              </div>
+
+              {/* BLOQUEIO */}
               {bloqueio && (
                 <div className="etiqueta-bloqueio">🔒</div>
               )}
@@ -244,6 +272,7 @@ function ModalAgendarConsulta({ dataSelecionada, medicos, aoFechar, aoGuardar, a
   const [mostrarSugestoes, setMostrarSugestoes] = useState(false);
   const [carregando, setCarregando] = useState(false);
   const [erro, setErro] = useState("");
+  const [mostrarModalCriarPaciente, setMostrarModalCriarPaciente] = useState(false);
 
   const gerarSlots = (inicio, fim, intervalo = 15) => {
     if (!inicio || !fim) return [];
@@ -271,6 +300,8 @@ function ModalAgendarConsulta({ dataSelecionada, medicos, aoFechar, aoGuardar, a
     }
   }, []);
 
+
+  
   useEffect(() => {
     if (!form.id_medicos) return;
     listarHorariosPontuais(form.id_medicos)
@@ -302,7 +333,7 @@ function ModalAgendarConsulta({ dataSelecionada, medicos, aoFechar, aoGuardar, a
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    
+
     setForm(prev => {
       const novoForm = { ...prev, [name]: value };
 
@@ -310,13 +341,13 @@ function ModalAgendarConsulta({ dataSelecionada, medicos, aoFechar, aoGuardar, a
       if (name === "id_tipo_consultas" || name === "horario_inicio") {
         const tipoSelecionado = tiposConsulta.find(t => String(t.id_tipo_consultas) === String(novoForm.id_tipo_consultas));
         const duracao = tipoSelecionado?.duracao_estimada || 30; // 30 min por defeito
-        
+
         if (novoForm.horario_inicio) {
           const [h, m] = novoForm.horario_inicio.split(":").map(Number);
           const dataAux = new Date();
           dataAux.setHours(h, m + duracao);
           const horaFimAuto = `${String(dataAux.getHours()).padStart(2, "0")}:${String(dataAux.getMinutes()).padStart(2, "0")}`;
-          
+
           setHorasFim(gerarSlots(novoForm.horario_inicio, "23:45", 15).slice(1, 12));
           novoForm.horario_fim = horaFimAuto;
         }
@@ -355,14 +386,14 @@ function ModalAgendarConsulta({ dataSelecionada, medicos, aoFechar, aoGuardar, a
       <div className="modal modal-detalhes-consulta-grande">
         <div className="modal-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <h3>Agendar Consulta</h3>
-          
+
           {/* BOTÃO CRIAR PACIENTE (FOTO 2/3) */}
-          <button 
-            type="button" 
-            className="btn-criar-paciente" 
+          <button
+            type="button"
+            className="btn-criar-paciente"
             onClick={aoAbrirCriarPaciente}
-            style={{ 
-              backgroundColor: '#b09677', color: 'white', border: 'none', 
+            style={{
+              backgroundColor: '#b09677', color: 'white', border: 'none',
               padding: '8px 15px', borderRadius: '8px', cursor: 'pointer',
               display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 'bold'
             }}
@@ -459,12 +490,12 @@ function ModalAgendarConsulta({ dataSelecionada, medicos, aoFechar, aoGuardar, a
             </select>
 
             <label>Observações</label>
-            <textarea 
-               name="observacoes" 
-               placeholder="Escreva aqui algo..." 
-               value={form.observacoes} 
-               onChange={handleChange} 
-               rows="3" 
+            <textarea
+              name="observacoes"
+              placeholder="Escreva aqui algo..."
+              value={form.observacoes}
+              onChange={handleChange}
+              rows="3"
             />
           </div>
 
@@ -826,7 +857,7 @@ export default function AgendaMedico() {
   const [medicos, setMedicos] = useState([]);
   const [medicoSelecionado, setMedicoSelecionado] = useState("todos");
   const [diasBloqueados, setDiasBloqueados] = useState([]);
-
+  const [mostrarModalCriarPaciente, setMostrarModalCriarPaciente] = useState(false);
   const [mostrarModalDesbloquear, setMostrarModalDesbloquear] = useState(false);
   const [diaBloqueadoSelecionado, setDiaBloqueadoSelecionado] = useState(null);
 
@@ -837,7 +868,9 @@ export default function AgendaMedico() {
   const [mostrarModalDetalhes, setMostrarModalDetalhes] = useState(false);
   const [consultasPorDiaMapa, setConsultasPorDiaMapa] = useState({});
 
-
+  useEffect(() => {
+    console.log("DEBUG → mostrarModalCriarPaciente:", mostrarModalCriarPaciente);
+  }, [mostrarModalCriarPaciente]);
 
   useEffect(() => {
     listarMedicos().then(setMedicos).catch(() => setMedicos([]));
@@ -847,23 +880,44 @@ export default function AgendaMedico() {
       .then(setDiasBloqueados)
       .catch(() => setDiasBloqueados([]));
   }, []);
-
+  // É AQUI QUE SE CARREGA AS EITQUETAS DO CALENDÁRIO MENSAL
   useEffect(() => {
-    const ano = dataSelecionada.getFullYear();
-    const mes = String(dataSelecionada.getMonth() + 1).padStart(2, "0");
+    async function carregarAgendaMensal() {
+      try {
+        const ano = dataSelecionada.getFullYear();
+        const mes = String(dataSelecionada.getMonth() + 1).padStart(2, "0");
 
-    obterAgendaMensal({
-      ano,
-      mes,
-      id_medicos:
-        medicoSelecionado !== "todos" ? medicoSelecionado : undefined,
-    }).then((res) => {
-      console.log("AGENDA MENSAL (BACKEND):", res);
-      setAgendaMensal(res);
-    });
+        // 🔹 limpar mapa antigo
+        setConsultasPorDiaMapa({});
+
+        const res = await obterAgendaMensal({
+          ano,
+          mes,
+          id_medicos:
+            medicoSelecionado !== "todos" ? medicoSelecionado : undefined,
+        });
+
+        console.log("AGENDA MENSAL (BACKEND):", res);
+
+        setAgendaMensal(res || []);
+
+        // 🔹 preencher mapa usado pelo CalendarioMensal
+        const mapa = {};
+        (res || []).forEach(dia => {
+          mapa[dia.data] = dia.consultas || [];
+        });
+
+        setConsultasPorDiaMapa(mapa);
+
+      } catch (err) {
+        console.error("Erro ao carregar agenda mensal:", err);
+        setAgendaMensal([]);
+        setConsultasPorDiaMapa({});
+      }
+    }
+
+    carregarAgendaMensal();
   }, [dataSelecionada, medicoSelecionado]);
-
-
   useEffect(() => {
     const data = dataSelecionada.toISOString().split("T")[0];
 
@@ -1035,52 +1089,87 @@ export default function AgendaMedico() {
           </aside>
         </div>
 
+        {/* MODAL AGENDAR CONSULTA */}
         {mostrarModalAgendar && (
-  <ModalAgendarConsulta
-    dataSelecionada={dataSelecionada}
-    medicos={medicos}
-    aoFechar={() => setMostrarModalAgendar(false)}
-    // 1. Adicionada a função para abrir o modal de criar paciente
-    aoAbrirCriarPaciente={() => {
-      setMostrarModalAgendar(false); // Fecha o de agendar
-      setMostrarModalCriarPaciente(true); // Abre o de criar (ajusta o nome do teu estado aqui)
-    }}
-    aoGuardar={async (payload) => {
-      try {
-        // 2. Garantir que o horário tem o formato HH:mm:ss sem duplicar
-        const formatarHora = (hora) => {
-          if (!hora) return null;
-          return hora.length === 5 ? `${hora}:00` : hora;
-        };
+          <ModalAgendarConsulta
+            dataSelecionada={dataSelecionada}
+            medicos={medicos}
+            aoFechar={() => setMostrarModalAgendar(false)}
 
-        await criarConsulta({
-          id_perfis: payload.id_perfis || null, // Garante null se for string vazia
-          id_medicos: payload.id_medicos,
-          id_tipo_marcacao: 1, // Normal
-          id_tipo_consultas: payload.id_tipo_consultas,
-          data_consulta: payload.data_consulta,
-          horario_inicio: formatarHora(payload.horario_inicio),
-          horario_fim: formatarHora(payload.horario_fim),
-          observacoes: payload.observacoes,
-        });
+            /* 🔹 ABRIR MODAL CRIAR PACIENTE */
+            aoAbrirCriarPaciente={() => {
+              console.log("DEBUG → cliquei em Criar Paciente");
+              setMostrarModalAgendar(false);
+              setMostrarModalCriarPaciente(true);
+            }}
 
-        // 3. Feedback e Atualização
-        setMostrarModalAgendar(false);
-        
-        // Atualiza a lista de consultas para o dia selecionado
-        const dataFormatada = dataSelecionada.toISOString().split("T")[0];
-        const novasConsultas = await obterConsultasPorDia({ data: dataFormatada });
-        setConsultas(novasConsultas);
+            aoGuardar={async (payload) => {
+              try {
+                // Garantir formato HH:mm:ss
+                const formatarHora = (hora) => {
+                  if (!hora) return null;
+                  return hora.length === 5 ? `${hora}:00` : hora;
+                };
 
-      } catch (error) {
-        console.error("Erro ao criar consulta:", error);
-        // Opcional: alert("Erro ao guardar: " + (error.response?.data?.message || "Servidor offline"));
-        throw error; // Re-lança para o Modal mostrar a mensagem de erro vermelha
-      }
-    }}
-  />
-)}
+                await criarConsulta({
+                  id_perfis: payload.id_perfis || null,
+                  id_medicos: payload.id_medicos,
+                  id_tipo_marcacao: 1,
+                  id_tipo_consultas: payload.id_tipo_consultas,
+                  data_consulta: payload.data_consulta,
+                  horario_inicio: formatarHora(payload.horario_inicio),
+                  horario_fim: formatarHora(payload.horario_fim),
+                  observacoes: payload.observacoes,
+                });
 
+                setMostrarModalAgendar(false);
+
+                // Atualizar painel lateral
+                const dataFormatada = dataSelecionada.toISOString().split("T")[0];
+                const novasConsultas = await obterConsultasPorDia({
+                  data: dataFormatada,
+                });
+                setConsultas(novasConsultas);
+
+              } catch (error) {
+                console.error("Erro ao criar consulta:", error);
+                throw error;
+              }
+            }}
+          />
+        )}
+
+        {/* ✅ PASSO 4 — MODAL CRIAR PACIENTE */}
+        {mostrarModalCriarPaciente && (
+          <ModalCriarPaciente
+            aoFechar={() => {
+              console.log("DEBUG → fechar modal criar paciente");
+              setMostrarModalCriarPaciente(false);
+            }}
+
+            aoGuardar={async (dados) => {
+              try {
+                console.log("DEBUG → a criar paciente", dados);
+
+                await pacientesService.criar(dados);
+
+                setMostrarModalCriarPaciente(false);
+                alert("Paciente criado com sucesso!");
+
+                // (opcional no futuro)
+                // reabrir o modal de agendamento
+                // setMostrarModalAgendar(true);
+
+              } catch (err) {
+                console.error("Erro ao criar paciente:", err);
+                alert(
+                  err?.response?.data?.message ||
+                  "Erro ao criar paciente."
+                );
+              }
+            }}
+          />
+        )}
         {/* MODAL BLOQUEAR */}
         {mostrarModalBloquear && (
           <ModalBloquearDia
