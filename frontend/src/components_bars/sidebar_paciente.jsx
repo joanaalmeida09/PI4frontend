@@ -69,8 +69,6 @@ export default function Sidebar() {
       setActiveItem("examesclinicos");
     } else if (location.pathname.includes("/paciente/perfil")) {
       setActiveItem("perfil");
-    } else if (location.pathname.includes("/paciente/declaracoes")) {
-      setActiveItem("declaracoes");
     }
   }, [location.pathname]);
 
@@ -98,15 +96,6 @@ export default function Sidebar() {
         >
           <LuNotebookPen />
           <span>Perfil</span>
-        </Link>
-
-        <Link
-          to="/paciente/declaracoes"
-          className={activeItem === "declaracoes" ? "active" : ""}
-          onClick={() => setActiveItem("declaracoes")}
-        >
-          <FaCheck />
-          <span>Declarações</span>
         </Link>
 
         <Link
