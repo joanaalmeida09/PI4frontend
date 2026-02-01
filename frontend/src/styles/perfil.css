@@ -1,28 +1,23 @@
 .perfil-container {
-  padding: 0;
-  background-color: #F8F9FB;
-  height: 100%;
+  width: 100%;
   display: flex;
-  flex-direction: column;
-  position: relative;
+  justify-content: center;
 }
 
 .perfil-banner {
-  height: 160px;
+  height: 25%;
   background: linear-gradient(to right, #907041, #A68A68);
   width: 100%;
 }
 
 .perfil-form-card {
-  background-color: white;
-  margin: -85px 30px 30px 30px;
-  border-radius: 8px;
-  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
-  padding: 40px;
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
+  background: #ffffff;
+  width: 100%;
+  max-width: 1170px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  padding: 35px 80px;
+  margin: 50px 50px;
 }
 
 .perfil-titulo-card {
@@ -87,9 +82,7 @@
 
 .perfil-consulta-card {
   background: white;
-  border: 1px solid #EAEAEA;
   border-radius: 12px;
-  padding: 10px;
   margin-top: 10px
 }
 
@@ -137,7 +130,7 @@
 }
 
 .perfil-label {
-  font-size: 13px;
+  font-size: 15px;
   color: #422C20;
   margin-bottom: 4px;
   font-weight: bold;
@@ -161,4 +154,21 @@
   flex: 1;
   overflow-y: auto;
   padding-right: 6px;
+}
+
+.item-historico {
+  color: #422C20;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.perfil-consulta-card h4 {
+  font-size: 16px;
+  color: #422C20;
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+
+.perfil-itens {
+  margin-bottom: 10px;
 }
