@@ -260,6 +260,11 @@
   text-align: center;
 }
 
+.hd-file-upload-wrapper svg {
+  color: #8b6a4f !important;
+  fill: #8b6a4f !important;
+}
+
 .hd-file-upload-wrapper:hover {
   border-color: #907041;
   background-color: #FDFBF9;
@@ -317,13 +322,18 @@
 .hd-file-icon-wrapper {
   width: 42px;
   height: 42px;
-  background-color: #FFF5E6; /* Fundo laranja/dourado muito suave */
+  background-color: #FFF0F0; /* Fundo vermelho suave */
   border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #907041;
+  color: #E53935 !important;
   flex-shrink: 0;
+}
+
+.hd-file-icon-wrapper svg {
+  color: #E53935 !important;
+  fill: #E53935 !important;
 }
 
 .hd-file-details {
@@ -377,10 +387,38 @@
   border-color: #CBD5E1;
 }
 
+.hd-btn-descarregar {
+  background: linear-gradient(to right, #907041, #A68A68);
+  border: none;
+  color: #fff !important;
+  padding: 0 12px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px;
+  height: 32px;
+  line-height: 1;
+}
+
+.hd-btn-descarregar svg,
+.hd-btn-descarregar span {
+  color: #fff !important;
+  fill: #fff !important;
+}
+
+.hd-btn-descarregar:hover {
+  opacity: 0.9;
+}
+
 .hd-btn-remover {
   background: #FEF2F2;
   border: 1px solid #FEE2E2;
-  color: #DC2626;
+  color: #DC2626 !important;
   padding: 0 12px;
   border-radius: 6px;
   display: flex;
@@ -394,10 +432,22 @@
   line-height: 1;
 }
 
+.hd-btn-remover svg,
+.hd-btn-remover span {
+  color: #DC2626 !important;
+  fill: #DC2626 !important;
+}
+
 .hd-btn-remover:hover {
   background: #FEE2E2;
-  color: #B91C1C;
+  color: #B91C1C !important;
   border-color: #FECACA;
+}
+
+.hd-btn-remover:hover svg,
+.hd-btn-remover:hover span {
+  color: #B91C1C !important;
+  fill: #B91C1C !important;
 }
 
 .hd-form-footer {

@@ -393,15 +393,13 @@ function ModalAgendarConsulta({ dataSelecionada, medicos, aoFechar, aoGuardar, a
             className="btn-criar-paciente"
             onClick={aoAbrirCriarPaciente}
             style={{
-              backgroundColor: '#b09677', color: 'white', border: 'none',
+              backgroundColor: '#b09677', color: 'white !important', border: 'none',
               padding: '8px 15px', borderRadius: '8px', cursor: 'pointer',
               display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 'bold'
             }}
           >
             <span style={{ fontSize: '20px' }}>+</span> Criar Paciente
           </button>
-
-          <button type="button" className="btn-fechar" onClick={aoFechar}>✕</button>
         </div>
 
         <form onSubmit={handleSubmit} className="modal-conteudo">
@@ -627,7 +625,6 @@ function ModalDetalhesConsulta({ consulta, aoFechar, aoAtualizar }) {
               </button>
             )}
           </div>
-          <button className="btn-fechar" onClick={aoFechar}>✕</button>
         </div>
 
         <div className="modal-conteudo">
@@ -1071,10 +1068,6 @@ export default function AgendaMedico() {
                   {c.TipoConsulta?.designacao ?? "—"}
                 </div>
 
-                <span className={`estado ${c.estado}`}>
-                  {c.estado}
-                </span>
-
                 <button
                   className="btn-ver-mais"
                   onClick={() => {
@@ -1084,6 +1077,10 @@ export default function AgendaMedico() {
                 >
                   Ver mais
                 </button>
+
+                <span className={`estado ${c.estado}`}>
+                  {c.estado}
+                </span>
               </div>
             ))}
           </aside>

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { FaChevronLeft, FaChevronRight, FaCloudUploadAlt, FaFilePdf, FaCheckCircle, FaTrash, FaEye, FaEdit, FaSave } from 'react-icons/fa';
+import { FaChevronLeft, FaChevronRight, FaCloudUploadAlt, FaFilePdf, FaCheckCircle, FaTrash, FaEye, FaEdit, FaSave, FaFolder } from 'react-icons/fa';
 import { api } from '../../services/api';
 import '../../styles/planoDeTratamento.css';
 
@@ -178,6 +178,7 @@ const VerPlanoDeTratamento = () => {
             <button 
               type="button" 
               onClick={() => setIsEditing(false)}
+              className="ver-btn-cancelar"
               style={{ 
                 backgroundColor: 'rgba(255, 255, 255, 0.2)', 
                 color: 'white', 

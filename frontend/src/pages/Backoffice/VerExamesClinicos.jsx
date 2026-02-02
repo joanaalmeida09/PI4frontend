@@ -144,6 +144,7 @@ const VerExamesClinicos = () => {
             <button 
               type="button" 
               onClick={() => setIsEditing(false)}
+              className="ver-btn-cancelar"
               style={{ 
                 backgroundColor: 'rgba(255, 255, 255, 0.2)', 
                 color: 'white', 

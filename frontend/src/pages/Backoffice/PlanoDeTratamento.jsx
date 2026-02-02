@@ -163,7 +163,7 @@ const PlanoDeTratamento = () => {
               gap: '15px',
               backgroundColor: '#fafafa'
            }}>
-                <FaCloudUploadAlt size={50} color="#D0D4D9" />
+                <FaCloudUploadAlt className="pt-upload-icon" size={50} />
                 <span style={{ color: '#666', fontSize: '16px' }}>
                   {treatmentPlans.length > 0 ? "Adicionar outro plano" : "Anexar Plano de Tratamento (PDF ou Imagem)"}
                 </span>

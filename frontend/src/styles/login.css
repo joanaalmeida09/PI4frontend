@@ -25,7 +25,7 @@
 
   background: none;
   border: none;
-  color: #fff;
+  color: #fff !important;
   font-size: 16px;
   cursor: pointer;
   text-decoration: underline;
@@ -115,6 +115,19 @@
   padding-right: 50px; /* espaço para o botão */
 }
 
+/* Remover o ícone nativo do browser para mostrar/esconder password */
+.password-input-wrapper input::-ms-reveal,
+.password-input-wrapper input::-ms-clear {
+  display: none;
+}
+
+.password-input-wrapper input::-webkit-credentials-auto-fill-button,
+.password-input-wrapper input::-webkit-contacts-auto-fill-button {
+  visibility: hidden;
+  pointer-events: none;
+  position: absolute;
+}
+
 .password-toggle-btn {
   position: absolute;
   right: 15px;
@@ -140,8 +153,8 @@
 .login-form button[type="submit"] {
   padding: 20px;
   font-size: 18px;
-  background-color: #907041;
-  color: #fff;
+  background-color: #907041 !important;
+  color: #fff !important;
   border: none;
   border-radius: 8px;
   cursor: pointer;

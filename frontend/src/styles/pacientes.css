@@ -50,6 +50,11 @@
   background-image: linear-gradient(to right, #A68A69, #9F805B, #907041);
 }
 
+.btn-criar:hover *,
+.btn-criar:hover span {
+  color: #FFFFFF !important;
+}
+
 /* Cabeçalho da lista de pacientes */
 .pacientes-list-header {
   background-color: #FFFFFF;
@@ -225,6 +230,11 @@
   cursor: pointer;
   border-radius: 0; 
   transition: all 0.2s;
+}
+
+.pagination-btn svg {
+  width: 14px;
+  height: 14px;
 }
 
 .pagination-btn:hover:not(:disabled) {

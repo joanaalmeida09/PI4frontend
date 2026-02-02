@@ -351,18 +351,19 @@
   position: absolute;
   top: 20px;
   right: 20px;
-  background-color: #A68A68;
-  color: white;
+  background-color: #A68A68 !important;
+  color: white !important;
+  -webkit-text-fill-color: white !important;
   border: none;
   padding: 10px 20px;
   border-radius: 6px;
-  font-weight: 600;
+  font-weight: 600 !important;
   cursor: pointer;
   font-size: 14px;
 }
 
 .dep-btn-adicionar:hover {
-  background-color: #907041;
+  background-color: #907041 !important;
 }
 
 /* Modal Styles */
@@ -514,7 +515,7 @@
   -webkit-text-fill-color: #A68A68 !important;
   padding: 12px 0;
   width: 180px;
-  border-radius: 30px;
+  border-radius: 8px;
   font-weight: 600;
   cursor: pointer;
   font-size: 16px;
@@ -538,13 +539,14 @@
 }
 
 .dep-btn-guardar {
-  background: #A68A68;
+  background: #A68A68 !important;
   border: none;
-  color: white;
+  color: white !important;
+  -webkit-text-fill-color: white !important;
   padding: 12px 0;
   width: 180px;
-  border-radius: 30px;
-  font-weight: 600;
+  border-radius: 8px;
+  font-weight: 600 !important;
   cursor: pointer;
   font-size: 16px;
   box-shadow: none;
@@ -556,7 +558,7 @@
 }
 
 .dep-btn-guardar:hover {
-  background: #907041;
+  background: #907041 !important;
   transform: none;
   box-shadow: none;
 }

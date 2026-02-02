@@ -83,8 +83,8 @@
 .recuppasse-form button[type="submit"] {
   padding: 20px;
   font-size: 18px;
-  background-color: #907041;
-  color: #fff;
+  background-color: #907041 !important;
+  color: #fff !important;
   border: none;
   border-radius: 8px;
   cursor: pointer;

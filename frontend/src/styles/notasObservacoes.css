@@ -170,20 +170,31 @@
 }
 
 .no-btn-criar {
-  background: #A68A68;
-  color: white;
+  background: #A68A68 !important;
+  color: white !important;
+  -webkit-text-fill-color: white !important;
   border: none;
   padding: 8px 20px;
   border-radius: 6px;
-  font-weight: 600;
+  font-weight: 600 !important;
   display: flex;
   align-items: center;
   cursor: pointer;
   font-size: 14px;
 }
 
+.no-btn-criar svg {
+  color: white !important;
+  fill: white !important;
+}
+
 .no-btn-criar:hover {
-  background: #907041;
+  background: #907041 !important;
+}
+
+.no-btn-criar:hover svg {
+  color: white !important;
+  fill: white !important;
 }
 
 /* Notes Display Area */
@@ -341,16 +352,17 @@
 }
 
 .no-btn-fechar {
-  background: #A68A68;
+  background: #A68A68 !important;
   border: none;
-  color: white;
+  color: white !important;
+  -webkit-text-fill-color: white !important;
   padding: 12px 60px;
   border-radius: 25px;
-  font-weight: 600;
+  font-weight: 600 !important;
   cursor: pointer;
   font-size: 16px;
 }
 
 .no-btn-fechar:hover {
-  background: #907041;
+  background: #907041 !important;
 }

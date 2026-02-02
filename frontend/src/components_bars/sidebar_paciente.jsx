@@ -7,7 +7,7 @@ import {
 import { FaArrowRightToBracket } from "react-icons/fa6";
 import { useEffect, useState, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { LuBookHeart, LuNotebookPen } from "react-icons/lu";
+import { LuBookHeart, LuUser } from "react-icons/lu";
 import { CgNotes } from "react-icons/cg";
 import { IoMdSettings } from "react-icons/io";
 import { RiContractLine } from "react-icons/ri";
@@ -94,7 +94,7 @@ export default function Sidebar() {
           className={activeItem === "perfil" ? "active" : ""}
           onClick={() => setActiveItem("perfil")}
         >
-          <LuNotebookPen />
+          <LuUser />
           <span>Perfil</span>
         </Link>
 

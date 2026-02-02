@@ -6,6 +6,12 @@
    background: linear-gradient(to right, #907041, #a68a68);
 }
 
+.sobre-page {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
 /* CAIXA CENTRAL */
 .card {
   background: #ffffff;

@@ -399,8 +399,22 @@
 }
 
 .btn-ver-mais {
-  background-color: rgb(243, 238, 234);
+  background: none;
+  border: none;
+  color: #8b6a4f;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 0;
+  margin-top: 8px;
+  text-align: left;
+  align-self: flex-start;
 }
+
+.btn-ver-mais:hover {
+  color: #6b4f38;
+}
+
 /* ======================
    MODAL (AJUSTADO)
 ====================== */
@@ -441,6 +455,7 @@
   margin: 0;
 }
 
+.btn-criar-paciente,
 .btn-criar-paciente-modal {
   background: #8b6a4f !important;
   color: white !important;
@@ -455,6 +470,8 @@
   transition: background 0.2s;
 }
 
+.btn-criar-paciente *,
+.btn-criar-paciente span,
 .btn-criar-paciente-modal *,
 .btn-criar-paciente-modal span,
 .btn-criar-paciente-modal svg {
@@ -463,11 +480,13 @@
   fill: white !important;
 }
 
+.btn-criar-paciente:hover,
 .btn-criar-paciente-modal:hover {
   background: #6b4f38 !important;
   color: white !important;
 }
 
+.btn-criar-paciente:disabled,
 .btn-criar-paciente-modal:disabled {
   opacity: 0.6;
   cursor: not-allowed;
@@ -748,7 +767,7 @@
 .btn-cancelar {
   background: white;
   border: 1px solid #c2b6a8;
-  border-radius: 999px;
+  border-radius: 8px !important;
   padding: 10px 32px;
   color: #c2b6a8 !important;
   -webkit-text-fill-color: #c2b6a8 !important;
@@ -907,12 +926,19 @@
 
 .btn-editar {
   background: linear-gradient(to right, #907041, #a68a68);
-  color: white;
+  color: white !important;
+  -webkit-text-fill-color: white !important;
   border: none;
   padding: 10px 22px;
   border-radius: 8px;
   cursor: pointer;
   margin-left: 20px;
+}
+
+.btn-editar *,
+.btn-editar svg {
+  color: white !important;
+  fill: white !important;
 }
 
 /* ===========================

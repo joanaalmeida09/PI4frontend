@@ -165,6 +165,7 @@ const VerHistoricoDeclaracoes = () => {
             <button 
               type="button" 
               onClick={() => setIsEditing(false)}
+              className="ver-btn-cancelar"
               style={{ 
                 backgroundColor: 'rgba(255, 255, 255, 0.2)', 
                 color: 'white', 
@@ -206,7 +207,7 @@ const VerHistoricoDeclaracoes = () => {
                   fontSize: '14px'
               }}
           >
-              {isEditing ? <><FaSave /> Guardar</> : <><FaEdit /> Editar</>}
+              {isEditing ? <><FaSave /> Guardar</> : <><FaEdit /> Editar Perfil</>}
           </button>
         </div>
       </div>

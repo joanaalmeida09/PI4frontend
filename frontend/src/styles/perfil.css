@@ -172,3 +172,20 @@
 .perfil-itens {
   margin-bottom: 10px;
 }
+
+.perfil-download-link {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 16px;
+  background: linear-gradient(to right, #907041, #A68A68);
+  color: #fff !important;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+.perfil-download-link:hover {
+  opacity: 0.9;
+}

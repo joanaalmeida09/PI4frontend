@@ -39,8 +39,8 @@
 }
 
 .btn-marcar-todas-lidas {
-  background: linear-gradient(to right, #907041, #a68a68);
-  color: white;
+  background: linear-gradient(to right, #907041, #a68a68) !important;
+  color: white !important;
   border: none;
   padding: 12px 24px;
   border-radius: 8px;

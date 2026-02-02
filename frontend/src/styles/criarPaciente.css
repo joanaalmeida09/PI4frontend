@@ -173,6 +173,19 @@
   transition: border-color 0.2s;
 }
 
+/* Melhorar o ícone do calendário */
+.form-group input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.form-group input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
 /* Remove o fundo azul do autocomplete do browser */
 .form-group input:-webkit-autofill,
 .form-group input:-webkit-autofill:hover,

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { FaChevronLeft, FaChevronRight, FaFilePdf, FaEye, FaEdit, FaSave, FaTrash, FaCheckCircle } from 'react-icons/fa';
+import { FaChevronLeft, FaChevronRight, FaFilePdf, FaEye, FaEdit, FaSave, FaTrash, FaCheckCircle, FaDownload } from 'react-icons/fa';
 import { api } from '../../services/api';
 import axios from 'axios';
 import '../../styles/historicoDentario.css';
@@ -241,6 +241,7 @@ const VerHistoricoDentario = () => {
             <button 
               type="button" 
               onClick={() => setIsEditing(false)}
+              className="ver-btn-cancelar"
               style={{ 
                 backgroundColor: 'rgba(255, 255, 255, 0.2)', 
                 color: 'white', 
@@ -384,7 +385,11 @@ const VerHistoricoDentario = () => {
                       <div className="hd-file-actions">
                         <a href={file.url} target="_blank" rel="noopener noreferrer" className="hd-btn-ver">
                           <FaEye />
-                          <span>Ver Documento</span>
+                          <span>Ver</span>
+                        </a>
+                        <a href={file.url} download className="hd-btn-descarregar">
+                          <FaDownload />
+                          <span>Descarregar</span>
                         </a>
                         {isEditing && (
                             <button type="button" className="hd-btn-remover" onClick={() => handleRemoveFile(index)}>

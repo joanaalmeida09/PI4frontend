@@ -2,6 +2,25 @@
   font-family: 'Inter', sans-serif;
 }
 
+/* Garantir texto branco APENAS em botões com fundo escuro específico */
+button[style*="linear-gradient"],
+button[style*="background: #907041"],
+button[style*="background-color: #907041"],
+button[style*="background: #422C20"],
+.botao-seguinte,
+.plano-botao-seguinte,
+.pacientes-filter-btn,
+[class*="-btn-primary"],
+[class*="-button-primary"] {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+/* Botões Cancelar nos ficheiros Ver* - forçar texto branco */
+.ver-btn-cancelar {
+  color: white !important;
+  -webkit-text-fill-color: white !important;
+}
 
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
@@ -54,20 +73,7 @@ h1 {
 }
 
 button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
   font-family: inherit;
-  color: inherit;
-  background-color: #1a1a1a;
   cursor: pointer;
-  transition: border-color 0.25s;
-  display: flex;
-  align-items: center;
-}
-button:hover {
-  border-color: #f1d2ba;
 }
 
