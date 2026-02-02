@@ -46,11 +46,17 @@ body {
 .hero-text {
   max-width: 500px;
   font-size: 20px;
+  color: white !important;
 }
 
 .hero-text h1 {
   font-size: 50px;
   margin-bottom: 20px;
+  color: white !important;
+}
+
+.hero-text p {
+  color: white !important;
 }
 
 .logobanner {
@@ -152,7 +158,7 @@ width: 285px;
   position: absolute;
   inset: 0;
   background: rgba(176, 139, 92, 0.35);
-  color: white;
+  color: white !important;
   padding: 100px;
   display: flex;
   flex-direction: column;
@@ -161,10 +167,15 @@ width: 285px;
   font-size: 20px;
 }
 
+.sobre-overlay p {
+  color: white !important;
+}
+
 .endereco {
   margin-top: 25px;
   border-top: 1px solid rgba(255, 255, 255, 0.6);
   padding-top: 15px;
+  color: white !important;
 }
 
 /* MAPA DIREITO */
@@ -259,7 +270,7 @@ width: 285px;
 
 /* FOOTER */
 .footer {
-  color: white;
+  color: white !important;
   font-size: 16px;
 }
 
@@ -285,22 +296,26 @@ width: 285px;
 
 .footer-logo span {
   font-size: 14px;
+  color: white !important;
 }
 
 /* TÍTULOS */
 .footer h4 {
   margin-bottom: 15px;
   font-size: 18px;
+  color: white !important;
 }
 
 /* CONTACTOS */
 .footer-info p {
   margin-bottom: 10px;
+  color: white !important;
 }
 
 /* APP */
 .footer-app p {
   margin-bottom: 15px;
+  color: white !important;
 }
 
 .app-buttons {
@@ -319,6 +334,7 @@ width: 285px;
   text-align: center;
   padding: 15px;
   font-size: 14px;
+  color: white !important;
 }
 
 
