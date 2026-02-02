@@ -152,6 +152,9 @@
   min-height: 85px;
   padding: 8px;
   cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .dia.vazio {
@@ -177,6 +180,37 @@
 
 .numero-dia {
   font-weight: 600;
+  font-size: 14px;
+}
+
+/* Dia selecionado no calendário */
+.dia.selecionado {
+  background: #e8e8e8;
+}
+
+/* Etiquetas de médicos no calendário mensal */
+.etiquetas-medicos {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.etiqueta-medico {
+  background: #c4b5a0;
+  color: #2d2d2d;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  pointer-events: none;
+  user-select: none;
 }
 
 /* CALENDÁRIO SEMANAL */

@@ -73,13 +73,15 @@ function CalendarioMensal({
 
           const iso = data.toISOString().split("T")[0];
           const bloqueio = mapaBloqueos[iso];
-          const consultasDoDia = consultasPorDiaMapa?.[iso] || [];
+          const diaAgenda = mapaDias[iso]; // Dados da agenda (inclui medicos e consultas)
+          const medicosNoDia = diaAgenda?.medicos || [];
+          const diaSelecionadoISO = dataSelecionada.toISOString().split("T")[0];
+          const estaSelecionado = iso === diaSelecionadoISO;
 
           return (
             <div
               key={idx}
-              className={`dia ${bloqueio ? "bloqueado" : ""
-                } ${iso === hojeISO ? "hoje" : ""}`}
+              className={`dia ${bloqueio ? "bloqueado" : ""} ${iso === hojeISO ? "hoje" : ""} ${estaSelecionado ? "selecionado" : ""}`}
               onClick={() => {
                 if (bloqueio) {
                   setDiaBloqueadoSelecionado(bloqueio);
@@ -97,20 +99,20 @@ function CalendarioMensal({
               {/* NÚMERO DO DIA */}
               <span className="numero-dia">{data.getDate()}</span>
 
-              {/* ETIQUETAS DAS CONSULTAS */}
-              <div className="etiquetas-consultas">
-                {consultasDoDia.slice(0, 3).map((c, i) => (
-                  <div key={i} className="etiqueta-consulta">
-                    {c.Medico?.nome_med || "—"}
-                  </div>
-                ))}
-
-                {consultasDoDia.length > 3 && (
-                  <div className="mais-consultas">
-                    +{consultasDoDia.length - 3}
-                  </div>
-                )}
-              </div>
+              {/* ETIQUETAS DOS MÉDICOS (APENAS VISUAL) */}
+              {!bloqueio && medicosNoDia.length > 0 && (
+                <div className="etiquetas-medicos">
+                  {medicosNoDia.map((medico) => (
+                    <div
+                      key={medico.id_medicos}
+                      className="etiqueta-medico"
+                      title={medico.nome_med}
+                    >
+                      {medico.nome_med}
+                    </div>
+                  ))}
+                </div>
+              )}
 
               {/* BLOQUEIO */}
               {bloqueio && (
