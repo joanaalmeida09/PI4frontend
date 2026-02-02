@@ -43,10 +43,9 @@ export const criarConsulta = async ({
    PUT /consultas/:id/cancelar
 ================================ */
 export const cancelarConsulta = async (id_consultas) => {
-  const res = await api.put(`/consultas/${id_consultas}/cancelar`);
+  const res = await api.put(`/consultas/cancelar/${id_consultas}`);
   return res.data;
 };
-
 /* ===============================
    DETALHES DA CONSULTA
    GET /consultas/:id

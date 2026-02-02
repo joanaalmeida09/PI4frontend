@@ -8,6 +8,9 @@ import {
   obterConsultasPorDia,
 } from "../../../services/agendaService";
 
+import { cancelarConsulta } from "../../../services/consultasService"
+import { criarHorarioPontual } from "../../../services/horariosPontuaisService";
+
 import { listarMedicos } from "../../../services/medicosService";
 import { criarConsulta } from "../../../services/consultasService";
 import { listarTiposConsulta } from "../../../services/tipoConsultaService";
@@ -222,7 +225,7 @@ function CalendarioSemanal({ dataSelecionada, consultas, diasBloqueados = [] }) 
               const consulta = consultas.find(
                 (c) =>
                   c.data_consulta === iso &&
-                  c.horario_inicio === hora
+                  c.horario_inicio?.substring(0, 5) === hora
               );
 
               return (
@@ -301,19 +304,19 @@ function ModalAgendarConsulta({ dataSelecionada, medicos, aoFechar, aoGuardar, a
   }, []);
 
 
-  
+
   useEffect(() => {
     if (!form.id_medicos) return;
     listarHorariosPontuais(form.id_medicos)
       .then((horarios) => {
         if (!horarios || horarios.length === 0) {
-          setHorariosDisponiveis(gerarSlots("08:00", "20:00", 15));
+          setHorariosDisponiveis(gerarSlots("09:00", "18:15", 15));
         } else {
           const slots = horarios.flatMap(h => gerarSlots(h.horario_inicio, h.horario_fim, 15));
           setHorariosDisponiveis([...new Set(slots)].sort());
         }
       })
-      .catch(() => setHorariosDisponiveis(gerarSlots("08:00", "20:00", 15)));
+      .catch(() => setHorariosDisponiveis(gerarSlots("09:00", "18:15", 15)));
   }, [form.id_medicos]);
 
   useEffect(() => {
@@ -339,16 +342,39 @@ function ModalAgendarConsulta({ dataSelecionada, medicos, aoFechar, aoGuardar, a
 
       // Lógica de Duração Automática (Anotação Rosa da Foto)
       if (name === "id_tipo_consultas" || name === "horario_inicio") {
-        const tipoSelecionado = tiposConsulta.find(t => String(t.id_tipo_consultas) === String(novoForm.id_tipo_consultas));
-        const duracao = tipoSelecionado?.duracao_estimada || 30; // 30 min por defeito
+        const tipoSelecionado = tiposConsulta.find(
+          t => String(t.id_tipo_consultas) === String(novoForm.id_tipo_consultas)
+        );
+
+        const duracao = tipoSelecionado?.duracao_estimada || 30;
 
         if (novoForm.horario_inicio) {
+          const HORA_FECHO = "19:00";
+
           const [h, m] = novoForm.horario_inicio.split(":").map(Number);
+
+          // calcular hora fim automática
           const dataAux = new Date();
           dataAux.setHours(h, m + duracao);
-          const horaFimAuto = `${String(dataAux.getHours()).padStart(2, "0")}:${String(dataAux.getMinutes()).padStart(2, "0")}`;
 
-          setHorasFim(gerarSlots(novoForm.horario_inicio, "23:45", 15).slice(1, 12));
+          let horaFimAuto = `${String(dataAux.getHours()).padStart(2, "0")}:${String(
+            dataAux.getMinutes()
+          ).padStart(2, "0")}`;
+
+          // ⛔ se passar das 19:00, força 19:00
+          if (horaFimAuto > HORA_FECHO) {
+            horaFimAuto = HORA_FECHO;
+          }
+
+          // gerar opções de fim até às 19:00
+          const opcoesFim = gerarSlots(
+            novoForm.horario_inicio,
+            "19:15", // para incluir 19:00
+            15
+          ).filter(hora => hora <= HORA_FECHO);
+
+          setHorasFim(opcoesFim);
+
           novoForm.horario_fim = horaFimAuto;
         }
       }
@@ -509,6 +535,179 @@ function ModalAgendarConsulta({ dataSelecionada, medicos, aoFechar, aoGuardar, a
   );
 }
 
+function ModalHorarioPontual({ aoFechar }) {
+  const [form, setForm] = useState({
+
+    data: "",
+    hora_inicio: "",
+    hora_fim: "",
+    duracao: 30,
+    notas: "",
+  });
+
+  const [horasInicio, setHorasInicio] = useState([]);
+  const [horasFim, setHorasFim] = useState([]);
+  const [medicos, setMedicos] = useState([]);
+
+  const HORA_FECHO = "19:00";
+
+  const gerarSlots = (inicio, fim, intervalo = 15) => {
+    if (!inicio || !fim) return [];
+    const slots = [];
+    let [h, m] = inicio.split(":").map(Number);
+    const [hf, mf] = fim.split(":").map(Number);
+
+    while (h < hf || (h === hf && m < mf)) {
+      slots.push(`${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`);
+      m += intervalo;
+      if (m >= 60) {
+        h++;
+        m = 0;
+      }
+    }
+    return slots;
+  };
+
+  useEffect(() => {
+    const slotsInicio = gerarSlots("09:00", "18:15", 15);
+    setHorasInicio(slotsInicio);
+  }, []);
+
+  useEffect(() => {
+    listarMedicos()
+      .then(setMedicos)
+      .catch(() => setMedicos([]));
+  }, []);
+
+  useEffect(() => {
+    if (!form.hora_inicio || !form.duracao) return;
+
+    const [h, m] = form.hora_inicio.split(":").map(Number);
+
+    const dataAux = new Date();
+    dataAux.setHours(h, m + Number(form.duracao));
+
+    let horaFimAuto = `${String(dataAux.getHours()).padStart(2, "0")}:${String(
+      dataAux.getMinutes()
+    ).padStart(2, "0")}`;
+
+    // ⛔ nunca passar das 19:00
+    if (horaFimAuto > HORA_FECHO) {
+      horaFimAuto = HORA_FECHO;
+    }
+
+    const opcoesFim = gerarSlots(
+      form.hora_inicio,
+      "19:15",
+      15
+    ).filter(h => h <= HORA_FECHO);
+
+    setHorasFim(opcoesFim);
+    setForm(prev => ({ ...prev, hora_fim: horaFimAuto }));
+  }, [form.hora_inicio, form.duracao]);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      await criarHorarioPontual({
+        data: form.data,
+        horario_inicio: form.hora_inicio + ":00",
+        horario_fim: form.hora_fim + ":00",
+        notas: form.notas || null,
+      });
+
+      alert("Horário pontual criado com sucesso!");
+      aoFechar();
+    } catch (err) {
+      console.error("Erro ao criar horário pontual:", err);
+      alert(
+        err?.response?.data?.message ||
+        "Erro ao criar horário pontual."
+      );
+    }
+  };
+
+
+
+  return (
+    <div className="modal-overlay">
+      <div className="modal modal-horario-pontual">
+        <h3>Abrir Horário Pontual</h3>
+
+        <p className="subtexto-modal">
+          Esta opção abre um período extra de atendimento apenas neste dia.
+        </p>
+
+        <form onSubmit={handleSubmit}>
+
+          <div className='container-modal'>
+            <label>Data</label>
+            <input
+              type="date"
+              name="data"
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className='container-modal'>
+            <label>Horário</label>
+            <div style={{ display: "flex", gap: "10px" }}>
+              <select
+                name="hora_inicio"
+                value={form.hora_inicio}
+                onChange={handleChange}
+                required
+              >
+                <option value="">--:--</option>
+                {horasInicio.map(h => (
+                  <option key={h} value={h}>{h}</option>
+                ))}
+              </select>
+
+              <select
+                name="hora_fim"
+                value={form.hora_fim}
+                onChange={handleChange}
+                required
+              >
+                <option value="">--:--</option>
+                {horasFim.map(h => (
+                  <option key={h} value={h}>{h}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className='container-modal'>
+            <label>Notas</label>
+            <textarea
+              name="notas"
+              placeholder="Escreve algo aqui..."
+              onChange={handleChange}
+            />
+          </div>
+
+          <div className="modal-acoes">
+            <button type="button" className="btn-cancelar" onClick={aoFechar}>
+              Cancelar
+            </button>
+            <button type="submit" className="btn-guardar">
+              Confirmar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
+
 /*MODAL BLOQUEAR DIA */
 function ModalBloquearDia({ dataSelecionada, aoFechar, aoGuardar }) {
   const [motivo, setMotivo] = useState("");
@@ -577,6 +776,8 @@ function ModalBloquearDia({ dataSelecionada, aoFechar, aoGuardar }) {
   );
 }
 
+
+
 function ModalDetalhesConsulta({ consulta, aoFechar, aoAtualizar }) {
   const [editando, setEditando] = useState(false);
   const [form, setForm] = useState({ ...consulta });
@@ -611,7 +812,31 @@ function ModalDetalhesConsulta({ consulta, aoFechar, aoAtualizar }) {
                 >
                   + Editar Consulta
                 </button>
-                <button type="button" className="btn-cancelardetalhes">
+                <button
+                  type="button"
+                  className="btn-cancelardetalhes"
+                  onClick={async () => {
+                    const confirmar = window.confirm(
+                      "Tem a certeza que deseja cancelar esta consulta?"
+                    );
+
+                    if (!confirmar) return;
+
+                    try {
+                      await cancelarConsulta(consulta.id_consultas);
+
+                      alert("Consulta cancelada com sucesso");
+
+                      aoFechar(); // fecha o modal
+                    } catch (err) {
+                      console.error("Erro ao cancelar consulta:", err);
+                      alert(
+                        err?.response?.data?.message ||
+                        "Erro ao cancelar a consulta"
+                      );
+                    }
+                  }}
+                >
                   + Cancelar Consulta
                 </button>
               </>
@@ -860,6 +1085,7 @@ export default function AgendaMedico() {
 
   const [mostrarModalAgendar, setMostrarModalAgendar] = useState(false);
   const [mostrarModalBloquear, setMostrarModalBloquear] = useState(false);
+  const [mostrarModalHorarioPontual, setMostrarModalHorarioPontual] = useState(false);
 
   const [consultaSelecionada, setConsultaSelecionada] = useState(null);
   const [mostrarModalDetalhes, setMostrarModalDetalhes] = useState(false);
@@ -877,37 +1103,41 @@ export default function AgendaMedico() {
       .then(setDiasBloqueados)
       .catch(() => setDiasBloqueados([]));
   }, []);
+
   // É AQUI QUE SE CARREGA AS EITQUETAS DO CALENDÁRIO MENSAL
   useEffect(() => {
     async function carregarAgendaMensal() {
       try {
         const ano = dataSelecionada.getFullYear();
-        const mes = String(dataSelecionada.getMonth() + 1).padStart(2, "0");
+        const mes = dataSelecionada.getMonth() + 1;
 
-        // 🔹 limpar mapa antigo
-        setConsultasPorDiaMapa({});
-
-        const res = await obterAgendaMensal({
+        const payload = {
           ano,
           mes,
-          id_medicos:
-            medicoSelecionado !== "todos" ? medicoSelecionado : undefined,
-        });
+          id_medicos: medicoSelecionado !== "todos" ? medicoSelecionado : undefined,
+        };
 
-        console.log("AGENDA MENSAL (BACKEND):", res);
+        console.log("📤 PAYLOAD ENVIADO PARA obterAgendaMensal:", payload);
 
-        setAgendaMensal(res || []);
+        const res = await obterAgendaMensal(payload);
 
-        // 🔹 preencher mapa usado pelo CalendarioMensal
+        console.log("📥 RESPOSTA obterAgendaMensal:", res);
+
         const mapa = {};
         (res || []).forEach(dia => {
           mapa[dia.data] = dia.consultas || [];
         });
 
         setConsultasPorDiaMapa(mapa);
+        setAgendaMensal(res || []);
 
       } catch (err) {
-        console.error("Erro ao carregar agenda mensal:", err);
+        console.error("❌ ERRO obterAgendaMensal (frontend):", {
+          message: err.message,
+          response: err.response?.data,
+          status: err.response?.status,
+        });
+
         setAgendaMensal([]);
         setConsultasPorDiaMapa({});
       }
@@ -915,24 +1145,28 @@ export default function AgendaMedico() {
 
     carregarAgendaMensal();
   }, [dataSelecionada, medicoSelecionado]);
+
+  // 🔹 CONSULTAS DO DIA (PAINEL LATERAL)
   useEffect(() => {
-    const data = dataSelecionada.toISOString().split("T")[0];
+    async function carregarConsultasDoDia() {
+      try {
+        const data = dataSelecionada.toISOString().split("T")[0];
 
-    obterConsultasPorDia({
-      data,
-      id_medicos:
-        medicoSelecionado !== "todos" ? medicoSelecionado : undefined,
-    }).then((res) => {
-      const filtradas = res.filter((c) => c.Perfi);
+        const res = await obterConsultasPorDia({
+          data,
+          ...(medicoSelecionado !== "todos" && { id_medicos: medicoSelecionado })
+        });
 
-      setConsultas(filtradas);
+        setConsultas(res || []);
+      } catch (err) {
+        console.error("Erro ao carregar consultas do dia:", err);
+        setConsultas([]);
+      }
+    }
 
-      setConsultasPorDiaMapa((prev) => ({
-        ...prev,
-        [data]: filtradas,
-      }));
-    });
+    carregarConsultasDoDia();
   }, [dataSelecionada, medicoSelecionado]);
+
 
   return (
     <div className="agenda-page">
@@ -1036,12 +1270,21 @@ export default function AgendaMedico() {
             </span>
 
             {medicoSelecionado !== "todos" && (
-              <button
-                className="btn-bloquear-dia"
-                onClick={() => setMostrarModalBloquear(true)}
-              >
-                🔒 Bloquear dia
-              </button>
+              <>
+                <button
+                  className="btn-bloquear-dia"
+                  onClick={() => setMostrarModalBloquear(true)}
+                >
+                  🔒 Bloquear dia
+                </button>
+
+                <button
+                  className="btn-horario-pontual"
+                  onClick={() => setMostrarModalHorarioPontual(true)}
+                >
+                  ⏱️ Abrir Horário Pontual
+                </button>
+              </>
             )}
 
             {consultas.length === 0 && (
@@ -1261,6 +1504,12 @@ export default function AgendaMedico() {
 
               }
             }}
+          />
+        )}
+
+        {mostrarModalHorarioPontual && (
+          <ModalHorarioPontual
+            aoFechar={() => setMostrarModalHorarioPontual(false)}
           />
         )}
       </div>
