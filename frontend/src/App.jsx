@@ -47,7 +47,6 @@ import AgendaMedico from "./pages/Backoffice/Agenda/AgendaMedico";
 // Páginas de Paciente
 import Perfil from "./pages/Paciente/Perfil";
 import Agenda from "./pages/Paciente/Agenda";
-import Declaracoes from "./pages/Paciente/Declaracoes";
 import AlterarPasswordPaciente from "./pages/Paciente/AlterarPassword";
 import AlterarPasswordGestor from "./pages/Backoffice/AlterarPassword";
 import SobreConsultas from "./pages/Paciente/SobreConsultas";
@@ -155,7 +154,6 @@ function App() {
       {/* Rotas de Paciente com o seu próprio layout */}
       <Route element={<ProtectedPacienteRoute><PacienteLayout /></ProtectedPacienteRoute>}>
         <Route path="/paciente/agenda" element={<Agenda />} />
-        <Route path="/paciente/declaracoes" element={<Declaracoes />} />
         <Route
           path="/paciente/alterar-password"
           element={<AlterarPasswordPaciente />}

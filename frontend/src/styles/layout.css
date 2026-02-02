@@ -203,6 +203,7 @@
   border: none;
   cursor: pointer;
   font-weight: 500;
+  margin-left: 8px;
 }
 
 .user-button svg {
@@ -241,6 +242,7 @@
   gap: 12px;
   padding: 10px 16px;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .dropdown-item:hover {

@@ -269,6 +269,7 @@ const Dependentes = () => {
                         </button>
                         {openMenuId === dep.id_perfis && (
                             <div className="dep-dropdown-menu">
+                                <button onClick={() => navigate(`/dependente/${dep.id_perfis}`)}>Ver Perfil</button>
                                 <button onClick={() => handleDelete(dep.id_perfis)}>Eliminar dependente</button>
                             </div>
                         )}

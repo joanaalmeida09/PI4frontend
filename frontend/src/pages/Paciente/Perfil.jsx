@@ -7,6 +7,7 @@ import '../../styles/perfil.css';
 const HistoricoDeclaracoes = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  
   const [idPerfis, setIdPerfis] = useState(null);
   const [nomePaciente, setNomePaciente] = useState("");
   const [loading, setLoading] = useState(false);
@@ -20,27 +21,25 @@ const HistoricoDeclaracoes = () => {
   const [activeTab, setActiveTab] = useState('perfil');
 
   useEffect(() => {
-
     fetchDadosPessoais();
 
-    let id = location.state?.id_perfis;
+    let perfilId = location.state?.id_perfis;
 
-    if (!id) {
+    if (!perfilId) {
       const utilizador = JSON.parse(localStorage.getItem("utilizador"));
-      id = utilizador?.id_perfis;
+      perfilId = utilizador?.id_perfis;
     }
 
-    if (!id) {
+    if (!perfilId) {
       console.warn("Nenhum ID de perfil fornecido em HistoricoDeclaracoes.");
       return;
     }
 
-    setIdPerfis(id);
-    fetchHistorico(id);
-    fetchExames(id);
-    fetchPlanos(id);
-    fetchDeclaracoes(id);
-
+    setIdPerfis(perfilId);
+    fetchHistorico(perfilId);
+    fetchExames(perfilId);
+    fetchPlanos(perfilId);
+    fetchDeclaracoes(perfilId);
   }, [location.state]);
 
   const decodeUTF8 = (text) => {

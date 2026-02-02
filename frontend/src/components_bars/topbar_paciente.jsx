@@ -1,12 +1,10 @@
 import "../styles/layout.css";
 import { FaUser, FaChevronDown } from "react-icons/fa";
 import { useEffect, useState, useRef } from "react";
-import { AiFillPlusCircle } from "react-icons/ai";
 import { api } from "../services/api";
 
 
 export default function Topbar() {
-
 
   const [nome, setNome] = useState("");
   const [open, setOpen] = useState(false);
@@ -115,7 +113,10 @@ export default function Topbar() {
               </div>
             ) : (
               dependentes.map((dep) => (
-                <div key={dep.id_perfis} className="dropdown-item">
+                <div 
+                  key={dep.id_perfis} 
+                  className="dropdown-item"
+                >
                   <div className="avatar">{getInitials(dep.nome)}</div>
                   <span>{dep.nome}</span>
                 </div>
