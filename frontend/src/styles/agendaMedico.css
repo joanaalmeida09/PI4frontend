@@ -380,6 +380,18 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  max-height: calc(100vh - 220px);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.painel-consultas::-webkit-scrollbar {
+  width: 6px;
+}
+
+.painel-consultas::-webkit-scrollbar-thumb {
+  background: #c2b4a3;
+  border-radius: 10px;
 }
 
 .painel-consultas h3 {
@@ -1067,3 +1079,4 @@ select:disabled {
 .container-modal{
   padding-bottom: 15px;
 }
+

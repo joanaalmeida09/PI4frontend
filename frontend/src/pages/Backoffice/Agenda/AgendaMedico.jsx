@@ -77,11 +77,16 @@ function CalendarioMensal({
           const medicosNoDia = diaAgenda?.medicos || [];
           const diaSelecionadoISO = dataSelecionada.toISOString().split("T")[0];
           const estaSelecionado = iso === diaSelecionadoISO;
-
+          const isOutroMes = data.getMonth() !== mes;
           return (
             <div
               key={idx}
-              className={`dia ${bloqueio ? "bloqueado" : ""} ${iso === hojeISO ? "hoje" : ""} ${estaSelecionado ? "selecionado" : ""}`}
+              className={`dia
+                ${isOutroMes ? "outro-mes" : ""}
+                ${bloqueio ? "bloqueado" : ""}
+                ${iso === hojeISO ? "hoje" : ""}
+                ${estaSelecionado ? "selecionado" : ""}
+            `}
               onClick={() => {
                 if (bloqueio) {
                   setDiaBloqueadoSelecionado(bloqueio);
