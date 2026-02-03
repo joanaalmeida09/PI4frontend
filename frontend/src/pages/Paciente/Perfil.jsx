@@ -330,45 +330,45 @@ const HistoricoDeclaracoes = () => {
                   historico.map((hist) => (
                     <div
                       key={hist.id_historicos_medicos}
-                      className="perfil-consulta-card"
+                      className="perfil-dados-grid"
                     >
                       <div className="perfil-itens">
-                        <h4>Condições de Saúde</h4>
+                        <span className="perfil-label" >Condições de Saúde</span>
                         <span className="item-historico">
                           {hist.condicoes_saude || "Sem Registo"}
                         </span>
                       </div>
 
                       <div className="perfil-itens">
-                        <h4>Medicamentos</h4>
+                        <span className="perfil-label">Medicamentos</span>
                         <span className="item-historico">
                           {hist.medicamentos || "Sem Registo"}
                         </span>
                       </div>
 
                       <div className="perfil-itens">
-                        <h4>Alergias</h4>
+                        <span className="perfil-label" z>Alergias</span>
                         <span className="item-historico">
                           {hist.alergias || "Sem Registo"}
                         </span>
                       </div>
 
                       <div className="perfil-itens">
-                        <h4>Cirurgias Anteriores</h4>
+                        <span className="perfil-label">Cirurgias Anteriores</span>
                         <span className="item-historico">
                           {hist.cirurgias_ant || "Sem Registo"}
                         </span>
                       </div>
 
                       <div className="perfil-itens">
-                        <h4>Internamentos</h4>
+                        <span className="perfil-label">Internamentos</span>
                         <span className="item-historico">
                           {hist.internamentos || "Sem Registo"}
                         </span>
                       </div>
 
                       <div className="perfil-itens">
-                        <h4>Gravidez</h4>
+                        <span className="perfil-label">Gravidez</span>
                         <span className="item-historico">
                           {hist.gravidez === true
                             ? "Sim"
@@ -413,25 +413,26 @@ const HistoricoDeclaracoes = () => {
                           </p>
                         </div>
                         {exame.ficheiro_url && (
-                          <div className='button-descarregar'>                          <button
-                            onClick={() => downloadExame(exame.id_exames_clinicos, exame.nome_ficheiro)}
-                            className="perfil-download-link"
-                            style={{
-                              background: 'linear-gradient(to right, #907041, #A68A68)',
-                              color: '#fff',
-                              border: 'none',
-                              cursor: 'pointer',
-                              display: 'inline-block',
-                              marginTop: '10px',
-                              padding: '8px 16px',
-                              borderRadius: '6px',
-                              fontSize: '14px',
-                              fontWeight: '600',
-                              marginBottom: '10px',
-                            }}
-                          >
-                            Descarregar Documento
-                          </button>
+                          <div className='button-descarregar'>
+                            <button
+                              onClick={() => downloadExame(exame.id_exames_clinicos, exame.nome_ficheiro)}
+                              className="perfil-download-link"
+                              style={{
+                                background: 'linear-gradient(to right, #907041, #A68A68)',
+                                color: '#fff',
+                                border: 'none',
+                                cursor: 'pointer',
+                                display: 'inline-block',
+                                marginTop: '10px',
+                                padding: '8px 16px',
+                                borderRadius: '6px',
+                                fontSize: '14px',
+                                fontWeight: '600',
+                                marginBottom: '10px',
+                              }}
+                            >
+                              Descarregar Documento
+                            </button>
                           </div>
                         )}
                       </div>
@@ -451,38 +452,45 @@ const HistoricoDeclaracoes = () => {
                 {planos.length > 0 ? (
                   planos.map((plano) => (
                     <div key={plano.id_planos_tratamento} className="perfil-consulta-card">
-                      <h3>{plano.nome_plano}</h3>
-                      <p>
-                        <strong>Data:</strong>{' '}
-                        {plano.data_criacao
-                          ? new Date(plano.data_criacao).toLocaleDateString('pt-PT')
-                          : '—'}
-                      </p>
-                      <p>
-                        <strong>Médico:</strong>{' '}
-                        {plano.Utilizadore?.Medico?.nome_med ? `Dr. ${plano.Utilizadore.Medico.nome_med}` : '—'}
-                      </p>
-                      {plano.ficheiro_url && (
-                        <button
-                          onClick={() => downloadPlano(plano.id_planos_tratamento, plano.nome_plano)}
-                          className="perfil-download-link"
-                          style={{
-                            background: 'linear-gradient(to right, #907041, #A68A68)',
-                            color: '#fff',
-                            border: 'none',
-                            cursor: 'pointer',
-                            display: 'inline-block',
-                            marginTop: '10px',
-                            padding: '8px 16px',
-                            borderRadius: '6px',
-                            fontSize: '14px',
-                            fontWeight: '600'
-                          }}
-                        >
-                          Descarregar Documento
-                        </button>
-                      )}
+                      <div className='container-exames'>
+                        <div>
+                          <h3>{plano.nome_plano}</h3>
+                          <p>
+                            <strong>Data:</strong>{' '}
+                            {plano.data_criacao
+                              ? new Date(plano.data_criacao).toLocaleDateString('pt-PT')
+                              : '—'}
+                          </p>
+                          <p>
+                            <strong>Médico:</strong>{' '}
+                            {plano.Utilizadore?.Medico?.nome_med ? `Dr. ${plano.Utilizadore.Medico.nome_med}` : '—'}
+                          </p>
+                        </div>
+                        {plano.ficheiro_url && (
+                          <div className='button-descarregar'>
+                            <button
+                              onClick={() => downloadPlano(plano.id_planos_tratamento, plano.nome_plano)}
+                              className="perfil-download-link"
+                              style={{
+                                background: 'linear-gradient(to right, #907041, #A68A68)',
+                                color: '#fff',
+                                border: 'none',
+                                cursor: 'pointer',
+                                display: 'inline-block',
+                                marginTop: '10px',
+                                padding: '8px 16px',
+                                borderRadius: '6px',
+                                fontSize: '14px',
+                                fontWeight: '600'
+                              }}
+                            >
+                              Descarregar Documento
+                            </button>
+                          </div>
+                        )}
+                      </div>
                     </div>
+
                   ))
                 ) : (
                   <div className="perfil-empty-state">
@@ -500,45 +508,50 @@ const HistoricoDeclaracoes = () => {
                       key={declaracao.id_documentos}
                       className="perfil-consulta-card"
                     >
-                      <h3>{declaracao.titulo || 'Declaração'}</h3>
+                      <div className='container-exames'>
+                        <div>
+                          <h3>{declaracao.titulo || 'Declaração'}</h3>
 
-                      <p>
-                        <strong>Tipo:</strong>{' '}
-                        {declaracao.TipoDocumento?.designacao || '—'}
-                      </p>
+                          <p>
+                            <strong>Tipo:</strong>{' '}
+                            {declaracao.TipoDocumento?.designacao || '—'}
+                          </p>
 
-                      <p>
-                        <strong>Consulta:</strong>{' '}
-                        {declaracao.Consulta?.data_consulta
-                          ? new Date(declaracao.Consulta.data_consulta).toLocaleDateString('pt-PT')
-                          : '—'}
-                      </p>
+                          <p>
+                            <strong>Consulta:</strong>{' '}
+                            {declaracao.Consulta?.data_consulta
+                              ? new Date(declaracao.Consulta.data_consulta).toLocaleDateString('pt-PT')
+                              : '—'}
+                          </p>
 
-                      <p>
-                        <strong>Médico:</strong>{' '}
-                        {declaracao.Consulta?.Medico?.nome_med || '—'}
-                      </p>
-
-                      {declaracao.url && (
-                        <button
-                          onClick={() => downloadDeclaracao(declaracao.id_documentos, declaracao.titulo)}
-                          className="perfil-download-link"
-                          style={{
-                            background: 'linear-gradient(to right, #907041, #A68A68)',
-                            color: '#fff',
-                            border: 'none',
-                            cursor: 'pointer',
-                            display: 'inline-block',
-                            marginTop: '10px',
-                            padding: '8px 16px',
-                            borderRadius: '6px',
-                            fontSize: '14px',
-                            fontWeight: '600'
-                          }}
-                        >
-                          Descarregar Documento
-                        </button>
-                      )}
+                          <p>
+                            <strong>Médico:</strong>{' '}
+                            {declaracao.Consulta?.Medico?.nome_med || '—'}
+                          </p>
+                        </div>
+                        {declaracao.url && (
+                          <div className='button-descarregar'>
+                            <button
+                              onClick={() => downloadDeclaracao(declaracao.id_documentos, declaracao.titulo)}
+                              className="perfil-download-link"
+                              style={{
+                                background: 'linear-gradient(to right, #907041, #A68A68)',
+                                color: '#fff',
+                                border: 'none',
+                                cursor: 'pointer',
+                                display: 'inline-block',
+                                marginTop: '10px',
+                                padding: '8px 16px',
+                                borderRadius: '6px',
+                                fontSize: '14px',
+                                fontWeight: '600'
+                              }}
+                            >
+                              Descarregar Documento
+                            </button>
+                          </div>
+                        )}
+                      </div>
                     </div>
                   ))
                 ) : (
@@ -551,7 +564,7 @@ const HistoricoDeclaracoes = () => {
           </div>
         </div>
       </div>
-    </div>
+    </div >
   );
 }
 

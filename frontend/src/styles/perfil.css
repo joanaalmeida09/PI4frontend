@@ -69,9 +69,7 @@
   margin-top: 10px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
   height: calc(100vh - 420px);
-
 }
 
 /* CONSULTAS */
@@ -171,7 +169,8 @@
 }
 
 .perfil-itens {
-  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
 }
 
 .perfil-download-link {
@@ -192,7 +191,7 @@
 }
 
 .container-exames {
-  border-bottom: 1px solid;
+  border-bottom: 1px solid #80808047;
   display: flex;
   justify-content: space-between;
 }
