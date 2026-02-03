@@ -106,13 +106,12 @@
 }
 
 .notificacao-card.nao-lida {
-  background: linear-gradient(to right, #faf9f7, #ffffff);
   border-left: 4px solid #907041;
   box-shadow: 0 2px 8px rgba(144, 112, 65, 0.1);
 }
 
 .notificacao-card.lida {
-  background: linear-gradient(to right, #f5f5f5, #fafafa);
+  background:  #f5f5f5;
   border-left: 4px solid #d4c4b0;
   opacity: 0.8;
 }
@@ -124,7 +123,7 @@
 }
 
 .notificacao-card p {
-  color: #666;
+  color: black;
   margin: 0;
   line-height: 1.5;
   font-size: 14px;
