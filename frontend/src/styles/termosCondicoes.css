@@ -5,6 +5,11 @@
   font-family: 'Inter', sans-serif;
 }
 
+.page-gradiante{
+   height: 25%;
+   background: linear-gradient(to right, #907041, #a68a68);
+}
+
 .termos-page {
   width: 100%;
   padding: 40px 20px;
