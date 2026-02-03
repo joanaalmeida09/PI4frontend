@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { FaChevronRight } from 'react-icons/fa';
+import { IoMdDownload } from "react-icons/io";
 import { api } from '../../services/api';
 import '../../styles/perfil.css';
 
@@ -347,7 +348,7 @@ const HistoricoDeclaracoes = () => {
                       </div>
 
                       <div className="perfil-itens">
-                        <span className="perfil-label" z>Alergias</span>
+                        <span className="perfil-label">Alergias</span>
                         <span className="item-historico">
                           {hist.alergias || "Sem Registo"}
                         </span>
@@ -429,9 +430,14 @@ const HistoricoDeclaracoes = () => {
                                 fontSize: '14px',
                                 fontWeight: '600',
                                 marginBottom: '10px',
+                                marginRight: '20px',
+                                display: 'flex'
                               }}
                             >
-                              Descarregar Documento
+                              <div className='container-icon'>
+                                <IoMdDownload color="#fff" size={16} />
+                              </div>
+                              Descarregar
                             </button>
                           </div>
                         )}
@@ -481,10 +487,15 @@ const HistoricoDeclaracoes = () => {
                                 padding: '8px 16px',
                                 borderRadius: '6px',
                                 fontSize: '14px',
-                                fontWeight: '600'
+                                fontWeight: '600',
+                                marginRight: '20px',
+                                display: 'flex'
                               }}
                             >
-                              Descarregar Documento
+                              <div className='container-icon'>
+                                <IoMdDownload color="#fff" size={16} />
+                              </div>
+                              Descarregar
                             </button>
                           </div>
                         )}
@@ -513,20 +524,26 @@ const HistoricoDeclaracoes = () => {
                           <h3>{declaracao.titulo || 'Declaração'}</h3>
 
                           <p>
+                            <strong>Médico:</strong>{' '}
+                            {declaracao.Consulta?.Medico?.nome_med || '—'}
+                          </p>
+
+                          <p>
                             <strong>Tipo:</strong>{' '}
                             {declaracao.TipoDocumento?.designacao || '—'}
                           </p>
 
                           <p>
-                            <strong>Consulta:</strong>{' '}
+                            <strong>Data da Consulta:</strong>{' '}
                             {declaracao.Consulta?.data_consulta
                               ? new Date(declaracao.Consulta.data_consulta).toLocaleDateString('pt-PT')
                               : '—'}
                           </p>
 
                           <p>
-                            <strong>Médico:</strong>{' '}
-                            {declaracao.Consulta?.Medico?.nome_med || '—'}
+                            <strong>Horário:</strong>{' '}
+                            {declaracao.Consulta?.horario_inicio?.slice(0, 5) || '—'} -{' '}
+                            {declaracao.Consulta?.horario_fim?.slice(0, 5) || '—'}
                           </p>
                         </div>
                         {declaracao.url && (
@@ -544,10 +561,15 @@ const HistoricoDeclaracoes = () => {
                                 padding: '8px 16px',
                                 borderRadius: '6px',
                                 fontSize: '14px',
-                                fontWeight: '600'
+                                fontWeight: '600',
+                                marginRight: '20px',
+                                display: 'flex'
                               }}
                             >
-                              Descarregar Documento
+                              <div className='container-icon'>
+                                <IoMdDownload color="#fff" size={16} />
+                              </div>
+                              Descarregar
                             </button>
                           </div>
                         )}

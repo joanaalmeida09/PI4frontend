@@ -82,7 +82,11 @@
 .perfil-consulta-card {
   background: white;
   border-radius: 12px;
-  margin-top: 10px
+  margin-top: 10px;
+  border: 1px solid;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .perfil-consulta-card h3 {
@@ -191,7 +195,6 @@
 }
 
 .container-exames {
-  border-bottom: 1px solid #80808047;
   display: flex;
   justify-content: space-between;
 }
@@ -199,4 +202,14 @@
 .button-descarregar {
   display: flex;
   align-items: center;
+}
+
+.perfil-download-link svg {
+  color: #fff !important;
+  fill: #fff !important;
+}
+
+.container-icon {
+  margin-right: 10px;
+  display: flex;
 }
