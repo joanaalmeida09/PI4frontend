@@ -190,3 +190,14 @@
 .perfil-download-link:hover {
   opacity: 0.9;
 }
+
+.container-exames {
+  border-bottom: 1px solid;
+  display: flex;
+  justify-content: space-between;
+}
+
+.button-descarregar {
+  display: flex;
+  align-items: center;
+}

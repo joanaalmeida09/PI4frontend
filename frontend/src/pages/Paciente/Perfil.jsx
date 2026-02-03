@@ -393,42 +393,48 @@ const HistoricoDeclaracoes = () => {
                 {exames.length > 0 ? (
                   exames.map((exame) => (
                     <div key={exame.id_exames_clinicos} className="perfil-consulta-card">
-                      <h3 title={decodeUTF8(exame.nome_ficheiro)}>
-                        {decodeUTF8(exame.nome_ficheiro)}
-                      </h3>
-                      <p>
-                        <strong>Tipo:</strong> {exame.tipo_exame || '—'}
-                      </p>
-                      <p>
-                        <strong>Data:</strong>{' '}
-                        {exame.data_upload
-                          ? new Date(exame.data_upload).toLocaleDateString('pt-PT')
-                          : '—'}
-                      </p>
-                      <p>
-                        <strong>Médico:</strong>{' '}
-                        {exame.Utilizadore?.Medico?.nome_med ? `Dr. ${exame.Utilizadore.Medico.nome_med}` : '—'}
-                      </p>
-                      {exame.ficheiro_url && (
-                        <button
-                          onClick={() => downloadExame(exame.id_exames_clinicos, exame.nome_ficheiro)}
-                          className="perfil-download-link"
-                          style={{
-                            background: 'linear-gradient(to right, #907041, #A68A68)',
-                            color: '#fff',
-                            border: 'none',
-                            cursor: 'pointer',
-                            display: 'inline-block',
-                            marginTop: '10px',
-                            padding: '8px 16px',
-                            borderRadius: '6px',
-                            fontSize: '14px',
-                            fontWeight: '600'
-                          }}
-                        >
-                          Descarregar Documento
-                        </button>
-                      )}
+                      <div className='container-exames'>
+                        <div>
+                          <h3 title={decodeUTF8(exame.nome_ficheiro)}>
+                            {decodeUTF8(exame.nome_ficheiro)}
+                          </h3>
+                          <p>
+                            <strong>Tipo:</strong> {exame.tipo_exame || '—'}
+                          </p>
+                          <p>
+                            <strong>Data:</strong>{' '}
+                            {exame.data_upload
+                              ? new Date(exame.data_upload).toLocaleDateString('pt-PT')
+                              : '—'}
+                          </p>
+                          <p>
+                            <strong>Médico:</strong>{' '}
+                            {exame.Utilizadore?.Medico?.nome_med ? `Dr. ${exame.Utilizadore.Medico.nome_med}` : '—'}
+                          </p>
+                        </div>
+                        {exame.ficheiro_url && (
+                          <div className='button-descarregar'>                          <button
+                            onClick={() => downloadExame(exame.id_exames_clinicos, exame.nome_ficheiro)}
+                            className="perfil-download-link"
+                            style={{
+                              background: 'linear-gradient(to right, #907041, #A68A68)',
+                              color: '#fff',
+                              border: 'none',
+                              cursor: 'pointer',
+                              display: 'inline-block',
+                              marginTop: '10px',
+                              padding: '8px 16px',
+                              borderRadius: '6px',
+                              fontSize: '14px',
+                              fontWeight: '600',
+                              marginBottom: '10px',
+                            }}
+                          >
+                            Descarregar Documento
+                          </button>
+                          </div>
+                        )}
+                      </div>
                     </div>
                   ))
                 ) : (
