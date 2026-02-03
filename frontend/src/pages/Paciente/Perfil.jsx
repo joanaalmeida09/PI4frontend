@@ -7,7 +7,7 @@ import '../../styles/perfil.css';
 const HistoricoDeclaracoes = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  
+
   const [idPerfis, setIdPerfis] = useState(null);
   const [nomePaciente, setNomePaciente] = useState("");
   const [loading, setLoading] = useState(false);
@@ -56,7 +56,7 @@ const HistoricoDeclaracoes = () => {
       const response = await api.get(`/exames-clinicos/download/${id_exames_clinicos}`, {
         responseType: 'blob'
       });
-      
+
       const url = window.URL.createObjectURL(new Blob([response.data]));
       const link = document.createElement('a');
       link.href = url;
@@ -76,7 +76,7 @@ const HistoricoDeclaracoes = () => {
       const response = await api.get(`/planos-tratamento/download/${id_planos_tratamento}`, {
         responseType: 'blob'
       });
-      
+
       const url = window.URL.createObjectURL(new Blob([response.data]));
       const link = document.createElement('a');
       link.href = url;
@@ -96,7 +96,7 @@ const HistoricoDeclaracoes = () => {
       const response = await api.get(`/consultas/download-documento/${id_documentos}`, {
         responseType: 'blob'
       });
-      
+
       const url = window.URL.createObjectURL(new Blob([response.data]));
       const link = document.createElement('a');
       link.href = url;
@@ -325,34 +325,56 @@ const HistoricoDeclaracoes = () => {
 
             {/* HISTÓRICO */}
             {activeTab === 'historico' && (
-              <>
+              <div className="perfil-scroll-area">
                 {historico.length > 0 ? (
                   historico.map((hist) => (
-                    <div key={hist.id_historicos_medicos} className="perfil-consulta-card">
-                      <div className='perfil-itens'>
+                    <div
+                      key={hist.id_historicos_medicos}
+                      className="perfil-consulta-card"
+                    >
+                      <div className="perfil-itens">
                         <h4>Condições de Saúde</h4>
-                        <span className='item-historico'>{hist.condicoes_saude || "Sem Registo"}</span>
+                        <span className="item-historico">
+                          {hist.condicoes_saude || "Sem Registo"}
+                        </span>
                       </div>
-                      <div className='perfil-itens'>
+
+                      <div className="perfil-itens">
                         <h4>Medicamentos</h4>
-                        <span className='item-historico'>{hist.medicamentos || "Sem Registo"}</span>
+                        <span className="item-historico">
+                          {hist.medicamentos || "Sem Registo"}
+                        </span>
                       </div>
-                      <div className='perfil-itens'>
+
+                      <div className="perfil-itens">
                         <h4>Alergias</h4>
-                        <span className='item-historico'>{hist.alergias || "Sem Registo"}</span>
+                        <span className="item-historico">
+                          {hist.alergias || "Sem Registo"}
+                        </span>
                       </div>
-                      <div className='perfil-itens'>
+
+                      <div className="perfil-itens">
                         <h4>Cirurgias Anteriores</h4>
-                        <span className='item-historico'>{hist.cirurgias_ant || "Sem Registo"}</span>
+                        <span className="item-historico">
+                          {hist.cirurgias_ant || "Sem Registo"}
+                        </span>
                       </div>
-                      <div className='perfil-itens'>
+
+                      <div className="perfil-itens">
                         <h4>Internamentos</h4>
-                        <span className='item-historico'>{hist.internamentos || "Sem Registo"}</span>
+                        <span className="item-historico">
+                          {hist.internamentos || "Sem Registo"}
+                        </span>
                       </div>
-                      <div className='perfil-itens'>
+
+                      <div className="perfil-itens">
                         <h4>Gravidez</h4>
-                        <span className='item-historico'>
-                          {hist.gravidez === true ? "Sim" : hist.gravidez === false ? "Não" : "Sem Registo"}
+                        <span className="item-historico">
+                          {hist.gravidez === true
+                            ? "Sim"
+                            : hist.gravidez === false
+                              ? "Não"
+                              : "Sem Registo"}
                         </span>
                       </div>
                     </div>
@@ -362,7 +384,7 @@ const HistoricoDeclaracoes = () => {
                     <p>Sem registo de histórico médico geral</p>
                   </div>
                 )}
-              </>
+              </div>
             )}
 
             {/* EXAMES */}
@@ -391,10 +413,10 @@ const HistoricoDeclaracoes = () => {
                         <button
                           onClick={() => downloadExame(exame.id_exames_clinicos, exame.nome_ficheiro)}
                           className="perfil-download-link"
-                          style={{ 
+                          style={{
                             background: 'linear-gradient(to right, #907041, #A68A68)',
                             color: '#fff',
-                            border: 'none', 
+                            border: 'none',
                             cursor: 'pointer',
                             display: 'inline-block',
                             marginTop: '10px',
@@ -438,10 +460,10 @@ const HistoricoDeclaracoes = () => {
                         <button
                           onClick={() => downloadPlano(plano.id_planos_tratamento, plano.nome_plano)}
                           className="perfil-download-link"
-                          style={{ 
+                          style={{
                             background: 'linear-gradient(to right, #907041, #A68A68)',
                             color: '#fff',
-                            border: 'none', 
+                            border: 'none',
                             cursor: 'pointer',
                             display: 'inline-block',
                             marginTop: '10px',
@@ -495,10 +517,10 @@ const HistoricoDeclaracoes = () => {
                         <button
                           onClick={() => downloadDeclaracao(declaracao.id_documentos, declaracao.titulo)}
                           className="perfil-download-link"
-                          style={{ 
+                          style={{
                             background: 'linear-gradient(to right, #907041, #A68A68)',
                             color: '#fff',
-                            border: 'none', 
+                            border: 'none',
                             cursor: 'pointer',
                             display: 'inline-block',
                             marginTop: '10px',
