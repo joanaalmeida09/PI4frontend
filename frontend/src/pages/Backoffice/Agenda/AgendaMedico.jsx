@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import "../../../styles/agendaMedico.css";
 import { obterMatrizCalendario } from "../../../utils/CalendarioUtils";
+import { CORES_MEDICOS, corDoMedico } from "../../../utils/coresMedicos";
 
 //NOVOS IMPORTS PARA O SELETOR DE DATA (GRELHA DE MESES)
 import DatePicker, { registerLocale } from "react-datepicker";
@@ -31,18 +32,6 @@ import { listarEstadosCivis } from "../../../services/estadocivilService";
 import { listarSubsistemasSaude } from "../../../services/subsistemaService";
 import { atualizarConsulta } from "../../../services/consultasService";
 
-// CORES FIXAS POR MÉDICO (NÃO ROTATIVO)
-export const CORES_MEDICOS = {
-  1: "#8B6640", // Diogo Calçada
-  2: "#B49B6D", // Silvia Coimbra
-  3: "#4E3E30", // Melissa Pinto
-};
-
-// Função segura para obter a cor do médico
-export function corDoMedico(id_medicos) {
-  if (!id_medicos) return "#ccc";
-  return CORES_MEDICOS[id_medicos] || "#b09677"; // fallback
-}
 
 
 /* CALENDÁRIO MENSAL – CORRIGIDO E INDEPENDENTE */
