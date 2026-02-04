@@ -18,6 +18,7 @@
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
   padding: 35px 80px;
   margin: 50px 50px;
+  overflow: hidden;
 }
 
 .perfil-titulo-card {
@@ -68,9 +69,7 @@
   margin-top: 10px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
   height: calc(100vh - 420px);
-
 }
 
 /* CONSULTAS */
@@ -83,7 +82,11 @@
 .perfil-consulta-card {
   background: white;
   border-radius: 12px;
-  margin-top: 10px
+  margin-top: 10px;
+  border: 1px solid;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .perfil-consulta-card h3 {
@@ -170,7 +173,8 @@
 }
 
 .perfil-itens {
-  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
 }
 
 .perfil-download-link {
@@ -188,4 +192,24 @@
 
 .perfil-download-link:hover {
   opacity: 0.9;
+}
+
+.container-exames {
+  display: flex;
+  justify-content: space-between;
+}
+
+.button-descarregar {
+  display: flex;
+  align-items: center;
+}
+
+.perfil-download-link svg {
+  color: #fff !important;
+  fill: #fff !important;
+}
+
+.container-icon {
+  margin-right: 10px;
+  display: flex;
 }

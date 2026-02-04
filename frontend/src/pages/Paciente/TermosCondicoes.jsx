@@ -73,6 +73,7 @@ export default function TermosCondicoes() {
   };
 
   return (
+    <div className="page-gradiante">
     <div className="termos-page">
       <div className="termos-card">
         <h1>Termos e Condições</h1>
@@ -181,6 +182,7 @@ export default function TermosCondicoes() {
         {error && <p style={{ color: 'red', marginTop: 10 }}>{error}</p>}
 
       </div>
+    </div>
     </div>
   );
 }
