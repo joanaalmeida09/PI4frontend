@@ -447,14 +447,15 @@
 }
 
 .corpo-scroll {
-  flex: 1;
-  overflow-y: scroll !important;
+  flex: 1 1 auto;
+  overflow-y: auto;
   overflow-x: hidden;
   border: 1px solid #ddd;
   background: white;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
   min-height: 0;
+  max-height: 500px; /* Ajusta este valor conforme necessário para o espaço da agenda */
 }
 
 .corpo-scroll::-webkit-scrollbar {
