@@ -1413,23 +1413,8 @@ return (
             {dataSelecionada.toLocaleDateString("pt-PT")}
           </span>
 
-          {medicoSelecionado !== "todos" && (
-            <>
-              <button
-                className="btn-bloquear-dia"
-                onClick={() => setMostrarModalBloquear(true)}
-              >
-                🔒 Bloquear dia
-              </button>
-
-              <button
-                className="btn-horario-pontual"
-                onClick={() => setMostrarModalHorarioPontual(true)}
-              >
-                ⏱️ Abrir Horário Pontual
-              </button>
-            </>
-          )}
+          {/* Placeholder para manter o layout alinhado quando os botões não existem */}
+          <div className="painel-consultas-placeholder"></div>
 
           {consultas.length === 0 && (
             <p className="sem-consultas">

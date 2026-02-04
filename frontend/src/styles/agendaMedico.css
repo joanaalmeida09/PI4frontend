@@ -1,3 +1,8 @@
+/* Placeholder para manter o layout quando os botões são removidos */
+.painel-consultas-placeholder {
+  height: 0;
+  margin-bottom: 0;
+}
 /* Impede o browser de reescrever cores */
 :root {
   color-scheme: light;
