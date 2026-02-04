@@ -1,6 +1,8 @@
 /* Impede o browser de reescrever cores */
 :root {
   color-scheme: light;
+  --col-seta: 40px;
+  --col-hora: 80px;
 }
 
 /* BASE */
@@ -44,33 +46,32 @@
 .semana-navegacao {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 15px;
+  margin-bottom: 10px; /* Espaço antes do calendário começar */
 }
 
 .btn-seta {
   background: none;
   border: none;
-  font-size: 24px;
+  font-size: 20px;
   color: #8b6a4f;
   cursor: pointer;
-  padding: 0;
-  line-height: 1;
-  transition: color 0.2s;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  transition: transform 0.1s;
 }
 
 .btn-seta:hover {
+  transform: scale(1.2);
   color: #5d4737;
 }
 
 .periodo-semana {
   font-size: 14px;
+  font-weight: 600;
   color: #666;
-  min-width: 120px;
-  text-align: center;
-  cursor: pointer;
-  padding: 6px 8px;
-  border-radius: 6px;
-  transition: all 0.2s;
+  text-transform: capitalize;
 }
 
 .periodo-semana:hover {
@@ -124,7 +125,10 @@
 }
 
 .agenda-calendario {
-  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  /* Garante que o calendário não "coma" o espaço da legenda */
+  overflow: hidden; 
 }
 
 /* CALENDÁRIO MENSAL */
@@ -213,164 +217,7 @@
   user-select: none;
 }
 
-/* CALENDÁRIO SEMANAL */
-.calendario-semanal {
-  background: white;
-  border-radius: 16px;
-  height: 700px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
 
-.cabecalho {
-  display: grid;
-  grid-template-columns: 80px repeat(5, 1fr);
-  background: #f6f4f1;
-  flex-shrink: 0;
-  gap: 0;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.col-hora,
-.col-dia {
-  padding: 12px;
-  text-align: center;
-  font-size: 13px;
-  cursor: pointer;
-  transition: all 0.2s;
-  border-radius: 8px;
-  margin: 2px;
-}
-
-.col-dia:hover {
-  background: #f0e8df;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.col-dia.dia-bloqueado {
-  background: #e8dfd4;
-  opacity: 0.9;
-}
-
-.col-dia.dia-bloqueado:hover {
-  background: #dcc9ba;
-  opacity: 1;
-}
-
-.col-dia .icone-bloqueio {
-  font-size: 18px;
-  margin-top: 4px;
-}
-
-.corpo-scroll {
-  overflow-y: auto;
-  overflow-x: hidden;
-  flex: 1;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.linha-hora {
-  display: grid;
-  grid-template-columns: 80px repeat(5, 1fr);
-  min-height: 50px;
-  width: 100%;
-  box-sizing: border-box;
-  gap: 0;
-  border-bottom: 1px solid #eee;
-}
-
-.hora {
-  background: #faf9f7;
-  font-size: 12px;
-  text-align: center;
-  border-right: 1px solid #eee;
-}
-
-.celula {
-  border-right: 1px solid #eee;
-  cursor: pointer;
-  transition: all 0.2s;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-}
-
-.celula:hover:not(.bloqueada):not(:has(.consulta-bloco)) {
-  background: #f5f0e8;
-  box-shadow: inset 0 0 4px rgba(139, 106, 79, 0.1);
-}
-
-.celula.bloqueada {
-  background: #f0e8df;
-  opacity: 0.7;
-  cursor: not-allowed;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.celula:has(.consulta-bloco) {
-  cursor: default;
-}
-
-.celula.consulta-continuacao {
-  background: #c4b5a0;
-  opacity: 0.95;
-  padding: 0;
-}
-
-.consulta-bloco {
-  background: #c4b5a0;
-  color: #333;
-  padding: 0;
-  border-radius: 0;
-  font-size: 11px;
-  line-height: 1.2;
-  text-align: center;
-  overflow: hidden;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.consulta-bloco strong {
-  display: none;
-  font-size: 10px;
-  font-weight: 600;
-}
-
-.consulta-bloco div {
-  display: none;
-  font-size: 9px;
-  color: #555;
-}
-
-.consulta-bloco small {
-  display: block;
-  font-size: 8px;
-  color: #666;
-  margin-top: 0;
-}
-
-.consulta-bloco .alcunha-medico {
-  font-size: 12px !important;
-  font-weight: 700;
-  color: #333;
-  margin-top: 0;
-}
-
-.bloqueio-visual {
-  font-size: 24px;
-  opacity: 0.6;
-}
 
 /* PAINEL */
 .painel-consultas {
@@ -1080,3 +927,267 @@ select:disabled {
   padding-bottom: 15px;
 }
 
+
+/* ==========================================================================
+   CSS EXCLUSIVO: AGENDA SEMANAL (ISOLADO)
+   ========================================================================== */
+
+.semanalagenda-container {
+  background: white;
+  border-radius: 16px;
+  /* ✅ ALTURA AJUSTADA: Para alinhar com a vista mensal */
+  height: 540px; 
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* Impede que o componente "saia" dos limites */
+  border: 1px solid #eee;
+  position: relative;
+}
+
+.container-legenda-fixa {
+  background-color: white;
+  padding: 15px 10px;
+  border-top: 1px solid #eee;
+  margin-top: 5px;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+/* GRELHA MESTRA: 80px para hora e 5 colunas flexíveis */
+.semanalagenda-grid-base {
+  display: grid !important;
+  grid-template-columns: 80px 30px repeat(5, 1fr) 30px !important;
+  width: 100%;
+}
+
+/* CABEÇALHO */
+.semanalagenda-cabecalho-wrapper {
+  background: #f6f4f1;
+  border-bottom: 2px solid #eee;
+  flex-shrink: 0; /* Garante que o cabeçalho não encolhe */
+  /* Compensação para a scrollbar do corpo */
+  padding-right: 17px; 
+}
+
+/* Estilo para o título "Hora" no topo da coluna de 80px */
+.semanalagenda-col-hora-topo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid #eee;
+  font-size: 10px;
+  font-weight: bold;
+  color: #999;
+}
+
+.semanalagenda-col-hora-topo span {
+  font-size: 11px;
+  color: #999;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* Colunas das Setas */
+.semanalagenda-col-seta-inter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent; /* Remove o cinza do topo */
+  border: none !important;  /* Remove a linha vertical */
+}
+
+.semanalagenda-seta-inline {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #d4a373;
+  font-size: 20px;
+  font-weight: bold;
+  padding: 0;
+  transition: transform 0.2s;
+}
+
+.semanalagenda-seta-inline:hover {
+  transform: scale(1.3);
+}
+
+.semanalagenda-celula-vazia {
+  background: white;        /* Remove o cinza do corpo */
+  border: none !important;  /* Remove a linha vertical */
+}
+
+.semanalagenda-txt-dia {
+  text-transform: capitalize;
+}
+.semanalagenda-celula-vazia-final {
+  border-left: 1px solid #f5f5f5;
+}
+
+.semanalagenda-txt-dia {
+  text-transform: capitalize; /* Para "Segunda-feira" ficar bonito */
+}
+
+.semanalagenda-label-hora {
+  font-size: 10px;
+  color: #999;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.semanalagenda-col-dia {
+  padding: 10px 5px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #eee;
+  cursor: pointer;
+}
+
+.semanalagenda-txt-dia {
+  font-size: 12px;
+  color: #8b6a4f;
+  text-transform: capitalize;
+}
+
+.semanalagenda-num-dia {
+  font-size: 16px;
+  color: #422C20;
+}
+
+/* CORPO SCROLL */
+.semanalagenda-corpo-scroll {
+  overflow-y: auto;
+  flex: 1; /* Ocupa todo o espaço restante do container de 540px */
+  background: white;
+}
+
+.semanalagenda-linha {
+  min-height: 55px;
+  border-bottom: 1px solid #eee;
+}
+
+.semanalagenda-celula-hora {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #faf9f7;
+  font-size: 12px;
+  color: #666;
+  border-right: 1px solid #eee;
+  font-weight: 500;
+}
+
+.semanalagenda-celula-dia {
+  border-right: 1px solid #eee;
+  position: relative;
+  min-height: 55px;
+  transition: background 0.2s;
+}
+
+.semanalagenda-celula-dia:hover:not(.semanalagenda-bloqueada) {
+  background: #fdfaf5;
+}
+
+/* BLOQUEIOS */
+.semanalagenda-bloqueada {
+  background: #f0e8df;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.semanalagenda-bloqueio-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 14px;
+}
+
+/* BLOCO DE CONSULTA (VINDO DO BACKEND) */
+.semanalagenda-bloco-consulta {
+  width: 96%;
+  height: 90%;
+  margin: 2% auto;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.semanalagenda-paciente-nome {
+  font-size: 11px;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 90%;
+}
+
+.semanalagenda-consulta-tipo {
+  font-size: 9px;
+  line-height: 1;
+  margin: 2px 0;
+}
+
+.semanalagenda-medico-nome {
+  font-size: 9px;
+  opacity: 0.8;
+}
+.etiqueta-medico,
+.semanalagenda-bloco-consulta {
+  color: #fff;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+/*ESCOLHER DATAS*/
+/* Container do seletor customizado */
+.agenda-seletor-container {
+  position: relative;
+  display: inline-block;
+}
+
+/* Botão que abre o seletor */
+.agenda-mes {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #422C20; /* Castanho do teu site */
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.agenda-mes:hover {
+  border-color: #d4a373; /* Cor de destaque bege */
+  background: #fdfaf5;
+}
+
+/* Estilização do dropdown (se usares uma biblioteca como react-datepicker) */
+.react-datepicker {
+  font-family: inherit;
+  border-radius: 12px;
+  border: none;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.react-datepicker__header {
+  background-color: #f6f4f1; /* Bege do cabeçalho */
+  border-bottom: 1px solid #eee;
+}
+
+.react-datepicker__day--selected {
+  background-color: #d4a373 !important;
+  border-radius: 50%;
+}
