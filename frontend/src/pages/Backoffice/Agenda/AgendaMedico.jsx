@@ -1,64 +1,4 @@
-// Seletor de mês/ano igual ao do paciente
-function SeletorMesAno({ ano, mes, onMesSelecionado, onAnoChange, aberto, aoFechar }) {
-  const meses = [
-    "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
-    "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
-  ];
-  if (!aberto) return null;
-  return (
-    <div className="seletor-mes-container" onClick={aoFechar}>
-      <div className="menu-mes-ano" onClick={e => e.stopPropagation()}>
-        <div className="menu-header">
-          <button className="btn-ano" onClick={() => ano > 2026 && onAnoChange(ano - 1)} disabled={ano <= 2026}>
-            ◀
-          </button>
-          <span className="ano-atual">{ano}</span>
-          <button className="btn-ano" onClick={() => onAnoChange(ano + 1)}>
-            ▶
-          </button>
-        </div>
-        <div className="meses-grid">
-          {meses.map((nome, idx) => (
-            <button
-              key={nome}
-              className={`mes-item${idx === mes ? " selecionado" : ""}`}
-              onClick={() => { onMesSelecionado(idx); aoFechar(); }}
-            >
-              {nome}
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-  return (
-    <div className="seletor-mes-container">
-      <div className="menu-mes-ano">
-        <div className="menu-header">
-          <button className="btn-ano" onClick={() => onAnoChange(ano - 1)}>
-            ◀
-          </button>
-          <span className="ano-atual">{ano}</span>
-          <button className="btn-ano" onClick={() => onAnoChange(ano + 1)}>
-            ▶
-          </button>
-        </div>
-        <div className="meses-grid">
-          {meses.map((nome, idx) => (
-            <button
-              key={nome}
-              className={`mes-item${idx === mes ? " selecionado" : ""}`}
-              onClick={() => onMesSelecionado(idx)}
-            >
-              {nome}
-            </button>
-          ))}
-        </div>
-        <div className="fundo-menu-mes" onClick={aoFechar}></div>
-      </div>
-    </div>
-  );
-}
+
 import React, { useState, useEffect } from 'react';
 import { FaChevronDown } from 'react-icons/fa';
 import "../../../styles/agendaMedico.css";
@@ -94,72 +34,172 @@ import { listarEstadosCivis } from "../../../services/estadocivilService";
 import { listarSubsistemasSaude } from "../../../services/subsistemaService";
 import { atualizarConsulta } from "../../../services/consultasService";
 
+// Seletor de mês/ano igual ao do paciente
+function SeletorMesAno({ ano, mes, onMesSelecionado, onAnoChange, aberto, aoFechar }) {
+  const meses = [
+    "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+    "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
+  ];
+  if (!aberto) return null;
+  return (
+    <div className="seletor-mes-container" onClick={aoFechar}>
+      <div className="menu-mes-ano" onClick={e => e.stopPropagation()}>
+        <div className="menu-header">
+          <button className="btn-ano" onClick={() => ano > 2026 && onAnoChange(ano - 1)} disabled={ano <= 2026}>
+            ◀
+          </button>
+          <span className="ano-atual">{ano}</span>
+          <button className="btn-ano" onClick={() => onAnoChange(ano + 1)}>
+            ▶
+          </button>
+        </div>
+        <div className="meses-grid">
+          {meses.map((nome, idx) => (
+            <button
+              key={nome}
+              className={`mes-item${idx === mes ? " selecionado" : ""}`}
+              onClick={() => { onMesSelecionado(idx); aoFechar(); }}
+            >
+              {nome}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 /* CALENDÁRIO Mensal  */
 
 function CalendarioMensal({
   dataSelecionada,
-  agendaMensal = [], 
+  agendaMensal = [],
   aoSelecionarData,
   diasBloqueados = [],
   setDiaBloqueadoSelecionado,
   setMostrarModalDesbloquear,
-  corDoMedico 
+  corDoMedico,
+  medicoSelecionado
 }) {
+  // Lógica para mostrar botão só na vista da Silvia
+  const idSilvia = "4"; 
+  const podeBloquear = medicoSelecionado !== "todos" && String(medicoSelecionado) === idSilvia;
+  /* =======================
+     FERIADOS (PORTUGAL)
+  ======================= */
+  function calcularFeriadosMoveis(ano) {
+    const a = ano % 19;
+    const b = Math.floor(ano / 100);
+    const c = ano % 100;
+    const d = Math.floor(b / 4);
+    const e = b % 4;
+    const f = Math.floor((b + 8) / 25);
+    const g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30;
+    const i = Math.floor(c / 4);
+    const k = c % 4;
+    const l = (32 + 2 * e + 2 * i - h - k) % 7;
+    const m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const mes = Math.floor((h + l - 7 * m + 114) / 31);
+    const dia = ((h + l - 7 * m + 114) % 31) + 1;
+
+    const pascoa = new Date(ano, mes - 1, dia);
+    const sextaSanta = new Date(pascoa); sextaSanta.setDate(pascoa.getDate() - 2);
+    const corpoDeus = new Date(pascoa); corpoDeus.setDate(pascoa.getDate() + 60);
+
+    return [
+      pascoa.toISOString().split("T")[0],
+      sextaSanta.toISOString().split("T")[0],
+      corpoDeus.toISOString().split("T")[0]
+    ];
+  }
+
   const ano = dataSelecionada.getFullYear();
   const mes = dataSelecionada.getMonth();
 
-  // Usar utilitário para matriz correta (dias do mês anterior e seguinte)
-  const matriz = obterMatrizCalendario(ano, mes);
-  const hojeISO = new Date().toISOString().split("T")[0];
+  const feriadosFixos = [
+    `${ano}-01-01`,
+    `${ano}-04-25`,
+    `${ano}-05-01`,
+    `${ano}-06-10`,
+    `${ano}-08-15`,
+    `${ano}-10-05`,
+    `${ano}-12-01`,
+    `${ano}-12-08`,
+    `${ano}-12-25`,
+  ];
 
-  // Mapas de dados
+  const feriados = [...feriadosFixos, ...calcularFeriadosMoveis(ano)];
+
+  /* =======================
+     DADOS DO CALENDÁRIO
+  ======================= */
+  const matriz = obterMatrizCalendario(ano, mes);
+
   const mapaDias = {};
-  agendaMensal.forEach((d) => { if (d.data) mapaDias[d.data] = d; });
+  agendaMensal.forEach(d => {
+    if (d.data) mapaDias[d.data] = d;
+  });
 
   const mapaBloqueos = {};
-  diasBloqueados.forEach((d) => { if (d.data) mapaBloqueos[d.data] = d; });
+  diasBloqueados.forEach(d => {
+    if (d.data) mapaBloqueos[d.data] = d;
+  });
 
-  // Lógica de cores da legenda
   const obterCorOcupacao = (total) => {
     if (total === 0) return null;
-    if (total <= 2) return "#4CAF50"; // Verde (Baixa)
-    if (total <= 5) return "#FFD54F"; // Amarelo (Média)
-    return "#EF5350"; // Vermelho (Cheio)
+    if (total <= 2) return "#4CAF50";
+    if (total <= 5) return "#FFD54F";
+    return "#EF5350";
   };
 
-  // Verificação de segurança para a função de cor
-  const safeCorDoMedico = (id) => {
-    if (typeof corDoMedico === 'function') {
-      return corDoMedico(id);
-    }
-    return "#8B6E4E"; 
-  };
+  const safeCorDoMedico = (id) =>
+    typeof corDoMedico === "function" ? corDoMedico(id) : "#8B6E4E";
 
+  const dataSelecionadaISO = dataSelecionada.toISOString().split("T")[0];
+
+  /* =======================
+     RENDER
+  ======================= */
   return (
     <div className="calendario">
       <div className="calendario-semana">
-        {["SEG", "TER", "QUA", "QUI", "SEX", "SÁB", "DOM"].map((d) => (
+        {["SEG", "TER", "QUA", "QUI", "SEX", "SÁB", "DOM"].map(d => (
           <div key={d}>{d}</div>
         ))}
       </div>
 
       <div className="calendario-grelha">
         {matriz.map((data, idx) => {
-          const isOutroMes = data.outroMes || data.getMonth() !== mes;
           const iso = data.toISOString().split("T")[0];
+          const isOutroMes = data.getMonth() !== mes;
           const bloqueio = mapaBloqueos[iso];
           const diaAgenda = mapaDias[iso];
+          const medicosNoDia = diaAgenda?.medicos || [];
           const totalConsultas = diaAgenda?.consultas?.length || 0;
           const corOcupacao = obterCorOcupacao(totalConsultas);
-          const medicosNoDia = diaAgenda?.medicos || [];
+          const isFeriado = feriados.includes(iso);
+          const isSelecionado = iso === dataSelecionadaISO;
 
           return (
             <div
               key={idx}
-              className={`dia${isOutroMes ? " outro-mes" : ""}${bloqueio ? " bloqueado" : ""}${iso === hojeISO ? " hoje" : ""}${iso === dataSelecionada.toISOString().split("T")[0] ? " selecionado" : ""}`}
+              className={`dia
+                ${isOutroMes ? "outro-mes" : ""}
+                ${isSelecionado ? "selecionado" : ""}
+                ${bloqueio ? "bloqueado" : ""}
+              `}
+              style={{
+                cursor:
+                  isOutroMes || isFeriado || (bloqueio && bloqueio.motivo === "Clínica Fechada")
+                    ? "not-allowed"
+                    : "pointer",
+                opacity: isOutroMes ? 0.4 : 1,
+                position: "relative"
+              }}
               onClick={() => {
-                if (isOutroMes) return;
+                if (isOutroMes || isFeriado || (bloqueio && bloqueio.motivo === "Clínica Fechada")) return;
+
                 if (bloqueio) {
                   setDiaBloqueadoSelecionado(bloqueio);
                   setMostrarModalDesbloquear(true);
@@ -167,19 +207,66 @@ function CalendarioMensal({
                   aoSelecionarData(data);
                 }
               }}
-              style={{ cursor: isOutroMes ? "not-allowed" : "pointer", opacity: isOutroMes ? 0.5 : 1 }}
             >
+              {/* Botão bloquear dia só na vista da Silvia */}
+              {podeBloquear && !isOutroMes && !isFeriado && !bloqueio && (
+                <button
+                  className="btn-bloquear-dia"
+                  onClick={e => {
+                    e.stopPropagation();
+                    bloquearDia({ data: iso, motivo: "Clínica Fechada" })
+                      .then(() => window.location.reload());
+                  }}
+                  title="Bloquear dia (Clínica Fechada)"
+                  style={{
+                    position: 'absolute',
+                    top: 2,
+                    right: 2,
+                    background: '#7b1fa2',
+                    color: 'white',
+                    border: 'none',
+                    borderRadius: '50%',
+                    width: 22,
+                    height: 22,
+                    fontWeight: 'bold',
+                    cursor: 'pointer',
+                    zIndex: 3
+                  }}
+                >
+                  X
+                </button>
+              )}
               <span className="numero-dia">{data.getDate()}</span>
 
-              {/* BARRA DE OCUPAÇÃO */}
-              {!bloqueio && corOcupacao && !isOutroMes && (
-                <div style={{ width: '25px', height: '5px', backgroundColor: corOcupacao, borderRadius: '2px', margin: '4px auto' }} />
+              {/* FERIADO */}
+              {isFeriado && !isOutroMes && (
+                <div className="etiqueta-feriado">Feriado</div>
               )}
 
-              {/* ETIQUETAS DOS MÉDICOS */}
-              {!bloqueio && medicosNoDia.length > 0 && !isOutroMes && (
+              {/* CLÍNICA FECHADA */}
+              {bloqueio?.motivo === "Clínica Fechada" && !isOutroMes && (
+                <div className="etiqueta-clinica-fechada">
+                  Clínica Fechada
+                </div>
+              )}
+
+              {/* BARRA DE OCUPAÇÃO */}
+              {!bloqueio && corOcupacao && !isOutroMes && !isFeriado && (
+                <div
+                  style={{
+                    width: 25,
+                    height: 5,
+                    backgroundColor: corOcupacao,
+                    borderRadius: 2,
+                    margin: "4px auto"
+                  }}
+                />
+              )}
+
+              {/* MÉDICOS */}
+              {!bloqueio && medicosNoDia.length > 0 && !isOutroMes && !isFeriado && (
                 <div className="etiquetas-medicos">
-                  {medicosNoDia.map((med) => (
+                  {medicosNoDia.map(med => (
                     <div
                       key={med.id_medicos}
                       className="etiqueta-medico"
@@ -191,7 +278,13 @@ function CalendarioMensal({
                 </div>
               )}
 
-              {bloqueio && !isOutroMes && <div className="etiqueta-bloqueio">🔒</div>}
+              {/* BLOQUEIO NORMAL */}
+              {bloqueio &&
+                bloqueio.motivo !== "Clínica Fechada" &&
+                !isOutroMes &&
+                !isFeriado && (
+                  <div className="etiqueta-bloqueio">🔒</div>
+                )}
             </div>
           );
         })}
@@ -208,12 +301,44 @@ function CalendarioSemanal({
   consultas = [],
   diasBloqueados = [],
   aoSelecionarData,
-  setDiaBloqueadoSelecionado,
-  setMostrarModalDesbloquear,
-  corDoMedico 
+  corDoMedico,
+  medicoSelecionado,
+  vista
 }) {
+  const [consultasSemana, setConsultasSemana] = useState([]);
+  useEffect(() => {
+    async function carregarConsultasSemana() {
+      try {
+        const inicioSemana = new Date(dataSelecionada);
+        const diaSemana = inicioSemana.getDay();
+        const diff = diaSemana === 0 ? -6 : 1 - diaSemana;
+        inicioSemana.setDate(inicioSemana.getDate() + diff);
+
+        const fimSemana = new Date(inicioSemana);
+        fimSemana.setDate(inicioSemana.getDate() + 4);
+
+        const res = await obterConsultasPorPeriodo({
+          data_inicio: inicioSemana.toISOString().split("T")[0],
+          data_fim: fimSemana.toISOString().split("T")[0],
+          ...(medicoSelecionado !== "todos" && { id_medicos: medicoSelecionado })
+        });
+
+        setConsultasSemana(res || []);
+      } catch (err) {
+        console.error("Erro ao carregar consultas da semana", err);
+        setConsultasSemana([]);
+      }
+    }
+
+    if (vista === "semanal") {
+      carregarConsultasSemana();
+    }
+  }, [dataSelecionada, medicoSelecionado, vista]);
+  /* =======================
+     CALCULAR SEMANA (SEG–SEX)
+  ======================= */
   const inicioSemana = new Date(dataSelecionada);
-  const diaSemana = inicioSemana.getDay();
+  const diaSemana = inicioSemana.getDay(); // 0 = domingo
   const diff = diaSemana === 0 ? -6 : 1 - diaSemana;
   inicioSemana.setDate(inicioSemana.getDate() + diff);
 
@@ -223,101 +348,110 @@ function CalendarioSemanal({
     return d;
   });
 
+  /* =======================
+     MAPA DE BLOQUEIOS
+  ======================= */
   const mapaBloqueos = {};
-  diasBloqueados.forEach((d) => { if (d?.data) mapaBloqueos[d.data] = d; });
+  diasBloqueados.forEach(d => {
+    if (d?.data) mapaBloqueos[d.data] = d;
+  });
 
+  /* =======================
+     HORAS (09:30 → 19:00, 15min)
+  ======================= */
   const horas = [];
   let h = 9, m = 30;
+
   while (h < 19 || (h === 19 && m === 0)) {
     horas.push(`${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`);
-    m += 15; if (m === 60) { h++; m = 0; }
+    m += 15;
+    if (m === 60) { h++; m = 0; }
   }
 
-  const obterCorOcupacao = (total) => {
-    if (total === 0) return null;
-    if (total <= 2) return "#4CAF50"; 
-    if (total <= 5) return "#FFD54F"; 
-    return "#EF5350"; 
-  };
+  /* =======================
+     CORES / UTIL
+  ======================= */
+  const safeCorDoMedico = (id) =>
+    typeof corDoMedico === "function" ? corDoMedico(id) : "#8B6E4E";
 
-  const safeCorDoMedico = (id) => {
-    if (typeof corDoMedico === 'function') {
-      return corDoMedico(id);
-    }
-    return "#8B6E4E"; 
-  };
+  const dataSelecionadaISO = dataSelecionada.toISOString().split("T")[0];
 
+  /* =======================
+     RENDER
+  ======================= */
   return (
     <div className="semanalagenda-container">
+
+      {/* CABEÇALHO */}
       <div className="semanalagenda-cabecalho-wrapper">
         <div className="semanalagenda-grid-base semanalagenda-cabecalho">
-          <div className="semanalagenda-col-hora-topo"><span>HORA</span></div>
+          <div className="semanalagenda-col-hora-topo">HORA</div>
+          <div className="semanalagenda-col-vazia"></div>
 
-          <div className="semanalagenda-col-seta-inter">
-            <button className="semanalagenda-seta-inline" onClick={() => {
-              const d = new Date(dataSelecionada); d.setDate(d.getDate() - 7); aoSelecionarData(d);
-            }}>❮</button>
-          </div>
-
-          {diasSemana.map((dia) => {
+          {diasSemana.map(dia => {
             const iso = dia.toISOString().split("T")[0];
-            const totalNoDia = (consultas || []).filter(c => c.data_consulta === iso).length;
-            const corOcupacao = obterCorOcupacao(totalNoDia);
+            const isSelecionado = iso === dataSelecionadaISO;
 
             return (
-              <div key={iso} className="semanalagenda-col-dia">
-                <span className="semanalagenda-txt-dia">{dia.toLocaleDateString("pt-PT", { weekday: "long" })}</span>
-                <strong className="semanalagenda-num-dia">{dia.getDate()}</strong>
-
-                {corOcupacao && (
-                  <div style={{ width: '30px', height: '5px', backgroundColor: corOcupacao, borderRadius: '2px', margin: '4px auto 0' }} />
-                )}
+              <div
+                key={iso}
+                className={`semanalagenda-col-dia ${isSelecionado ? "selecionado" : ""}`}
+                onClick={() => aoSelecionarData(new Date(dia))}
+                style={{
+                  cursor: "pointer",
+                  backgroundColor: isSelecionado ? "#f0f0f0" : "transparent",
+                  borderRadius: "6px"
+                }}
+              >
+                <span className="semanalagenda-txt-dia">
+                  {dia.toLocaleDateString("pt-PT", { weekday: "long" })}
+                </span>
+                <strong className="semanalagenda-num-dia">
+                  {dia.getDate()}
+                </strong>
               </div>
             );
           })}
 
-          <div className="semanalagenda-col-seta-inter">
-            <button className="semanalagenda-seta-inline" onClick={() => {
-              const d = new Date(dataSelecionada); d.setDate(d.getDate() + 7); aoSelecionarData(d);
-            }}>❯</button>
-          </div>
+          <div className="semanalagenda-col-vazia"></div>
         </div>
       </div>
 
+      {/* CORPO (APENAS VISUAL) */}
       <div className="semanalagenda-corpo-scroll">
-        {horas.map((hora) => (
+        {horas.map(hora => (
           <div key={hora} className="semanalagenda-grid-base semanalagenda-linha">
             <div className="semanalagenda-celula-hora">{hora}</div>
             <div className="semanalagenda-celula-vazia"></div>
 
-            {diasSemana.map((dia) => {
+            {diasSemana.map(dia => {
               const iso = dia.toISOString().split("T")[0];
-              const bloqueio = mapaBloqueos[iso];
-              
-              const consultasNoHorario = (consultas || []).filter(c =>
-                c?.data_consulta === iso && c?.horario_inicio?.substring(0, 5) === hora
+
+              const consultasNoHorario = consultas.filter(
+                c =>
+                  c.data_consulta === iso &&
+                  c.horario_inicio?.substring(0, 5) === hora
               );
 
               return (
                 <div
                   key={`${iso}-${hora}`}
-                  className={`semanalagenda-celula-dia ${bloqueio ? "semanalagenda-bloqueada" : ""}`}
-                  onClick={() => {
-                    if (bloqueio) {
-                      setDiaBloqueadoSelecionado(bloqueio);
-                      setMostrarModalDesbloquear(true);
-                    } else {
-                      aoSelecionarData(dia);
-                    }
+                  className="semanalagenda-celula-dia"
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "2px",
+                    padding: "2px",
+                    cursor: "default" // ❌ não clicável
                   }}
-                  style={{ display: 'flex', flexDirection: 'column', gap: '2px', padding: '2px' }}
                 >
-                  {/* ✅ Mapeamos o array para mostrar todos os médicos presentes */}
-                  {consultasNoHorario.map((c, index) => (
-                    <div 
-                      key={c.id_consultas || index} 
-                      className="semanalagenda-bloco-consulta" 
-                      style={{ backgroundColor: safeCorDoMedico(c.id_medicos) }}
+                  {consultasNoHorario.map((c, idx) => (
+                    <div
+                      key={c.id_consultas || idx}
+                      className="semanalagenda-bloco-consulta"
+                      style={{
+                        backgroundColor: safeCorDoMedico(c.id_medicos)
+                      }}
                     >
                       <strong className="semanalagenda-paciente-nome">
                         {c.Medico?.nome_med || "Médico"}
@@ -327,6 +461,7 @@ function CalendarioSemanal({
                 </div>
               );
             })}
+
             <div className="semanalagenda-celula-vazia"></div>
           </div>
         ))}
@@ -334,6 +469,8 @@ function CalendarioSemanal({
     </div>
   );
 }
+
+
 
 /* COMPONENTE DE LEGENDA DE OCUPAÇÃO */
 function LegendaOcupacao() {
@@ -370,6 +507,7 @@ function ModalAgendarConsulta({ dataSelecionada, medicos, aoFechar, aoGuardar, a
   const [form, setForm] = useState({
     id_perfis: "",
     id_medicos: "",
+    id_tipo_marcacao: "",
     id_tipo_consultas: "",
     horario_inicio: "",
     horario_fim: "",
@@ -377,6 +515,7 @@ function ModalAgendarConsulta({ dataSelecionada, medicos, aoFechar, aoGuardar, a
     observacoes: "",
   });
 
+  const [tiposMarcacao, setTiposMarcacao] = useState([]);
   const [tiposConsulta, setTiposConsulta] = useState([]);
   const [horariosDisponiveis, setHorariosDisponiveis] = useState([]);
   const [horasFim, setHorasFim] = useState([]);
@@ -403,6 +542,14 @@ function ModalAgendarConsulta({ dataSelecionada, medicos, aoFechar, aoGuardar, a
   };
 
   useEffect(() => {
+    if (typeof listarTiposMarcacao === "function") {
+      listarTiposMarcacao()
+        .then((res) => {
+          const dados = Array.isArray(res) ? res : (res.tipos || res.data || []);
+          setTiposMarcacao(dados);
+        })
+        .catch(() => setTiposMarcacao([]));
+    }
     if (typeof listarTiposConsulta === "function") {
       listarTiposConsulta()
         .then((res) => {
@@ -417,16 +564,26 @@ function ModalAgendarConsulta({ dataSelecionada, medicos, aoFechar, aoGuardar, a
 
   useEffect(() => {
     if (!form.id_medicos) return;
+
+    const horarioBase = gerarSlots("09:30", "18:15", 15);
+
     listarHorariosPontuais(form.id_medicos)
       .then((horarios) => {
         if (!horarios || horarios.length === 0) {
-          setHorariosDisponiveis(gerarSlots("09:00", "18:15", 15));
+          setHorariosDisponiveis(horarioBase);
         } else {
-          const slots = horarios.flatMap(h => gerarSlots(h.horario_inicio, h.horario_fim, 15));
-          setHorariosDisponiveis([...new Set(slots)].sort());
+          const slotsPontuais = horarios.flatMap(h =>
+            gerarSlots(h.horario_inicio, h.horario_fim, 15)
+          );
+
+          const todosSlots = [
+            ...new Set([...horarioBase, ...slotsPontuais])
+          ].sort();
+
+          setHorariosDisponiveis(todosSlots);
         }
       })
-      .catch(() => setHorariosDisponiveis(gerarSlots("09:00", "18:15", 15)));
+      .catch(() => setHorariosDisponiveis(horarioBase));
   }, [form.id_medicos]);
 
   useEffect(() => {
@@ -450,44 +607,41 @@ function ModalAgendarConsulta({ dataSelecionada, medicos, aoFechar, aoGuardar, a
     setForm(prev => {
       const novoForm = { ...prev, [name]: value };
 
-      // Lógica de Duração Automática 
-      if (name === "id_tipo_consultas" || name === "horario_inicio") {
-        const tipoSelecionado = tiposConsulta.find(
-          t => String(t.id_tipo_consultas) === String(novoForm.id_tipo_consultas)
-        );
+      const tipoSelecionado = tiposConsulta.find(
+        t => String(t.id_tipo_consultas) === String(novoForm.id_tipo_consultas)
+      );
 
-        const duracao = tipoSelecionado?.duracao_estimada || 30;
+      // Só calcula se já houver tipo + hora início
+      if (tipoSelecionado && novoForm.horario_inicio) {
+        const duracao = Number(tipoSelecionado.duracao) || 30;
 
-        if (novoForm.horario_inicio) {
-          const HORA_FECHO = "19:00";
+        const [h, m] = novoForm.horario_inicio.split(":").map(Number);
 
-          const [h, m] = novoForm.horario_inicio.split(":").map(Number);
+        const dataAux = new Date();
+        dataAux.setHours(h, m, 0, 0);
+        dataAux.setMinutes(dataAux.getMinutes() + duracao);
 
-          // calcular hora fim automática
-          const dataAux = new Date();
-          dataAux.setHours(h, m + duracao);
+        let horaFimAuto = `${String(dataAux.getHours()).padStart(2, "0")}:${String(
+          dataAux.getMinutes()
+        ).padStart(2, "0")}`;
 
-          let horaFimAuto = `${String(dataAux.getHours()).padStart(2, "0")}:${String(
-            dataAux.getMinutes()
-          ).padStart(2, "0")}`;
+        const HORA_FECHO = "19:00";
 
-          // ⛔ se passar das 19:00, força 19:00
-          if (horaFimAuto > HORA_FECHO) {
-            horaFimAuto = HORA_FECHO;
-          }
-
-          // gerar opções de fim até às 19:00
-          const opcoesFim = gerarSlots(
-            novoForm.horario_inicio,
-            "19:15", // para incluir 19:00
-            15
-          ).filter(hora => hora <= HORA_FECHO);
-
-          setHorasFim(opcoesFim);
-
-          novoForm.horario_fim = horaFimAuto;
+        if (horaFimAuto > HORA_FECHO) {
+          horaFimAuto = HORA_FECHO;
         }
+
+        // opções de fim de 15 em 15 minutos
+        const opcoesFim = gerarSlots(
+          novoForm.horario_inicio,
+          "19:15",
+          15
+        ).filter(h => h <= HORA_FECHO);
+
+        setHorasFim(opcoesFim);
+        novoForm.horario_fim = horaFimAuto;
       }
+
       return novoForm;
     });
   };
@@ -518,332 +672,169 @@ function ModalAgendarConsulta({ dataSelecionada, medicos, aoFechar, aoGuardar, a
   };
 
   return (
-  <div className="modal-overlay" style={{ zIndex: 1000 }}>
-    <div className="modal modal-detalhes-consulta-grande">
-      <div className="modal-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <h3>Agendar Consulta</h3>
+    <div className="modal-overlay" style={{ zIndex: 1000 }}>
+      <div className="modal modal-detalhes-consulta-grande">
+        <div className="modal-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <h3>Agendar Consulta</h3>
 
-        {/* BOTÃO CRIAR PACIENTE */}
-        <button
-          type="button"
-          className="btn-criar-paciente"
-          onClick={aoAbrirCriarPaciente}
-          style={{
-            backgroundColor: '#b09677', color: 'white', border: 'none',
-            padding: '8px 15px', borderRadius: '8px', cursor: 'pointer',
-            display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 'bold'
-          }}
-        >
-          <span style={{ fontSize: '20px' }}>+</span> Criar Paciente
-        </button>
-      </div>
+          {/* BOTÃO CRIAR PACIENTE */}
+          <button
+            type="button"
+            className="btn-criar-paciente"
+            onClick={aoAbrirCriarPaciente}
+            style={{
+              backgroundColor: '#b09677', color: 'white', border: 'none',
+              padding: '8px 15px', borderRadius: '8px', cursor: 'pointer',
+              display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 'bold'
+            }}
+          >
+            <span style={{ fontSize: '20px' }}>+</span> Criar Paciente
+          </button>
+        </div>
 
-      <form onSubmit={handleSubmit} className="modal-conteudo">
-        {erro && <p style={{ color: "red", gridColumn: "1/-1", fontWeight: "bold", margin: "10px 0" }}>{erro}</p>}
+        <form onSubmit={handleSubmit} className="modal-conteudo">
+          {erro && <p style={{ color: "red", gridColumn: "1/-1", fontWeight: "bold", margin: "10px 0" }}>{erro}</p>}
 
-        {/* COLUNA ESQUERDA */}
-        <div className="coluna-esquerda">
-          <label>Paciente</label>
-          <div style={{ position: "relative" }}>
-            <input
-              type="text"
-              placeholder="Pesquisar ou escrever nome..."
-              value={queryPaciente}
-              onChange={(e) => {
-                setQueryPaciente(e.target.value);
-                setMostrarSugestoes(true);
-                setForm(prev => ({ ...prev, id_perfis: "" }));
-              }}
-              autoComplete="off"
-              required
-            />
-
-            {mostrarSugestoes && (
-              <ul className="lista-sugestoes-input" style={{
-                position: 'absolute', width: '100%', background: 'white',
-                border: '1px solid #ccc', zIndex: 2000, padding: 0, listStyle: 'none',
-                maxHeight: '180px', overflowY: 'auto', boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
-              }}>
-                {sugestoesPacientes.length > 0 ? (
-                  sugestoesPacientes.map(p => (
-                    <li key={p.id_perfis}
-                      style={{ padding: '10px', cursor: 'pointer', borderBottom: '1px solid #eee' }}
-                      onClick={() => {
-                        setForm(prev => ({ ...prev, id_perfis: p.id_perfis }));
-                        setQueryPaciente(p.nome);
-                        setMostrarSugestoes(false);
-                      }}>
-                      {p.nome}
-                    </li>
-                  ))
-                ) : (
-                  queryPaciente.length > 2 && (
-                    <li style={{ padding: '10px', cursor: 'pointer', color: '#888', fontStyle: 'italic' }}
+          {/* NOVA ORDEM DOS CAMPOS */}
+          <div className="coluna-unica">
+            {/* Paciente */}
+            <label>Paciente</label>
+            <div style={{ position: "relative" }}>
+              <input
+                type="text"
+                placeholder="Pesquisar ou escrever nome..."
+                value={queryPaciente}
+                onChange={(e) => {
+                  setQueryPaciente(e.target.value);
+                  setMostrarSugestoes(true);
+                  setForm(prev => ({ ...prev, id_perfis: "" }));
+                }}
+                autoComplete="off"
+                required
+              />
+              {mostrarSugestoes && (
+                <ul className="lista-sugestoes-input" style={{
+                  position: 'absolute', width: '100%', background: 'white',
+                  border: '1px solid #ccc', zIndex: 2000, padding: 0, listStyle: 'none',
+                  maxHeight: '180px', overflowY: 'auto', boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
+                }}>
+                  {sugestoesPacientes.length > 0 ? (
+                    sugestoesPacientes.map(p => (
+                      <li key={p.id_perfis}
+                        style={{ padding: '10px', cursor: 'pointer', borderBottom: '1px solid #eee' }}
+                        onClick={() => {
+                          setForm(prev => ({ ...prev, id_perfis: p.id_perfis }));
+                          setQueryPaciente(p.nome);
+                          setMostrarSugestoes(false);
+                        }}>
+                        {p.nome}
+                      </li>
+                    ))
+                  ) : (
+                    queryPaciente.length > 2 && (
+                      <li style={{ padding: '10px', cursor: 'pointer', color: '#888', fontStyle: 'italic' }}
                         onClick={() => {
                           setMostrarModalCriarPaciente(true);
                           setMostrarSugestoes(false);
                         }}>
-                      Não existe paciente criado com este nome. Clique em criar paciente para criar novo paciente.
-                    </li>
-                  )
-                )}
-              </ul>
-            )}
-          </div>
-
-          <label>Médico/a</label>
-          <select name="id_medicos" value={form.id_medicos} onChange={handleChange} required>
-            <option value="">Escolha um médico...</option>
-            {medicos?.map(m => (
-              <option key={m.id_medicos} value={m.id_medicos}>{m.nome_med}</option>
-            ))}
-          </select>
-
-          {/* DATA COM SELETOR DE GRELHA */}
-          <label>Data</label>
-          <div className="custom-datepicker-wrapper">
-            <DatePicker
-              selected={form.data_consulta ? new Date(form.data_consulta) : null}
-              onChange={(date) => {
-                if (date) {
-                  const ano = date.getFullYear();
-                  const mes = String(date.getMonth() + 1).padStart(2, '0');
-                  const dia = String(date.getDate()).padStart(2, '0');
-                  const dataFormatada = `${ano}-${mes}-${dia}`;
-                  handleChange({ target: { name: 'data_consulta', value: dataFormatada } });
-                }
-              }}
-              dateFormat="dd/MM/yyyy"
-              locale="pt"
-              placeholderText="Selecione a data"
-              autoComplete="off"
-              showMonthDropdown
-              showYearDropdown
-              dropdownMode="select" 
-              className="input-datepicker-estilizado"
-              required
-            />
-          </div>
-        </div>
-
-        {/* COLUNA DIREITA */}
-        <div className="coluna-direita">
-          <div style={{ display: "flex", gap: "10px" }}>
-            <div style={{ flex: 1 }}>
-              <label>Início</label>
-              <select name="horario_inicio" value={form.horario_inicio} onChange={handleChange} required>
-                <option value="">--:--</option>
-                {horariosDisponiveis.map(h => <option key={h} value={h}>{h}</option>)}
-              </select>
+                        Não existe paciente criado com este nome. Clique em criar paciente para criar novo paciente.
+                      </li>
+                    )
+                  )}
+                </ul>
+              )}
             </div>
-            <div style={{ flex: 1 }}>
-              <label>Fim</label>
-              <select name="horario_fim" value={form.horario_fim} onChange={handleChange} required>
-                <option value="">--:--</option>
-                {horasFim.map(h => <option key={h} value={h}>{h}</option>)}
-              </select>
-            </div>
-          </div>
 
-          <label>Tipo de Consulta</label>
-          <select name="id_tipo_consultas" value={form.id_tipo_consultas} onChange={handleChange} required>
-            <option value="">Escolha a especialidade...</option>
-            {tiposConsulta.map(t => (
-              <option key={t.id_tipo_consultas} value={t.id_tipo_consultas}>
-                {t.designacao} ({t.duracao_estimada || 30} min)
-              </option>
-            ))}
-          </select>
+            {/* Médico */}
+            <label>Médico/a</label>
+            <select name="id_medicos" value={form.id_medicos} onChange={handleChange} required>
+              <option value="">Escolha um médico...</option>
+              {medicos?.map(m => (
+                <option key={m.id_medicos} value={m.id_medicos}>{m.nome_med}</option>
+              ))}
+            </select>
 
-          <label>Observações</label>
-          <textarea
-            name="observacoes"
-            placeholder="Escreva aqui algo..."
-            value={form.observacoes}
-            onChange={handleChange}
-            rows="3"
-            style={{ width: '100%', borderRadius: '8px', border: '1px solid #ccc', padding: '8px' }}
-          />
-        </div>
-
-        {/* AÇÕES DO MODAL */}
-        <div className="modal-acoes" style={{ gridColumn: "1/-1", display: "flex", justifyContent: "flex-end", gap: "10px", marginTop: "20px" }}>
-          <button type="button" className="btn-cancelar" onClick={aoFechar}>Cancelar</button>
-          <button type="submit" className="btn-guardar" disabled={carregando} style={{ backgroundColor: '#b09677', color: 'white', fontWeight: 'bold' }}>
-            {carregando ? "A processar..." : "Guardar"}
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-);
-}
-
-function ModalHorarioPontual({ aoFechar }) {
-  const [form, setForm] = useState({
-
-    data: "",
-    hora_inicio: "",
-    hora_fim: "",
-    duracao: 30,
-    notas: "",
-  });
-
-  const [horasInicio, setHorasInicio] = useState([]);
-  const [horasFim, setHorasFim] = useState([]);
-  const [medicos, setMedicos] = useState([]);
-
-  const HORA_FECHO = "19:00";
-
-  const gerarSlots = (inicio, fim, intervalo = 15) => {
-    if (!inicio || !fim) return [];
-    const slots = [];
-    let [h, m] = inicio.split(":").map(Number);
-    const [hf, mf] = fim.split(":").map(Number);
-
-    while (h < hf || (h === hf && m < mf)) {
-      slots.push(`${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`);
-      m += intervalo;
-      if (m >= 60) {
-        h++;
-        m = 0;
-      }
-    }
-    return slots;
-  };
-
-  useEffect(() => {
-    const slotsInicio = gerarSlots("09:00", "18:15", 15);
-    setHorasInicio(slotsInicio);
-  }, []);
-
-  useEffect(() => {
-    listarMedicos()
-      .then(setMedicos)
-      .catch(() => setMedicos([]));
-  }, []);
-
-  useEffect(() => {
-    if (!form.hora_inicio || !form.duracao) return;
-
-    const [h, m] = form.hora_inicio.split(":").map(Number);
-
-    const dataAux = new Date();
-    dataAux.setHours(h, m + Number(form.duracao));
-
-    let horaFimAuto = `${String(dataAux.getHours()).padStart(2, "0")}:${String(
-      dataAux.getMinutes()
-    ).padStart(2, "0")}`;
-
-    // ⛔ nunca passar das 19:00
-    if (horaFimAuto > HORA_FECHO) {
-      horaFimAuto = HORA_FECHO;
-    }
-
-    const opcoesFim = gerarSlots(
-      form.hora_inicio,
-      "19:15",
-      15
-    ).filter(h => h <= HORA_FECHO);
-
-    setHorasFim(opcoesFim);
-    setForm(prev => ({ ...prev, hora_fim: horaFimAuto }));
-  }, [form.hora_inicio, form.duracao]);
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setForm(prev => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    try {
-      await criarHorarioPontual({
-        data: form.data,
-        horario_inicio: form.hora_inicio + ":00",
-        horario_fim: form.hora_fim + ":00",
-        notas: form.notas || null,
-      });
-
-      alert("Horário pontual criado com sucesso!");
-      aoFechar();
-    } catch (err) {
-      console.error("Erro ao criar horário pontual:", err);
-      alert(
-        err?.response?.data?.message ||
-        "Erro ao criar horário pontual."
-      );
-    }
-  };
-
-
-
-  return (
-    <div className="modal-overlay">
-      <div className="modal modal-horario-pontual">
-        <h3>Abrir Horário Pontual</h3>
-
-        <p className="subtexto-modal">
-          Esta opção abre um período extra de atendimento apenas neste dia.
-        </p>
-
-        <form onSubmit={handleSubmit}>
-
-          <div className='container-modal'>
+            {/* Data */}
             <label>Data</label>
-            <input
-              type="date"
-              name="data"
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div className='container-modal'>
-            <label>Horário</label>
-            <div style={{ display: "flex", gap: "10px" }}>
-              <select
-                name="hora_inicio"
-                value={form.hora_inicio}
-                onChange={handleChange}
+            <div className="custom-datepicker-wrapper">
+              <DatePicker
+                selected={form.data_consulta ? new Date(form.data_consulta) : null}
+                onChange={(date) => {
+                  if (date) {
+                    const ano = date.getFullYear();
+                    const mes = String(date.getMonth() + 1).padStart(2, '0');
+                    const dia = String(date.getDate()).padStart(2, '0');
+                    const dataFormatada = `${ano}-${mes}-${dia}`;
+                    handleChange({ target: { name: 'data_consulta', value: dataFormatada } });
+                  }
+                }}
+                dateFormat="dd/MM/yyyy"
+                locale="pt"
+                placeholderText="Selecione a data"
+                autoComplete="off"
+                showMonthDropdown
+                showYearDropdown
+                dropdownMode="select"
+                className="input-datepicker-estilizado"
                 required
-              >
-                <option value="">--:--</option>
-                {horasInicio.map(h => (
-                  <option key={h} value={h}>{h}</option>
-                ))}
-              </select>
-
-              <select
-                name="hora_fim"
-                value={form.hora_fim}
-                onChange={handleChange}
-                required
-              >
-                <option value="">--:--</option>
-                {horasFim.map(h => (
-                  <option key={h} value={h}>{h}</option>
-                ))}
-              </select>
+              />
             </div>
-          </div>
 
-          <div className='container-modal'>
-            <label>Notas</label>
+            {/* Tipo de Consulta */}
+            <label>Tipo de Consulta</label>
+            <select name="id_tipo_consultas" value={form.id_tipo_consultas} onChange={handleChange} required>
+              <option value="">Escolha a especialidade...</option>
+              {tiposConsulta.map(t => (
+                <option key={t.id_tipo_consultas} value={t.id_tipo_consultas}>
+                  {t.designacao} ({t.duracao} min)
+                </option>
+              ))}
+            </select>
+
+            {/* Início e Fim */}
+            <div style={{ display: "flex", gap: "10px" }}>
+              <div style={{ flex: 1 }}>
+                <label>Início</label>
+                <select name="horario_inicio" value={form.horario_inicio} onChange={handleChange} required>
+                  <option value="">--:--</option>
+                  {horariosDisponiveis.map(h => <option key={h} value={h}>{h}</option>)}
+                </select>
+              </div>
+              <div style={{ flex: 1 }}>
+                <label>Fim</label>
+                <select name="horario_fim" value={form.horario_fim} onChange={handleChange} required>
+                  <option value="">--:--</option>
+                  {horasFim.map(h => <option key={h} value={h}>{h}</option>)}
+                </select>
+              </div>
+            </div>
+
+            {/* Tipo de Marcação */}
+            <label>Tipo de Marcação</label>
+            <select name="id_tipo_marcacao" value={form.id_tipo_marcacao} onChange={handleChange} required>
+              <option value="">Escolha o tipo de marcação...</option>
+              {tiposMarcacao?.map(t => (
+                <option key={t.id_tipo_marcacao} value={t.id_tipo_marcacao}>{t.designacao}</option>
+              ))}
+            </select>
+
+            {/* Observações */}
+            <label>Observações</label>
             <textarea
-              name="notas"
-              placeholder="Escreve algo aqui..."
+              name="observacoes"
+              placeholder="Escreva aqui algo..."
+              value={form.observacoes}
               onChange={handleChange}
+              rows="3"
+              style={{ width: '100%', borderRadius: '8px', border: '1px solid #ccc', padding: '8px' }}
             />
           </div>
 
-          <div className="modal-acoes">
-            <button type="button" className="btn-cancelar" onClick={aoFechar}>
-              Cancelar
-            </button>
-            <button type="submit" className="btn-guardar">
-              Confirmar
+          {/* AÇÕES DO MODAL */}
+          <div className="modal-acoes" style={{ gridColumn: "1/-1", display: "flex", justifyContent: "flex-end", gap: "10px", marginTop: "20px" }}>
+            <button type="button" className="btn-cancelar" onClick={aoFechar}>Cancelar</button>
+            <button type="submit" className="btn-guardar" disabled={carregando} style={{ backgroundColor: '#b09677', color: 'white', fontWeight: 'bold' }}>
+              {carregando ? "A processar..." : "Guardar"}
             </button>
           </div>
         </form>
@@ -852,14 +843,13 @@ function ModalHorarioPontual({ aoFechar }) {
   );
 }
 
-
 function ModalDetalhesConsulta({ consulta, aoFechar, aoAtualizar }) {
   const [editando, setEditando] = useState(false);
   const [form, setForm] = useState({ ...consulta });
   useEffect(() => {
     if (consulta) {
       setForm({ ...consulta });
-      setEditando(false); 
+      setEditando(false);
     }
   }, [consulta]);
 
@@ -900,7 +890,7 @@ function ModalDetalhesConsulta({ consulta, aoFechar, aoAtualizar }) {
 
                       alert("Consulta cancelada com sucesso");
 
-                      aoFechar(); 
+                      aoFechar();
                     } catch (err) {
                       console.error("Erro ao cancelar consulta:", err);
                       alert(
@@ -1155,6 +1145,36 @@ export default function AgendaMedico() {
   const [mostrarModalCriarPaciente, setMostrarModalCriarPaciente] = useState(false);
   const [mostrarModalDesbloquear, setMostrarModalDesbloquear] = useState(false);
   const [diaBloqueadoSelecionado, setDiaBloqueadoSelecionado] = useState(null);
+  // 🔹 CONSULTAS DA SEMANA (CALENDÁRIO SEMANAL)
+  const [consultasSemana, setConsultasSemana] = useState([]);
+  useEffect(() => {
+    async function carregarConsultasSemana() {
+      try {
+        const inicioSemana = new Date(dataSelecionada);
+        const diaSemana = inicioSemana.getDay();
+        const diff = diaSemana === 0 ? -6 : 1 - diaSemana;
+        inicioSemana.setDate(inicioSemana.getDate() + diff);
+
+        const fimSemana = new Date(inicioSemana);
+        fimSemana.setDate(inicioSemana.getDate() + 4);
+
+        const res = await obterConsultasPorPeriodo({
+          data_inicio: inicioSemana.toISOString().split("T")[0],
+          data_fim: fimSemana.toISOString().split("T")[0],
+          ...(medicoSelecionado !== "todos" && { id_medicos: medicoSelecionado })
+        });
+
+        setConsultasSemana(res || []);
+      } catch (err) {
+        console.error("Erro ao carregar consultas da semana", err);
+        setConsultasSemana([]);
+      }
+    }
+
+    if (vista === "semanal") {
+      carregarConsultasSemana();
+    }
+  }, [dataSelecionada, medicoSelecionado, vista]);
 
   const [mostrarModalAgendar, setMostrarModalAgendar] = useState(false);
   const [mostrarModalBloquear, setMostrarModalBloquear] = useState(false);
@@ -1243,7 +1263,7 @@ export default function AgendaMedico() {
     carregarConsultasDoDia();
   }, [dataSelecionada, medicoSelecionado]);
 
-  
+
   const [mostrarSeletorMes, setMostrarSeletorMes] = useState(false);
   const [anoTemp, setAnoTemp] = useState(dataSelecionada.getFullYear());
 
@@ -1282,228 +1302,228 @@ export default function AgendaMedico() {
             />
           </div>
 
-        <div className="agenda-acoes">
-          <div className="toggle-vista">
-            <button
-              className={vista === "semanal" ? "ativo" : ""}
-              onClick={() => setVista("semanal")}
+          <div className="agenda-acoes">
+            <div className="toggle-vista">
+              <button
+                className={vista === "semanal" ? "ativo" : ""}
+                onClick={() => setVista("semanal")}
+              >
+                semanal
+              </button>
+              <button
+                className={vista === "mensal" ? "ativo" : ""}
+                onClick={() => setVista("mensal")}
+              >
+                mensal
+              </button>
+            </div>
+
+            <select
+              className="filtro-medicos-dropdown"
+              value={medicoSelecionado}
+              onChange={(e) => setMedicoSelecionado(e.target.value)}
             >
-              semanal
-            </button>
+              <option value="todos">Todos os Médicos</option>
+              {medicos.map((m) => (
+                <option key={m.id_medicos} value={m.id_medicos}>
+                  {m.nome_med}
+                </option>
+              ))}
+            </select>
+
             <button
-              className={vista === "mensal" ? "ativo" : ""}
-              onClick={() => setVista("mensal")}
+              className="btn-agendar"
+              onClick={() => setMostrarModalAgendar(true)}
             >
-              mensal
+              + Agendar Consulta
             </button>
           </div>
+        </div>
 
-          <select
-            className="filtro-medicos-dropdown"
-            value={medicoSelecionado}
-            onChange={(e) => setMedicoSelecionado(e.target.value)}
-          >
-            <option value="todos">Todos os Médicos</option>
-            {medicos.map((m) => (
-              <option key={m.id_medicos} value={m.id_medicos}>
-                {m.nome_med}
-              </option>
+        <div className="agenda-layout">
+          <div className="agenda-calendario">
+            {vista === "mensal" && (
+              <CalendarioMensal
+                dataSelecionada={dataSelecionada}
+                agendaMensal={agendaMensal}
+                consultasPorDiaMapa={consultasPorDiaMapa}
+                aoSelecionarData={setDataSelecionada}
+                diasBloqueados={diasBloqueados}
+                setDiaBloqueadoSelecionado={setDiaBloqueadoSelecionado}
+                setMostrarModalDesbloquear={setMostrarModalDesbloquear}
+                corDoMedico={corDoMedico}
+              />
+            )}
+
+            {vista === "semanal" && (
+              <CalendarioSemanal
+                dataSelecionada={dataSelecionada}
+                consultas={consultas}
+                diasBloqueados={diasBloqueados}
+                aoSelecionarData={setDataSelecionada}
+                setDiaBloqueadoSelecionado={setDiaBloqueadoSelecionado}
+                setMostrarModalDesbloquear={setMostrarModalDesbloquear}
+                corDoMedico={corDoMedico}
+              />
+            )}
+
+            {/* LEGENDA DE OCUPAÇÃO */}
+            <LegendaOcupacao />
+          </div>
+
+          <aside className="painel-consultas">
+            <h3>Consultas</h3>
+            <span className="data-consultas">
+              {dataSelecionada.toLocaleDateString("pt-PT")}
+            </span>
+
+            {/* Placeholder para manter o layout alinhado quando os botões não existem */}
+            <div className="painel-consultas-placeholder"></div>
+
+            {consultas.length === 0 && (
+              <p className="sem-consultas">
+                Sem consultas para visualizar
+              </p>
+            )}
+
+            {consultas.map((c) => (
+              <div key={c.id_consultas} className="consulta-card">
+                <div className="hora">
+                  <strong>Hora: {c.horario_inicio}</strong>
+                </div>
+
+                <div className="nome-paciente">
+                  Paciente: <b>{c.Perfi?.nome ?? "—"}</b>
+                </div>
+
+                <div className="nome-medico">
+                  Médico: <b>{c.Medico?.nome_med ?? "—"}</b>
+                </div>
+
+                <div className="tipo-consulta">
+                  Tipo de Consulta: <b>{c.TipoConsulta?.designacao ?? "—"}</b>
+                </div>
+
+                <button
+                  className="btn-ver-mais"
+                  onClick={() => {
+                    setConsultaSelecionada(c);
+                    setMostrarModalDetalhes(true);
+                  }}
+                >
+                  Ver mais
+                </button>
+
+                <span className={`estado ${c.estado}`}>
+                  {c.estado}
+                </span>
+              </div>
             ))}
-          </select>
-
-          <button
-            className="btn-agendar"
-            onClick={() => setMostrarModalAgendar(true)}
-          >
-            + Agendar Consulta
-          </button>
-        </div>
-      </div>
-
-      <div className="agenda-layout">
-        <div className="agenda-calendario">
-          {vista === "mensal" && (
-            <CalendarioMensal
-              dataSelecionada={dataSelecionada}
-              agendaMensal={agendaMensal}
-              consultasPorDiaMapa={consultasPorDiaMapa}
-              aoSelecionarData={setDataSelecionada}
-              diasBloqueados={diasBloqueados}
-              setDiaBloqueadoSelecionado={setDiaBloqueadoSelecionado}
-              setMostrarModalDesbloquear={setMostrarModalDesbloquear}
-              corDoMedico={corDoMedico} 
-            />
-          )}
-
-          {vista === "semanal" && (
-            <CalendarioSemanal
-              dataSelecionada={dataSelecionada}
-              consultas={consultas}
-              diasBloqueados={diasBloqueados}
-              aoSelecionarData={setDataSelecionada}
-              setDiaBloqueadoSelecionado={setDiaBloqueadoSelecionado}
-              setMostrarModalDesbloquear={setMostrarModalDesbloquear}
-              corDoMedico={corDoMedico} 
-            />
-          )}
-
-          {/* LEGENDA DE OCUPAÇÃO */}
-          <LegendaOcupacao />
+          </aside>
         </div>
 
-        <aside className="painel-consultas">
-          <h3>Consultas</h3>
-          <span className="data-consultas">
-            {dataSelecionada.toLocaleDateString("pt-PT")}
-          </span>
+        {/* MODAIS (DENTRO DO RETURN PRINCIPAL) */}
 
-          {/* Placeholder para manter o layout alinhado quando os botões não existem */}
-          <div className="painel-consultas-placeholder"></div>
-
-          {consultas.length === 0 && (
-            <p className="sem-consultas">
-              Sem consultas para visualizar
-            </p>
-          )}
-
-          {consultas.map((c) => (
-            <div key={c.id_consultas} className="consulta-card">
-              <div className="hora">
-                <strong>Hora: {c.horario_inicio}</strong>
-              </div>
-
-              <div className="nome-paciente">
-                Paciente: <b>{c.Perfi?.nome ?? "—"}</b>
-              </div>
-
-              <div className="nome-medico">
-                Médico: <b>{c.Medico?.nome_med ?? "—"}</b>
-              </div>
-
-              <div className="tipo-consulta">
-                Tipo de Consulta: <b>{c.TipoConsulta?.designacao ?? "—"}</b>
-              </div>
-
-              <button
-                className="btn-ver-mais"
-                onClick={() => {
-                  setConsultaSelecionada(c);
-                  setMostrarModalDetalhes(true);
-                }}
-              >
-                Ver mais
-              </button>
-
-              <span className={`estado ${c.estado}`}>
-                {c.estado}
-              </span>
-            </div>
-          ))}
-        </aside>
-      </div>
-
-      {/* MODAIS (DENTRO DO RETURN PRINCIPAL) */}
-
-      {/* MODAL AGENDAR CONSULTA */}
-      {mostrarModalAgendar && (
-        <ModalAgendarConsulta
-          dataSelecionada={dataSelecionada}
-          medicos={medicos}
-          aoFechar={() => setMostrarModalAgendar(false)}
-          aoAbrirCriarPaciente={() => {
-            console.log("DEBUG → cliquei em Criar Paciente");
-            setMostrarModalAgendar(false);
-            setMostrarModalCriarPaciente(true);
-          }}
-          aoGuardar={async (payload) => {
-            try {
-              const formatarHora = (hora) => {
-                if (!hora) return null;
-                return hora.length === 5 ? `${hora}:00` : hora;
-              };
-
-              await criarConsulta({
-                id_perfis: payload.id_perfis || null,
-                id_medicos: payload.id_medicos,
-                id_tipo_marcacao: 1,
-                id_tipo_consultas: payload.id_tipo_consultas,
-                data_consulta: payload.data_consulta,
-                horario_inicio: formatarHora(payload.horario_inicio),
-                horario_fim: formatarHora(payload.horario_fim),
-                observacoes: payload.observacoes,
-              });
-
+        {/* MODAL AGENDAR CONSULTA */}
+        {mostrarModalAgendar && (
+          <ModalAgendarConsulta
+            dataSelecionada={dataSelecionada}
+            medicos={medicos}
+            aoFechar={() => setMostrarModalAgendar(false)}
+            aoAbrirCriarPaciente={() => {
+              console.log("DEBUG → cliquei em Criar Paciente");
               setMostrarModalAgendar(false);
-              const dataFormatada = dataSelecionada.toISOString().split("T")[0];
-              const novasConsultas = await obterConsultasPorDia({ data: dataFormatada });
-              setConsultas(novasConsultas);
-            } catch (error) {
-              console.error("Erro ao criar consulta:", error);
-              throw error;
-            }
-          }}
-        />
-      )}
+              setMostrarModalCriarPaciente(true);
+            }}
+            aoGuardar={async (payload) => {
+              try {
+                const formatarHora = (hora) => {
+                  if (!hora) return null;
+                  return hora.length === 5 ? `${hora}:00` : hora;
+                };
 
-      {/* MODAL CRIAR PACIENTE */}
-      {mostrarModalCriarPaciente && (
-        <ModalCriarPaciente
-          aoFechar={() => setMostrarModalCriarPaciente(false)}
-          aoGuardar={async (dados) => {
-            try {
-              await pacientesService.criar(dados);
-              setMostrarModalCriarPaciente(false);
-              alert("Paciente criado com sucesso!");
-            } catch (err) {
-              console.error("Erro ao criar paciente:", err);
-              alert(err?.response?.data?.message || "Erro ao criar paciente.");
-            }
-          }}
-        />
-      )}
+                await criarConsulta({
+                  id_perfis: payload.id_perfis || null,
+                  id_medicos: payload.id_medicos,
+                  id_tipo_marcacao: 1,
+                  id_tipo_consultas: payload.id_tipo_consultas,
+                  data_consulta: payload.data_consulta,
+                  horario_inicio: formatarHora(payload.horario_inicio),
+                  horario_fim: formatarHora(payload.horario_fim),
+                  observacoes: payload.observacoes,
+                });
 
-      {/* MODAL DETALHES CONSULTA */}
-      {mostrarModalDetalhes && consultaSelecionada && (
-        <ModalDetalhesConsulta
-          consulta={consultaSelecionada}
-          medicos={medicos}
-          aoFechar={() => {
-            setMostrarModalDetalhes(false);
-            setConsultaSelecionada(null);
-          }}
-          aoAtualizar={async (dadosDoModal) => {
-            try {
-              const payload = {
-                id_perfis: consultaSelecionada.id_perfis,
-                id_medicos: consultaSelecionada.id_medicos,
-                id_tipo_consultas: consultaSelecionada.id_tipo_consultas,
-                id_tipo_marcacao: consultaSelecionada.id_tipo_marcacao || 1,
-                data_consulta: dadosDoModal.data_consulta,
-                observacoes: dadosDoModal.observacoes,
-                horario_inicio: dadosDoModal.horario_inicio?.substring(0, 5) + ":00",
-                horario_fim: dadosDoModal.horario_fim?.substring(0, 5) + ":00",
-              };
+                setMostrarModalAgendar(false);
+                const dataFormatada = dataSelecionada.toISOString().split("T")[0];
+                const novasConsultas = await obterConsultasPorDia({ data: dataFormatada });
+                setConsultas(novasConsultas);
+              } catch (error) {
+                console.error("Erro ao criar consulta:", error);
+                throw error;
+              }
+            }}
+          />
+        )}
 
-              await atualizarConsulta(consultaSelecionada.id_consultas, payload);
+        {/* MODAL CRIAR PACIENTE */}
+        {mostrarModalCriarPaciente && (
+          <ModalCriarPaciente
+            aoFechar={() => setMostrarModalCriarPaciente(false)}
+            aoGuardar={async (dados) => {
+              try {
+                await pacientesService.criar(dados);
+                setMostrarModalCriarPaciente(false);
+                alert("Paciente criado com sucesso!");
+              } catch (err) {
+                console.error("Erro ao criar paciente:", err);
+                alert(err?.response?.data?.message || "Erro ao criar paciente.");
+              }
+            }}
+          />
+        )}
+
+        {/* MODAL DETALHES CONSULTA */}
+        {mostrarModalDetalhes && consultaSelecionada && (
+          <ModalDetalhesConsulta
+            consulta={consultaSelecionada}
+            medicos={medicos}
+            aoFechar={() => {
               setMostrarModalDetalhes(false);
               setConsultaSelecionada(null);
-              const dataStr = dataSelecionada.toISOString().split("T")[0];
-              const res = await obterConsultasPorDia({ data: dataStr });
-              setConsultas(res);
-              alert("Alterações guardadas com sucesso!");
-            } catch (err) {
-              console.error("ERRO:", err.response?.data || err);
-              alert("Erro ao guardar: " + (err.response?.data?.message || "Erro desconhecido"));
-            }
-          }}
-        />
-      )}
+            }}
+            aoAtualizar={async (dadosDoModal) => {
+              try {
+                const payload = {
+                  id_perfis: consultaSelecionada.id_perfis,
+                  id_medicos: consultaSelecionada.id_medicos,
+                  id_tipo_consultas: consultaSelecionada.id_tipo_consultas,
+                  id_tipo_marcacao: consultaSelecionada.id_tipo_marcacao || 1,
+                  data_consulta: dadosDoModal.data_consulta,
+                  observacoes: dadosDoModal.observacoes,
+                  horario_inicio: dadosDoModal.horario_inicio?.substring(0, 5) + ":00",
+                  horario_fim: dadosDoModal.horario_fim?.substring(0, 5) + ":00",
+                };
+
+                await atualizarConsulta(consultaSelecionada.id_consultas, payload);
+                setMostrarModalDetalhes(false);
+                setConsultaSelecionada(null);
+                const dataStr = dataSelecionada.toISOString().split("T")[0];
+                const res = await obterConsultasPorDia({ data: dataStr });
+                setConsultas(res);
+                alert("Alterações guardadas com sucesso!");
+              } catch (err) {
+                console.error("ERRO:", err.response?.data || err);
+                alert("Erro ao guardar: " + (err.response?.data?.message || "Erro desconhecido"));
+              }
+            }}
+          />
+        )}
+      </div>
     </div>
-  </div>
-);
+  );
 
-    
 
-    
-    
+
+
+
 }
