@@ -1,4 +1,66 @@
+// Seletor de mês/ano igual ao do paciente
+function SeletorMesAno({ ano, mes, onMesSelecionado, onAnoChange, aberto, aoFechar }) {
+  const meses = [
+    "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+    "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
+  ];
+  if (!aberto) return null;
+  return (
+    <div className="seletor-mes-container" onClick={aoFechar}>
+      <div className="menu-mes-ano" onClick={e => e.stopPropagation()}>
+        <div className="menu-header">
+          <button className="btn-ano" onClick={() => ano > 2026 && onAnoChange(ano - 1)} disabled={ano <= 2026}>
+            ◀
+          </button>
+          <span className="ano-atual">{ano}</span>
+          <button className="btn-ano" onClick={() => onAnoChange(ano + 1)}>
+            ▶
+          </button>
+        </div>
+        <div className="meses-grid">
+          {meses.map((nome, idx) => (
+            <button
+              key={nome}
+              className={`mes-item${idx === mes ? " selecionado" : ""}`}
+              onClick={() => { onMesSelecionado(idx); aoFechar(); }}
+            >
+              {nome}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+  return (
+    <div className="seletor-mes-container">
+      <div className="menu-mes-ano">
+        <div className="menu-header">
+          <button className="btn-ano" onClick={() => onAnoChange(ano - 1)}>
+            ◀
+          </button>
+          <span className="ano-atual">{ano}</span>
+          <button className="btn-ano" onClick={() => onAnoChange(ano + 1)}>
+            ▶
+          </button>
+        </div>
+        <div className="meses-grid">
+          {meses.map((nome, idx) => (
+            <button
+              key={nome}
+              className={`mes-item${idx === mes ? " selecionado" : ""}`}
+              onClick={() => onMesSelecionado(idx)}
+            >
+              {nome}
+            </button>
+          ))}
+        </div>
+        <div className="fundo-menu-mes" onClick={aoFechar}></div>
+      </div>
+    </div>
+  );
+}
 import React, { useState, useEffect } from 'react';
+import { FaChevronDown } from 'react-icons/fa';
 import "../../../styles/agendaMedico.css";
 import { obterMatrizCalendario } from "../../../utils/CalendarioUtils";
 import { CORES_MEDICOS, corDoMedico } from "../../../utils/coresMedicos";
@@ -1182,39 +1244,43 @@ export default function AgendaMedico() {
   }, [dataSelecionada, medicoSelecionado]);
 
   
-return (
-  <div className="agenda-page">
-    <div className="agenda-wrapper">
-      <div className="agenda-header">
-        <div className="agenda-titulo">
-          <h1>Agenda</h1>
+  const [mostrarSeletorMes, setMostrarSeletorMes] = useState(false);
+  const [anoTemp, setAnoTemp] = useState(dataSelecionada.getFullYear());
 
-          <button
-            className="agenda-mes"
-            onClick={() =>
-              document.getElementById("picker-mes").showPicker()
-            }
-          >
-            {dataSelecionada.toLocaleDateString("pt-PT", {
-              month: "long",
-              year: "numeric",
-            })}
-            <span className="seta-mes">⌄</span>
-          </button>
+  return (
+    <div className="agenda-page">
+      <div className="agenda-wrapper">
+        <div className="agenda-header">
+          <div className="agenda-titulo">
+            <h1>Agenda</h1>
 
-          <input
-            id="picker-mes"
-            type="month"
-            style={{ display: "none" }}
-            value={`${dataSelecionada.getFullYear()}-${String(
-              dataSelecionada.getMonth() + 1
-            ).padStart(2, "0")}`}
-            onChange={(e) => {
-              const [ano, mes] = e.target.value.split("-");
-              setDataSelecionada(new Date(ano, mes - 1, 1));
-            }}
-          />
-        </div>
+            <button
+              className="agenda-mes"
+              onClick={e => {
+                e.stopPropagation();
+                setAnoTemp(dataSelecionada.getFullYear());
+                setMostrarSeletorMes(!mostrarSeletorMes);
+              }}
+            >
+              {dataSelecionada.toLocaleDateString("pt-PT", {
+                month: "long",
+                year: "numeric",
+              })}
+              <FaChevronDown className="seta-mes" />
+            </button>
+
+            <SeletorMesAno
+              ano={anoTemp}
+              mes={dataSelecionada.getFullYear() === anoTemp ? dataSelecionada.getMonth() : null}
+              onMesSelecionado={idx => {
+                setDataSelecionada(new Date(anoTemp, idx, 1));
+                setMostrarSeletorMes(false);
+              }}
+              onAnoChange={novoAno => setAnoTemp(novoAno)}
+              aberto={mostrarSeletorMes}
+              aoFechar={() => setMostrarSeletorMes(false)}
+            />
+          </div>
 
         <div className="agenda-acoes">
           <div className="toggle-vista">
@@ -1392,20 +1458,6 @@ return (
               console.error("Erro ao criar paciente:", err);
               alert(err?.response?.data?.message || "Erro ao criar paciente.");
             }
-          }}
-        />
-      )}
-
-      {/* MODAL BLOQUEAR */}
-      {mostrarModalBloquear && (
-        <ModalBloquearDia
-          dataSelecionada={dataSelecionada}
-          aoFechar={() => setMostrarModalBloquear(false)}
-          aoGuardar={async (payload) => {
-            await bloquearDia(payload);
-            setMostrarModalBloquear(false);
-            const diasAtualizados = await listarDiasBloqueados();
-            setDiasBloqueados(diasAtualizados);
           }}
         />
       )}
