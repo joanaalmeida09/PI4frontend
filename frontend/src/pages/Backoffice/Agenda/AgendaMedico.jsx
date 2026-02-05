@@ -33,34 +33,22 @@ import { listarSubsistemasSaude } from "../../../services/subsistemaService";
 import { atualizarConsulta } from "../../../services/consultasService";
 
 
-
-/* CALENDÁRIO MENSAL – CORRIGIDO E INDEPENDENTE */
+/* CALENDÁRIO Mensal  */
 
 function CalendarioMensal({
   dataSelecionada,
-  agendaMensal = [], // Valor padrão para evitar erros de array
+  agendaMensal = [], 
   aoSelecionarData,
   diasBloqueados = [],
   setDiaBloqueadoSelecionado,
   setMostrarModalDesbloquear,
-  corDoMedico // Certifica-te que passas esta prop no componente pai
+  corDoMedico 
 }) {
   const ano = dataSelecionada.getFullYear();
   const mes = dataSelecionada.getMonth();
 
-  // Função interna para gerar a matriz (evita erro de função não definida)
-  const gerarMatriz = (y, m) => {
-    const primeiroDia = new Date(y, m, 1);
-    const ultimoDia = new Date(y, m + 1, 0);
-    let shift = primeiroDia.getDay() - 1;
-    if (shift === -1) shift = 6;
-    const dias = [];
-    for (let i = 0; i < shift; i++) dias.push(null);
-    for (let d = 1; d <= ultimoDia.getDate(); d++) dias.push(new Date(y, m, d));
-    return dias;
-  };
-
-  const matriz = gerarMatriz(ano, mes);
+  // Usar utilitário para matriz correta (dias do mês anterior e seguinte)
+  const matriz = obterMatrizCalendario(ano, mes);
   const hojeISO = new Date().toISOString().split("T")[0];
 
   // Mapas de dados
@@ -83,7 +71,7 @@ function CalendarioMensal({
     if (typeof corDoMedico === 'function') {
       return corDoMedico(id);
     }
-    return "#8B6E4E"; // Cor padrão caso a função falhe
+    return "#8B6E4E"; 
   };
 
   return (
@@ -96,8 +84,7 @@ function CalendarioMensal({
 
       <div className="calendario-grelha">
         {matriz.map((data, idx) => {
-          if (!data) return <div key={idx} className="dia vazio" />;
-
+          const isOutroMes = data.outroMes || data.getMonth() !== mes;
           const iso = data.toISOString().split("T")[0];
           const bloqueio = mapaBloqueos[iso];
           const diaAgenda = mapaDias[iso];
@@ -108,8 +95,9 @@ function CalendarioMensal({
           return (
             <div
               key={idx}
-              className={`dia ${data.getMonth() !== mes ? "outro-mes" : ""} ${bloqueio ? "bloqueado" : ""} ${iso === hojeISO ? "hoje" : ""} ${iso === dataSelecionada.toISOString().split("T")[0] ? "selecionado" : ""}`}
+              className={`dia${isOutroMes ? " outro-mes" : ""}${bloqueio ? " bloqueado" : ""}${iso === hojeISO ? " hoje" : ""}${iso === dataSelecionada.toISOString().split("T")[0] ? " selecionado" : ""}`}
               onClick={() => {
+                if (isOutroMes) return;
                 if (bloqueio) {
                   setDiaBloqueadoSelecionado(bloqueio);
                   setMostrarModalDesbloquear(true);
@@ -117,16 +105,17 @@ function CalendarioMensal({
                   aoSelecionarData(data);
                 }
               }}
+              style={{ cursor: isOutroMes ? "not-allowed" : "pointer", opacity: isOutroMes ? 0.5 : 1 }}
             >
               <span className="numero-dia">{data.getDate()}</span>
 
               {/* BARRA DE OCUPAÇÃO */}
-              {!bloqueio && corOcupacao && (
+              {!bloqueio && corOcupacao && !isOutroMes && (
                 <div style={{ width: '25px', height: '5px', backgroundColor: corOcupacao, borderRadius: '2px', margin: '4px auto' }} />
               )}
 
               {/* ETIQUETAS DOS MÉDICOS */}
-              {!bloqueio && medicosNoDia.length > 0 && (
+              {!bloqueio && medicosNoDia.length > 0 && !isOutroMes && (
                 <div className="etiquetas-medicos">
                   {medicosNoDia.map((med) => (
                     <div
@@ -140,7 +129,7 @@ function CalendarioMensal({
                 </div>
               )}
 
-              {bloqueio && <div className="etiqueta-bloqueio">🔒</div>}
+              {bloqueio && !isOutroMes && <div className="etiqueta-bloqueio">🔒</div>}
             </div>
           );
         })}
@@ -150,41 +139,7 @@ function CalendarioMensal({
 }
 
 
-
-//MODAL BLOQUEAR DIA
-//Desbloquear dia Modal
-function ModalDesbloquearDia({ dia, aoFechar, aoConfirmar }) {
-  return (
-    <div className="modal-overlay">
-      <div className="modal modal-bloquear">
-        <h3>Desbloquear dia</h3>
-
-        <p>
-          Tem a certeza que deseja desbloquear o dia{" "}
-          <strong>{dia.data}</strong>?
-        </p>
-
-        {dia.motivo && (
-          <p className="texto-suave">
-            Motivo do bloqueio: {dia.motivo}
-          </p>
-        )}
-
-        <div className="modal-acoes">
-          <button className="btn-cancelar" onClick={aoFechar}>
-            Cancelar
-          </button>
-          <button className="btn-guardar" onClick={aoConfirmar}>
-            Desbloquear
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-
-/* CALENDÁRIO SEMANAL – CORRIGIDO PARA MOSTRAR TODAS AS CONSULTAS */
+/* CALENDÁRIO SEMANAL  */
 
 function CalendarioSemanal({
   dataSelecionada,
@@ -277,7 +232,6 @@ function CalendarioSemanal({
               const iso = dia.toISOString().split("T")[0];
               const bloqueio = mapaBloqueos[iso];
               
-              // ✅ CORREÇÃO: Usamos filter para pegar todas as consultas deste horário
               const consultasNoHorario = (consultas || []).filter(c =>
                 c?.data_consulta === iso && c?.horario_inicio?.substring(0, 5) === hora
               );
@@ -434,7 +388,7 @@ function ModalAgendarConsulta({ dataSelecionada, medicos, aoFechar, aoGuardar, a
     setForm(prev => {
       const novoForm = { ...prev, [name]: value };
 
-      // Lógica de Duração Automática (Anotação Rosa da Foto)
+      // Lógica de Duração Automática 
       if (name === "id_tipo_consultas" || name === "horario_inicio") {
         const tipoSelecionado = tiposConsulta.find(
           t => String(t.id_tipo_consultas) === String(novoForm.id_tipo_consultas)
@@ -836,85 +790,14 @@ function ModalHorarioPontual({ aoFechar }) {
   );
 }
 
-/*MODAL BLOQUEAR DIA */
-function ModalBloquearDia({ dataSelecionada, aoFechar, aoGuardar }) {
-  const [motivo, setMotivo] = useState("");
-  const [carregando, setCarregando] = useState(false);
-  const [erro, setErro] = useState("");
-
-  async function handleSubmit(e) {
-    e.preventDefault();
-    setErro("");
-    setCarregando(true);
-
-    try {
-      await aoGuardar({
-        data: dataSelecionada.toISOString().split("T")[0],
-        motivo: motivo.trim(),
-      });
-    } catch (err) {
-      setErro(err.response?.data?.message || "Erro ao bloquear dia. Tente novamente.");
-      setCarregando(false);
-    }
-  }
-
-  return (
-    <div className="modal-overlay">
-      <div className="modal modal-bloquear">
-        <h3>Bloquear dia</h3>
-
-        {erro && <div className="modal-erro">{erro}</div>}
-
-        <form onSubmit={handleSubmit}>
-          <label>Data</label>
-          <input
-            type="date"
-            value={dataSelecionada.toISOString().split("T")[0]}
-            disabled
-          />
-
-          <label>Motivo (opcional)</label>
-          <textarea
-            value={motivo}
-            onChange={(e) => setMotivo(e.target.value)}
-            placeholder="Ex: Fim de semana, Férias, etc."
-            disabled={carregando}
-          />
-
-          <div className="modal-acoes">
-            <button
-              type="button"
-              className="btn-cancelar"
-              onClick={aoFechar}
-              disabled={carregando}
-            >
-              Cancelar
-            </button>
-            <button
-              type="submit"
-              className="btn-guardar"
-              disabled={carregando}
-            >
-              {carregando ? "A bloquear..." : "Bloquear dia"}
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-  );
-}
-
-
 
 function ModalDetalhesConsulta({ consulta, aoFechar, aoAtualizar }) {
   const [editando, setEditando] = useState(false);
   const [form, setForm] = useState({ ...consulta });
-
-  // Atualiza o formulário sempre que a consulta selecionada mudar (ex: ao trocar de consulta na agenda)
   useEffect(() => {
     if (consulta) {
       setForm({ ...consulta });
-      setEditando(false); // Garante que começa sempre em modo visualização
+      setEditando(false); 
     }
   }, [consulta]);
 
@@ -955,7 +838,7 @@ function ModalDetalhesConsulta({ consulta, aoFechar, aoAtualizar }) {
 
                       alert("Consulta cancelada com sucesso");
 
-                      aoFechar(); // fecha o modal
+                      aoFechar(); 
                     } catch (err) {
                       console.error("Erro ao cancelar consulta:", err);
                       alert(
@@ -1277,7 +1160,6 @@ export default function AgendaMedico() {
   //Carrega os dados da vista semanal sempre que a data, médico ou vista mudar
 
 
-
   // 🔹 CONSULTAS DO DIA (PAINEL LATERAL)
   useEffect(() => {
     async function carregarConsultasDoDia() {
@@ -1383,7 +1265,7 @@ return (
               diasBloqueados={diasBloqueados}
               setDiaBloqueadoSelecionado={setDiaBloqueadoSelecionado}
               setMostrarModalDesbloquear={setMostrarModalDesbloquear}
-              corDoMedico={corDoMedico} /* CORREÇÃO: Propriedade adicionada */
+              corDoMedico={corDoMedico} 
             />
           )}
 
@@ -1395,7 +1277,7 @@ return (
               aoSelecionarData={setDataSelecionada}
               setDiaBloqueadoSelecionado={setDiaBloqueadoSelecionado}
               setMostrarModalDesbloquear={setMostrarModalDesbloquear}
-              corDoMedico={corDoMedico} /* CORREÇÃO: Propriedade adicionada */
+              corDoMedico={corDoMedico} 
             />
           )}
 
@@ -1425,7 +1307,7 @@ return (
               </div>
 
               <div className="nome-paciente">
-                Nome: <b>{c.Perfi?.nome ?? "—"}</b>
+                Paciente: <b>{c.Perfi?.nome ?? "—"}</b>
               </div>
 
               <div className="nome-medico">
@@ -1433,7 +1315,7 @@ return (
               </div>
 
               <div className="tipo-consulta">
-                {c.TipoConsulta?.designacao ?? "—"}
+                Tipo de Consulta: <b>{c.TipoConsulta?.designacao ?? "—"}</b>
               </div>
 
               <button
