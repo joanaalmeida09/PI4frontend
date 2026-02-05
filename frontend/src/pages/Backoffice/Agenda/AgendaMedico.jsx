@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { FaChevronDown } from 'react-icons/fa';
 import "../../../styles/agendaMedico.css";
@@ -81,9 +80,6 @@ function CalendarioMensal({
   corDoMedico,
   medicoSelecionado
 }) {
-  // Lógica para mostrar botão só na vista da Silvia
-  const idSilvia = "4"; 
-  const podeBloquear = medicoSelecionado !== "todos" && String(medicoSelecionado) === idSilvia;
   /* =======================
      FERIADOS (PORTUGAL)
   ======================= */
@@ -208,34 +204,6 @@ function CalendarioMensal({
                 }
               }}
             >
-              {/* Botão bloquear dia só na vista da Silvia */}
-              {podeBloquear && !isOutroMes && !isFeriado && !bloqueio && (
-                <button
-                  className="btn-bloquear-dia"
-                  onClick={e => {
-                    e.stopPropagation();
-                    bloquearDia({ data: iso, motivo: "Clínica Fechada" })
-                      .then(() => window.location.reload());
-                  }}
-                  title="Bloquear dia (Clínica Fechada)"
-                  style={{
-                    position: 'absolute',
-                    top: 2,
-                    right: 2,
-                    background: '#7b1fa2',
-                    color: 'white',
-                    border: 'none',
-                    borderRadius: '50%',
-                    width: 22,
-                    height: 22,
-                    fontWeight: 'bold',
-                    cursor: 'pointer',
-                    zIndex: 3
-                  }}
-                >
-                  X
-                </button>
-              )}
               <span className="numero-dia">{data.getDate()}</span>
 
               {/* FERIADO */}
@@ -305,35 +273,6 @@ function CalendarioSemanal({
   medicoSelecionado,
   vista
 }) {
-  const [consultasSemana, setConsultasSemana] = useState([]);
-  useEffect(() => {
-    async function carregarConsultasSemana() {
-      try {
-        const inicioSemana = new Date(dataSelecionada);
-        const diaSemana = inicioSemana.getDay();
-        const diff = diaSemana === 0 ? -6 : 1 - diaSemana;
-        inicioSemana.setDate(inicioSemana.getDate() + diff);
-
-        const fimSemana = new Date(inicioSemana);
-        fimSemana.setDate(inicioSemana.getDate() + 4);
-
-        const res = await obterConsultasPorPeriodo({
-          data_inicio: inicioSemana.toISOString().split("T")[0],
-          data_fim: fimSemana.toISOString().split("T")[0],
-          ...(medicoSelecionado !== "todos" && { id_medicos: medicoSelecionado })
-        });
-
-        setConsultasSemana(res || []);
-      } catch (err) {
-        console.error("Erro ao carregar consultas da semana", err);
-        setConsultasSemana([]);
-      }
-    }
-
-    if (vista === "semanal") {
-      carregarConsultasSemana();
-    }
-  }, [dataSelecionada, medicoSelecionado, vista]);
   /* =======================
      CALCULAR SEMANA (SEG–SEX)
   ======================= */
@@ -390,17 +329,23 @@ function CalendarioSemanal({
 
           {diasSemana.map(dia => {
             const iso = dia.toISOString().split("T")[0];
+            const bloqueio = mapaBloqueos[iso];
             const isSelecionado = iso === dataSelecionadaISO;
+            const isBloqueadoClinica = bloqueio && bloqueio.motivo === "Clínica Fechada";
 
             return (
               <div
                 key={iso}
-                className={`semanalagenda-col-dia ${isSelecionado ? "selecionado" : ""}`}
-                onClick={() => aoSelecionarData(new Date(dia))}
+                className={`semanalagenda-col-dia ${isSelecionado ? "selecionado" : ""} ${isBloqueadoClinica ? "bloqueado" : ""}`}
+                onClick={() => {
+                  if (isBloqueadoClinica) return;
+                  aoSelecionarData(new Date(dia));
+                }}
                 style={{
-                  cursor: "pointer",
-                  backgroundColor: isSelecionado ? "#f0f0f0" : "transparent",
-                  borderRadius: "6px"
+                  cursor: isBloqueadoClinica ? "not-allowed" : "pointer",
+                  backgroundColor: isBloqueadoClinica ? "#f5f5f5" : (isSelecionado ? "#f0f0f0" : "transparent"),
+                  borderRadius: "6px",
+                  opacity: isBloqueadoClinica ? 0.6 : 1
                 }}
               >
                 <span className="semanalagenda-txt-dia">
@@ -409,6 +354,9 @@ function CalendarioSemanal({
                 <strong className="semanalagenda-num-dia">
                   {dia.getDate()}
                 </strong>
+                {isBloqueadoClinica && (
+                  <div style={{ fontSize: '10px', color: '#d32f2f', fontWeight: 'bold' }}>Fechada</div>
+                )}
               </div>
             );
           })}
@@ -426,6 +374,8 @@ function CalendarioSemanal({
 
             {diasSemana.map(dia => {
               const iso = dia.toISOString().split("T")[0];
+              const bloqueio = mapaBloqueos[iso];
+              const isBloqueadoClinica = bloqueio && bloqueio.motivo === "Clínica Fechada";
 
               const consultasNoHorario = consultas.filter(
                 c =>
@@ -442,7 +392,9 @@ function CalendarioSemanal({
                     flexDirection: "column",
                     gap: "2px",
                     padding: "2px",
-                    cursor: "default" // ❌ não clicável
+                    cursor: isBloqueadoClinica ? "not-allowed" : "default",
+                    opacity: isBloqueadoClinica ? 0.4 : 1,
+                    backgroundColor: isBloqueadoClinica ? "#f5f5f5" : "transparent"
                   }}
                 >
                   {consultasNoHorario.map((c, idx) => (
@@ -1131,6 +1083,71 @@ function ModalCriarPaciente({ aoFechar, aoGuardar }) {
   );
 }
 
+function ModalBloquearDia({ aoFechar, diasBloqueados, onBloquear, onDesbloquear }) {
+  const [dataSelecionada, setDataSelecionada] = useState(null);
+  const [carregando, setCarregando] = useState(false);
+
+  const isBloqueado = diasBloqueados.some(d => d.data === dataSelecionada?.toISOString().split("T")[0] && d.motivo === "Clínica Fechada");
+
+  const handleBloquear = async () => {
+    if (!dataSelecionada) return;
+    setCarregando(true);
+    try {
+      await onBloquear(dataSelecionada.toISOString().split("T")[0]);
+      alert("Dia bloqueado com sucesso!");
+      aoFechar();
+    } catch (err) {
+      alert("Erro ao bloquear dia.");
+    } finally {
+      setCarregando(false);
+    }
+  };
+
+  const handleDesbloquear = async () => {
+    if (!dataSelecionada) return;
+    setCarregando(true);
+    try {
+      await onDesbloquear(dataSelecionada.toISOString().split("T")[0]);
+      alert("Dia desbloqueado com sucesso!");
+      aoFechar();
+    } catch (err) {
+      alert("Erro ao desbloquear dia.");
+    } finally {
+      setCarregando(false);
+    }
+  };
+
+  return (
+    <div className="modal-overlay" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div className="modal" style={{ width: '400px', padding: '20px', borderRadius: '10px', background: 'white', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}>
+        <h3 style={{ textAlign: 'center', marginBottom: '20px' }}>Bloquear/Desbloquear Dia</h3>
+        <div style={{ marginBottom: '20px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          <label style={{ marginBottom: '10px', fontWeight: 'bold' }}>Selecione a Data</label>
+          <DatePicker
+            selected={dataSelecionada}
+            onChange={setDataSelecionada}
+            dateFormat="dd/MM/yyyy"
+            locale="pt"
+            placeholderText="Selecione uma data"
+            className="input-datepicker-estilizado"
+          />
+        </div>
+        <div className="modal-acoes" style={{ display: "flex", justifyContent: "center", gap: "10px" }}>
+          <button type="button" className="btn-cancelar" onClick={aoFechar}>Fechar</button>
+          {isBloqueado ? (
+            <button type="button" className="btn-guardar" onClick={handleDesbloquear} disabled={carregando} style={{ backgroundColor: '#ff9800' }}>
+              {carregando ? "Processando..." : "Desbloquear Dia"}
+            </button>
+          ) : (
+            <button type="button" className="btn-guardar" onClick={handleBloquear} disabled={carregando || !dataSelecionada} style={{ backgroundColor: '#b09677', color: 'white' }}>
+              {carregando ? "Processando..." : "Bloquear Dia"}
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 /*PÁGINA PRINCIPAL*/
 export default function AgendaMedico() {
@@ -1147,6 +1164,29 @@ export default function AgendaMedico() {
   const [diaBloqueadoSelecionado, setDiaBloqueadoSelecionado] = useState(null);
   // 🔹 CONSULTAS DA SEMANA (CALENDÁRIO SEMANAL)
   const [consultasSemana, setConsultasSemana] = useState([]);
+
+  // Função para obter consultas por período (semana)
+  const obterConsultasPorPeriodo = async (params) => {
+    // Assume que há uma função ou API para isso; se não, adapta conforme o backend
+    // Por exemplo, se for uma extensão de obterConsultasPorDia, mas para múltiplos dias.
+    // Como não está definida, vou simular ou usar uma lista vazia por agora.
+    // Você pode implementar no backend ou usar múltiplas chamadas.
+    try {
+      const inicio = new Date(params.data_inicio);
+      const fim = new Date(params.data_fim);
+      const consultasList = [];
+      for (let d = new Date(inicio); d <= fim; d.setDate(d.getDate() + 1)) {
+        const dataStr = d.toISOString().split("T")[0];
+        const res = await obterConsultasPorDia({ data: dataStr, ...(params.id_medicos && { id_medicos: params.id_medicos }) });
+        consultasList.push(...(res || []));
+      }
+      return consultasList;
+    } catch (err) {
+      console.error("Erro ao carregar consultas por período", err);
+      return [];
+    }
+  };
+
   useEffect(() => {
     async function carregarConsultasSemana() {
       try {
@@ -1242,7 +1282,7 @@ export default function AgendaMedico() {
   //Carrega os dados da vista semanal sempre que a data, médico ou vista mudar
 
 
-  // 🔹 CONSULTAS DO DIA (PAINEL LATERAL)
+  // 🔹 CONSULTAS DO DIA (PAINEL LATERAL) - Sempre do dia selecionado
   useEffect(() => {
     async function carregarConsultasDoDia() {
       try {
@@ -1263,9 +1303,12 @@ export default function AgendaMedico() {
     carregarConsultasDoDia();
   }, [dataSelecionada, medicoSelecionado]);
 
-
   const [mostrarSeletorMes, setMostrarSeletorMes] = useState(false);
   const [anoTemp, setAnoTemp] = useState(dataSelecionada.getFullYear());
+
+  // Lógica para mostrar botão só na vista da Silvia
+  const idSilvia = "4";
+  const podeBloquear = medicoSelecionado !== "todos" && String(medicoSelecionado) === idSilvia;
 
   return (
     <div className="agenda-page">
@@ -1352,18 +1395,21 @@ export default function AgendaMedico() {
                 setDiaBloqueadoSelecionado={setDiaBloqueadoSelecionado}
                 setMostrarModalDesbloquear={setMostrarModalDesbloquear}
                 corDoMedico={corDoMedico}
+                medicoSelecionado={medicoSelecionado}
               />
             )}
 
             {vista === "semanal" && (
               <CalendarioSemanal
                 dataSelecionada={dataSelecionada}
-                consultas={consultas}
+                consultas={consultasSemana}  // Passar consultas da semana
                 diasBloqueados={diasBloqueados}
                 aoSelecionarData={setDataSelecionada}
                 setDiaBloqueadoSelecionado={setDiaBloqueadoSelecionado}
                 setMostrarModalDesbloquear={setMostrarModalDesbloquear}
                 corDoMedico={corDoMedico}
+                medicoSelecionado={medicoSelecionado}
+                vista={vista}
               />
             )}
 
@@ -1376,6 +1422,26 @@ export default function AgendaMedico() {
             <span className="data-consultas">
               {dataSelecionada.toLocaleDateString("pt-PT")}
             </span>
+
+            {/* Botão Bloquear Dia só para Silvia */}
+            {podeBloquear && (
+              <button
+                className="btn-bloquear-dia"
+                onClick={() => setMostrarModalBloquear(true)}
+                style={{
+                  marginBottom: '10px',
+                  backgroundColor: '#b09677',
+                  color: 'white',
+                  border: 'none',
+                  padding: '8px 15px',
+                  borderRadius: '8px',
+                  cursor: 'pointer',
+                  fontWeight: 'bold'
+                }}
+              >
+                Bloquear/Desbloquear Dia
+              </button>
+            )}
 
             {/* Placeholder para manter o layout alinhado quando os botões não existem */}
             <div className="painel-consultas-placeholder"></div>
@@ -1454,6 +1520,7 @@ export default function AgendaMedico() {
                 });
 
                 setMostrarModalAgendar(false);
+                // Recarregar consultas do dia
                 const dataFormatada = dataSelecionada.toISOString().split("T")[0];
                 const novasConsultas = await obterConsultasPorDia({ data: dataFormatada });
                 setConsultas(novasConsultas);
@@ -1507,6 +1574,7 @@ export default function AgendaMedico() {
                 await atualizarConsulta(consultaSelecionada.id_consultas, payload);
                 setMostrarModalDetalhes(false);
                 setConsultaSelecionada(null);
+                // Recarregar consultas do dia
                 const dataStr = dataSelecionada.toISOString().split("T")[0];
                 const res = await obterConsultasPorDia({ data: dataStr });
                 setConsultas(res);
@@ -1514,6 +1582,29 @@ export default function AgendaMedico() {
               } catch (err) {
                 console.error("ERRO:", err.response?.data || err);
                 alert("Erro ao guardar: " + (err.response?.data?.message || "Erro desconhecido"));
+              }
+            }}
+          />
+        )}
+
+        {/* MODAL BLOQUEAR DIA */}
+        {mostrarModalBloquear && (
+          <ModalBloquearDia
+            aoFechar={() => setMostrarModalBloquear(false)}
+            diasBloqueados={diasBloqueados}
+            onBloquear={async (data) => {
+              await bloquearDia({ data, motivo: "Clínica Fechada" });
+              // Recarregar dias bloqueados
+              const novosDiasBloqueados = await listarDiasBloqueados();
+              setDiasBloqueados(novosDiasBloqueados);
+            }}
+            onDesbloquear={async (data) => {
+              const dia = diasBloqueados.find(d => d.data === data && d.motivo === "Clínica Fechada");
+              if (dia) {
+                await desbloquearDia(dia.id_dias_bloqueados);
+                // Recarregar dias bloqueados
+                const novosDiasBloqueados = await listarDiasBloqueados();
+                setDiasBloqueados(novosDiasBloqueados);
               }
             }}
           />

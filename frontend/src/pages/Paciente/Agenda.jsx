@@ -53,7 +53,7 @@ function CalendarioMensal({
                   aoSelecionarData(data);
                 }
               }}
-              title={bloqueio ? `Dia bloqueado` : ""}
+              title={bloqueio ? `${bloqueio.motivo}` : ""}
             >
               <span className="numero-dia">{data.getDate()}</span>
 
@@ -66,7 +66,7 @@ function CalendarioMensal({
               )}
 
               {bloqueio && !outroMes && (
-                <div className="etiqueta-bloqueio">🔒</div>
+                <div className="etiqueta-bloqueio">{bloqueio.motivo}</div>
               )}
             </div>
           );
@@ -181,7 +181,7 @@ function CalendarioSemanal({ dataSelecionada, consultas, diasBloqueados = [], ao
             <div
               key={dia.toISOString()}
               className={`col-dia ${bloqueio ? "dia-bloqueado" : ""} ${ehHoje ? "dia-hoje" : ""}`}
-              title={bloqueio ? `Dia bloqueado` : ""}
+              title={bloqueio ? `${bloqueio.motivo}` : ""}
             >
               <div className="info-dia">
                 <span className="dia-semana">
@@ -189,7 +189,7 @@ function CalendarioSemanal({ dataSelecionada, consultas, diasBloqueados = [], ao
                 </span>
                 <span className="numero-dia-cabecalho">{dia.getDate()}</span>
               </div>
-              {bloqueio && <div className="icone-bloqueio">🔒</div>}
+              {bloqueio && <div className="icone-bloqueio">{bloqueio.motivo}</div>}
             </div>
           );
         })}
@@ -297,6 +297,7 @@ function AgendaPaciente() {
   // Buscar consultas do paciente
   useEffect(() => {
     fetchConsultasPaciente();
+    fetchDiasBloqueados();
   }, []);
 
   const fetchConsultasPaciente = async () => {
@@ -327,6 +328,7 @@ function AgendaPaciente() {
   const fetchDiasBloqueados = async () => {
     try {
       const response = await api.get('/dias-bloqueados');
+      console.log("Dias bloqueados:", response.data.dias);
       setDiasBloqueados(response.data.dias || []);
     } catch (error) {
       console.error("Erro ao buscar dias bloqueados:", error);
@@ -446,6 +448,10 @@ function AgendaPaciente() {
                   <div className="legenda-item">
                     <span className="legenda-traco consulta-marcada"></span>
                     <span>Consulta Marcada</span>
+                  </div>
+                  <div className="legenda-item">
+                    <span className="legenda-texto bloqueado">Bloqueado</span>
+                    <span>Dia Bloqueado</span>
                   </div>
                 </div>
               </div>
