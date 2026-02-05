@@ -542,29 +542,36 @@ function ModalAgendarConsulta({ dataSelecionada, medicos, aoFechar, aoGuardar, a
               required
             />
 
-            {mostrarSugestoes && sugestoesPacientes.length > 0 && (
+            {mostrarSugestoes && (
               <ul className="lista-sugestoes-input" style={{
                 position: 'absolute', width: '100%', background: 'white',
                 border: '1px solid #ccc', zIndex: 2000, padding: 0, listStyle: 'none',
                 maxHeight: '180px', overflowY: 'auto', boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
               }}>
-                {sugestoesPacientes.map(p => (
-                  <li key={p.id_perfis}
-                    style={{ padding: '10px', cursor: 'pointer', borderBottom: '1px solid #eee' }}
-                    onClick={() => {
-                      setForm(prev => ({ ...prev, id_perfis: p.id_perfis }));
-                      setQueryPaciente(p.nome);
-                      setMostrarSugestoes(false);
-                    }}>
-                    {p.nome}
-                  </li>
-                ))}
+                {sugestoesPacientes.length > 0 ? (
+                  sugestoesPacientes.map(p => (
+                    <li key={p.id_perfis}
+                      style={{ padding: '10px', cursor: 'pointer', borderBottom: '1px solid #eee' }}
+                      onClick={() => {
+                        setForm(prev => ({ ...prev, id_perfis: p.id_perfis }));
+                        setQueryPaciente(p.nome);
+                        setMostrarSugestoes(false);
+                      }}>
+                      {p.nome}
+                    </li>
+                  ))
+                ) : (
+                  queryPaciente.length > 2 && (
+                    <li style={{ padding: '10px', cursor: 'pointer', color: '#888', fontStyle: 'italic' }}
+                        onClick={() => {
+                          setMostrarModalCriarPaciente(true);
+                          setMostrarSugestoes(false);
+                        }}>
+                      Não existe paciente criado com este nome. Clique em criar paciente para criar novo paciente.
+                    </li>
+                  )
+                )}
               </ul>
-            )}
-            {!form.id_perfis && queryPaciente.length > 2 && (
-              <small style={{ color: "#e67e22", marginTop: "4px", display: "block" }}>
-                ℹ️ Paciente novo. Será registado como externo.
-              </small>
             )}
           </div>
 
