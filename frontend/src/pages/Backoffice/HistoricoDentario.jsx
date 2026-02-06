@@ -9,10 +9,10 @@ const HistoricoDentario = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [idPerfis, setIdPerfis] = useState(null);
-  const [nomePaciente, setNomePaciente] = useState(""); // Estado para o nome do paciente
+  const [nomePaciente, setNomePaciente] = useState(""); 
   const [loading, setLoading] = useState(false);
   const [uploading, setUploading] = useState(false);
-  const [files, setFiles] = useState([]); // Array de objetos { name, url }
+  const [files, setFiles] = useState([]); 
 
   const [formData, setFormData] = useState({
     mot_consulta: '',
@@ -20,7 +20,7 @@ const HistoricoDentario = () => {
     trat_ant: '',
     exp_anestesia: '',
     sensibilidade: '',
-    ficheiro_consentimento_url: '' // URL(s) do ficheiro
+    ficheiro_consentimento_url: '' 
   });
 
   // Função para obter as iniciais

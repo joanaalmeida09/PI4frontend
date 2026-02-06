@@ -74,7 +74,7 @@ const VerPlanoDeTratamento = () => {
           status: 'Concluído',
           fileUrl: plano.ficheiro_url,
           date: plano.data_criacao ? new Date(plano.data_criacao).toLocaleDateString('pt-PT') : 'N/A',
-          isStored: true // Flag para indicar que já está na BD
+          isStored: true 
         })));
       }
     } catch (error) {
@@ -140,7 +140,7 @@ const VerPlanoDeTratamento = () => {
       
       alert("Alterações guardadas com sucesso!");
       setIsEditing(false);
-      fetchPlans(idPerfis); // Recarregar lista para atualizar IDs e status
+      fetchPlans(idPerfis); 
       return true;
     } catch (error) {
         console.error("Erro ao guardar planos:", error);
@@ -157,7 +157,7 @@ const VerPlanoDeTratamento = () => {
         if (!saved) return;
     }
 
-    // Navegar para o próximo passo (VerHistoricoMedico - a criar futuramente)
+    // Navegar para o próximo passo 
     navigate('/backoffice/pacientes/ver/historico-medico', { 
       state: { 
         id_perfis: idPerfis,

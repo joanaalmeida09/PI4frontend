@@ -47,12 +47,12 @@ const PlanoDeTratamento = () => {
       // Adiciona o novo plano diretamente à lista
       setTreatmentPlans([...treatmentPlans, {
         id: Date.now(),
-        nome: file.name.split('.')[0], // Usa o nome do ficheiro como título do plano
+        nome: file.name.split('.')[0], 
         fileName: file.name,
         fileSize: (file.size / 1024).toFixed(2) + ' KB',
         status: 'Concluído',
-        file: file, // Guarda o objeto File para upload
-        fileUrl: URL.createObjectURL(file), // URL temporária para visualização
+        file: file, 
+        fileUrl: URL.createObjectURL(file), 
         date: new Date().toLocaleDateString('pt-PT')
       }]);
     }

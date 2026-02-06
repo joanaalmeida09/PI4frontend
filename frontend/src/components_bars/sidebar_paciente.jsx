@@ -73,7 +73,7 @@ export default function Sidebar() {
   }, [location.pathname]);
 
   const handleLogout = () => {
-    AuthService.logout(); // remove token e utilizador do localStorage
+    AuthService.logout(); 
     navigate("/login");
   };
 

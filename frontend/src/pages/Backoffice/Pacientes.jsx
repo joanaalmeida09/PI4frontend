@@ -59,7 +59,7 @@ const Pacientes = () => {
     if (window.confirm("Tem a certeza que deseja eliminar este paciente?")) {
       try {
         await api.delete(`/pacientes/${id}`);
-        fetchPacientes(); // Refresh list
+        fetchPacientes(); 
       } catch (error) {
         console.error("Erro ao eliminar paciente:", error);
         alert("Erro ao eliminar paciente.");
@@ -75,7 +75,7 @@ const Pacientes = () => {
   }, []);
 
   const toggleMenu = (e, id) => {
-    e.stopPropagation(); // Impede que o evento chegue ao window e feche logo o menu
+    e.stopPropagation(); 
     setOpenMenuId(openMenuId === id ? null : id);
   };
 

@@ -115,7 +115,7 @@ const ExamesClinicos = () => {
       setUploading(true);
       const formData = new FormData();
       formData.append('ficheiro', newFile);
-      formData.append('tipo_exame', newFile.name); // Usar nome como tipo por defeito
+      formData.append('tipo_exame', newFile.name); 
 
       try {
         const response = await api.post(`/exames-clinicos/${idPerfis}`, formData, {

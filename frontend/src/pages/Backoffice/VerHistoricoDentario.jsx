@@ -105,7 +105,6 @@ const VerHistoricoDentario = () => {
           }
         } catch (error) {
           console.error("Erro ao buscar histórico dentário:", error);
-          // Se der 404, é normal se ainda não tiver histórico, mantemos vazio
         }
       };
       fetchHistorico();
@@ -190,14 +189,6 @@ const VerHistoricoDentario = () => {
         ficheiro_consentimento_url: files.map(f => f.url).join(','),
         ficheiro_nomes: files.map(f => f.name).join(',')
       };
-
-      // Tenta atualizar (PUT) ou criar (POST) se não existir
-      // Assumindo que o backend lida com upsert ou temos endpoints separados
-      // Vou tentar PUT primeiro, se falhar 404 tento POST, ou uso POST se o backend suportar upsert
-      // Para simplificar, vou usar POST que no controller original faz create. 
-      // Se precisar de update, o backend deve suportar ou ter endpoint especifico.
-      // Vou assumir que o POST atualiza se já existir (comum em wizards) ou criar um endpoint PUT se necessário.
-      // Verificando o padrão REST, PUT seria ideal para update.
       
       await api.post(`/pacientes/${idPerfis}/historico-dentario`, finalFormData);
       

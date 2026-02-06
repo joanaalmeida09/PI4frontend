@@ -25,7 +25,7 @@ class AuthService {
 
         return utilizador;
       } else {
-        return false; // falha de autenticação
+        return false; 
       }
     } catch (err) {
       console.error("Erro na tentativa de login:", err.response?.data || err);

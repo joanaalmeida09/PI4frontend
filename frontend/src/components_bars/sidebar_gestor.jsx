@@ -31,12 +31,12 @@ export default function Sidebar() {
     };
 
     fetchNotificacoes();
-    const interval = setInterval(fetchNotificacoes, 5000); // Atualizar a cada 5 segundos
+    const interval = setInterval(fetchNotificacoes, 5000); 
     return () => clearInterval(interval);
-  }, [location.pathname]); // Atualizar quando mudar de página
+  }, [location.pathname]); 
 
   const handleLogout = () => {
-    AuthService.logout(); // remove token e utilizador do localStorage
+    AuthService.logout(); 
     navigate("/login");
   };
 

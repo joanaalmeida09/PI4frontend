@@ -65,7 +65,7 @@ const VerPaciente = () => {
       // Guardar no localStorage para persistência
       localStorage.setItem('paciente_wizard_data', JSON.stringify({
         id_perfis: id,
-        nome: formData.nome // Será atualizado quando os dados carregarem
+        nome: formData.nome 
       }));
       
       const fetchPaciente = async () => {
@@ -170,15 +170,8 @@ const VerPaciente = () => {
     // Se estiver em modo de edição, tenta guardar antes de avançar
     if (isEditing) {
         const saved = await handleSave();
-        if (!saved) return; // Se falhar ao guardar, não avança
+        if (!saved) return; 
     }
-
-    // Navegar para o próximo passo (VerHistoricoDentario - a criar futuramente)
-    // Por enquanto, vou assumir que o próximo passo será algo como /backoffice/pacientes/ver/historico-dentario
-    // Mas como ainda não existe, vou deixar comentado ou apontar para o mesmo do criar por enquanto, 
-    // mas o ideal é ter rotas separadas para "ver".
-    // O utilizador pediu para começar pelo verpaciente.jsx.
-    // Vou apontar para uma rota hipotética de visualização.
     
     navigate('/backoffice/pacientes/ver/historico-dentario', { 
       state: { 

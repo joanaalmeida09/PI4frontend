@@ -54,7 +54,6 @@ import TermosCondicoesPaciente from "./pages/Paciente/TermosCondicoes";
 
 function App() {
   useEffect(() => {
-    // Warm-up do backend (Render cold start)
     api.get("/").catch(() => {});
   }, []);
 

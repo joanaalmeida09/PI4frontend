@@ -7,7 +7,7 @@ import LogoCliniMolelosBranco from "../../assets/LogoCliniMolelosBranco.png";
 export default function RecuperarPasse() {
   const navigate = useNavigate();
 
-  const [fase, setFase] = useState(1); // 1: pedir email, 2: código, 3: nova password
+  const [fase, setFase] = useState(1); 
   const [email, setEmail] = useState("");
   const [codigo, setCodigo] = useState("");
   const [novaPalavraPasse, setNovaPalavraPasse] = useState("");

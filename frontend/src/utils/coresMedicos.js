@@ -7,5 +7,5 @@ export const CORES_MEDICOS = {
 
 export function corDoMedico(id_medicos) {
   if (!id_medicos) return "#ccc";
-  return CORES_MEDICOS[id_medicos] || "#b09677"; // fallback
+  return CORES_MEDICOS[id_medicos] || "#b09677"; 
 }

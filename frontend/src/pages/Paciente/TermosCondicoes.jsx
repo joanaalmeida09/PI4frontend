@@ -25,7 +25,6 @@ export default function TermosCondicoes() {
       const parts = token.split('.');
       if (parts.length !== 3) return null;
       const payload = parts[1];
-      // base64url -> base64
       const b64 = payload.replace(/-/g, '+').replace(/_/g, '/');
       const padded = b64.padEnd(b64.length + (4 - (b64.length % 4)) % 4, '=');
       return JSON.parse(window.atob(padded));

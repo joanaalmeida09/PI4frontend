@@ -277,7 +277,7 @@ function CalendarioSemanal({
      CALCULAR SEMANA (SEG–SEX)
   ======================= */
   const inicioSemana = new Date(dataSelecionada);
-  const diaSemana = inicioSemana.getDay(); // 0 = domingo
+  const diaSemana = inicioSemana.getDay(); 
   const diff = diaSemana === 0 ? -6 : 1 - diaSemana;
   inicioSemana.setDate(inicioSemana.getDate() + diff);
 
@@ -1244,15 +1244,10 @@ export default function AgendaMedico() {
   const [mostrarModalCriarPaciente, setMostrarModalCriarPaciente] = useState(false);
   const [mostrarModalDesbloquear, setMostrarModalDesbloquear] = useState(false);
   const [diaBloqueadoSelecionado, setDiaBloqueadoSelecionado] = useState(null);
-  // 🔹 CONSULTAS DA SEMANA (CALENDÁRIO SEMANAL)
   const [consultasSemana, setConsultasSemana] = useState([]);
 
   // Função para obter consultas por período (semana)
   const obterConsultasPorPeriodo = async (params) => {
-    // Assume que há uma função ou API para isso; se não, adapta conforme o backend
-    // Por exemplo, se for uma extensão de obterConsultasPorDia, mas para múltiplos dias.
-    // Como não está definida, vou simular ou usar uma lista vazia por agora.
-    // Você pode implementar no backend ou usar múltiplas chamadas.
     try {
       const inicio = new Date(params.data_inicio);
       const fim = new Date(params.data_fim);
@@ -1360,9 +1355,6 @@ export default function AgendaMedico() {
 
     carregarAgendaMensal();
   }, [dataSelecionada, medicoSelecionado]);
-
-  //Carrega os dados da vista semanal sempre que a data, médico ou vista mudar
-
 
   // 🔹 CONSULTAS DO DIA (PAINEL LATERAL) - Sempre do dia selecionado
   useEffect(() => {
@@ -1484,7 +1476,7 @@ export default function AgendaMedico() {
             {vista === "semanal" && (
               <CalendarioSemanal
                 dataSelecionada={dataSelecionada}
-                consultas={consultasSemana}  // Passar consultas da semana
+                consultas={consultasSemana}  
                 diasBloqueados={diasBloqueados}
                 aoSelecionarData={setDataSelecionada}
                 setDiaBloqueadoSelecionado={setDiaBloqueadoSelecionado}
@@ -1694,9 +1686,4 @@ export default function AgendaMedico() {
       </div>
     </div>
   );
-
-
-
-
-
 }

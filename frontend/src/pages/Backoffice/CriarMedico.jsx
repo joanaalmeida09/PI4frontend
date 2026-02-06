@@ -33,7 +33,7 @@ export default function CriarMedico() {
   }, []);
 
   const handleSubmit = async (e) => {
-    e.preventDefault(); // impede submit fantasma
+    e.preventDefault(); 
     setErro("");
     setSucesso("");
 

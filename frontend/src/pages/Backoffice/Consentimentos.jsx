@@ -62,7 +62,7 @@ const Consentimentos = () => {
   }, []);
 
   const toggleMenu = (e, id) => {
-    e.stopPropagation(); // Impede que o evento chegue ao window e feche logo o menu
+    e.stopPropagation(); 
     setOpenMenuId(openMenuId === id ? null : id);
   };
 
@@ -72,8 +72,7 @@ const Consentimentos = () => {
       setDocumentUrl(paciente.ficheiro_assinado);
       setIsModalVerOpen(true);
     } else if (paciente.estado === 'assinado' && !paciente.ficheiro_assinado) {
-      // Já assinou pela app, mas não há documento físico
-      setSelectedPaciente(paciente); // Guardar paciente para mostrar mensagem personalizada
+      setSelectedPaciente(paciente); 
       setIsModalAvisoOpen(true);
     } else {
       setIsModalAvisoOpen(true);

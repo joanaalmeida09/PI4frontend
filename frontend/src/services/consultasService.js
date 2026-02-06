@@ -11,7 +11,7 @@ export const listarPacientes = async () => {
 
 /* ===============================
    CRIAR CONSULTA
-   POST /consultas/criar  <-- CORRIGIDO AQUI
+   POST /consultas/criar  
 ================================ */
 export const criarConsulta = async ({
   id_perfis,
@@ -23,7 +23,6 @@ export const criarConsulta = async ({
   horario_fim,
   observacoes,
 }) => {
-  // ADICIONADO O /criar PARA EVITAR O ERRO 404
   const res = await api.post("/consultas/criar", {
     id_perfis,
     id_medicos,

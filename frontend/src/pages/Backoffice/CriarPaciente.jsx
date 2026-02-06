@@ -37,7 +37,6 @@ const CriarPaciente = () => {
           api.get('/estados-civis'),
           api.get('/subsistemas-saude')
         ]);
-        // Ajuste: A API de géneros retorna { generos: [...] }, as outras retornam [...]
         setGeneros(genRes.data.generos || genRes.data);
         setEstadosCivis(estRes.data);
         setSubsistemas(subRes.data);
@@ -100,8 +99,8 @@ const CriarPaciente = () => {
 
     // Formatação automática do Código Postal (XXXX-XXX)
     if (name === 'cod_postal') {
-      let rawValue = value.replace(/\D/g, ''); // Remove tudo o que não é número
-      if (rawValue.length > 7) rawValue = rawValue.slice(0, 7); // Limita a 7 dígitos
+      let rawValue = value.replace(/\D/g, ''); 
+      if (rawValue.length > 7) rawValue = rawValue.slice(0, 7); 
 
       let formattedValue = rawValue;
       if (rawValue.length > 4) {
@@ -137,7 +136,6 @@ const CriarPaciente = () => {
       if (idPerfis) {
         // Se já temos ID, estamos a atualizar
         await api.put(`/pacientes/${idPerfis}`, formData);
-        // alert("Dados atualizados com sucesso!"); // Opcional
       } else {
         // Se não temos ID, estamos a criar
         const response = await api.post('/pacientes/criar', formData);

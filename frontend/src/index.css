@@ -2,7 +2,6 @@
   font-family: 'Inter', sans-serif;
 }
 
-/* Garantir texto branco APENAS em botões com fundo escuro específico */
 button[style*="linear-gradient"],
 button[style*="background: #907041"],
 button[style*="background-color: #907041"],
@@ -16,7 +15,6 @@ button[style*="background: #422C20"],
   -webkit-text-fill-color: #fff !important;
 }
 
-/* Botões Cancelar nos ficheiros Ver* - forçar texto branco */
 .ver-btn-cancelar {
   color: white !important;
   -webkit-text-fill-color: white !important;

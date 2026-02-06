@@ -34,7 +34,7 @@ export default function AlterarPassword() {
 
       setSucesso(response.data.message);
 
-      // limpar campos
+      
       setAtual("");
       setNova("");
       setConfirmacao("");

@@ -15,11 +15,8 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
-  // Efeito para "acordar" o backend assim que chegar à página de login
-  // Isso reduz o tempo de espera no botão "Entrar" devido ao cold start do Render
   useEffect(() => {
     api.get("/").catch(() => {
-      // Ignora erro: objetivo apenas "acordar" o servidor (health check).
     });
   }, []);
 
@@ -32,7 +29,6 @@ export default function Login() {
       const resposta = await AuthService.login(email, palavra_passe);
 
       if (resposta) {
-        // Removido localStorage redundante pois o AuthService já o faz
 
         if (resposta.id_tipo_utilizadores === 1) {
           // Paciente - verificar se tem consentimento assinado

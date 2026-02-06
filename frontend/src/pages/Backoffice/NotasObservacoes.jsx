@@ -81,7 +81,6 @@ const NotasObservacoes = () => {
   };
 
   const handleCreatePatient = async () => {
-    // Se houver uma nota por enviar no input, envia-a antes de finalizar
     if (currentNote.trim()) {
       await handleSendNote();
     }
