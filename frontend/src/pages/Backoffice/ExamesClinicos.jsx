@@ -1,3 +1,4 @@
+// COMMIT_MARKER: marcador para commit final do projeto
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { FaChevronLeft, FaChevronRight, FaFilePdf, FaImage, FaCheckCircle, FaTrash, FaCloudUploadAlt, FaEye } from 'react-icons/fa';
