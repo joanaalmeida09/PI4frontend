@@ -34,24 +34,8 @@ const ExamesClinicos = () => {
       setIdPerfis(id);
       setNomePaciente(nome || "");
 
-      const fetchExames = async () => {
-        try {
-          const response = await api.get(`/exames-clinicos/${id}`);
-          const examesFormatados = response.data.map(exame => ({
-            id: exame.id_exames_clinicos,
-            name: exame.nome_ficheiro || "Exame",
-            url: exame.ficheiro_url,
-            type: exame.nome_ficheiro?.toLowerCase().endsWith('.pdf') ? 'pdf' : 'image',
-            status: 'Concluído',
-            date: exame.data_upload
-          }));
-          setFiles(examesFormatados);
-        } catch (error) {
-          console.error("Erro ao buscar exames:", error);
-        }
-      };
-
-      fetchExames();
+      // Reusar a função fetchExams (é mais tolerante ao formato da resposta)
+      fetchExams(id);
     } else {
       console.warn("Nenhum ID de perfil fornecido.");
       // Opcional: Redirecionar para a lista se não houver ID
@@ -88,18 +72,19 @@ const ExamesClinicos = () => {
 
   const fetchExams = async (id) => {
     try {
-      const res = await api.get(`/pacientes/${id}/exames`);
-      if (res.data) {
-        const exames = Array.isArray(res.data) ? res.data : (res.data.exames || []);
-        setFiles(exames.map(exame => ({
-          id: exame.id_exames_clinicos || exame.id,
-          name: exame.nome || exame.filename || exame.nome_ficheiro || 'Exame',
-          size: exame.filesize || 'N/A',
-          type: (exame.filename && exame.filename.endsWith('.pdf')) || (exame.nome_ficheiro && exame.nome_ficheiro.endsWith('.pdf')) ? 'pdf' : 'image',
-          status: exame.status || 'Concluído',
-          url: exame.ficheiro_url
-        })));
-      }
+      // Rota correta no backend: /exames-clinicos/:id_perfis
+      const res = await api.get(`/exames-clinicos/${id}`);
+      // Garantir que temos um array de exames
+      const data = res.data ?? {};
+      const examesRaw = Array.isArray(data) ? data : (data.exames || data.dados || []);
+      setFiles(examesRaw.map(exame => ({
+        id: exame.id_exames_clinicos || exame.id,
+        name: exame.nome || exame.filename || exame.nome_ficheiro || 'Exame',
+        size: exame.filesize || 'N/A',
+        type: (exame.filename && exame.filename.endsWith('.pdf')) || (exame.nome_ficheiro && exame.nome_ficheiro.endsWith('.pdf')) ? 'pdf' : 'image',
+        status: exame.status || 'Concluído',
+        url: exame.ficheiro_url || exame.url
+      })));
     } catch (error) {
       console.error("Erro ao buscar exames:", error);
     }
