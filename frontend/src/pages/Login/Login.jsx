@@ -18,9 +18,8 @@ export default function Login() {
   // Efeito para "acordar" o backend assim que chegar à página de login
   // Isso reduz o tempo de espera no botão "Entrar" devido ao cold start do Render
   useEffect(() => {
-    api.get("/auth/login").catch(() => {
-      // Ignora erro pois o endpoint pode não aceitar GET, 
-      // o objetivo é apenas acordar o servidor.
+    api.get("/").catch(() => {
+      // Ignora erro: objetivo apenas "acordar" o servidor (health check).
     });
   }, []);
 

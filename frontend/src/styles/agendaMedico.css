@@ -1081,6 +1081,14 @@ select:disabled {
   color: #422C20;
 }
 
+/* barra pequena de ocupação exibida sob o número do dia na vista semanal */
+.semanal-ocupacao-bar {
+  width: 36px;
+  height: 6px;
+  border-radius: 4px;
+  margin: 6px auto 0;
+}
+
 /* CORPO SCROLL */
 .semanalagenda-corpo-scroll {
   overflow-y: auto;

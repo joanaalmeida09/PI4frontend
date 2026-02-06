@@ -313,6 +313,13 @@ function CalendarioSemanal({
   const safeCorDoMedico = (id) =>
     typeof corDoMedico === "function" ? corDoMedico(id) : "#8B6E4E";
 
+  const obterCorOcupacao = (total) => {
+    if (!total || total === 0) return null;
+    if (total <= 2) return "#4CAF50"; // baixa
+    if (total <= 5) return "#FFD54F"; // média
+    return "#EF5350"; // alto
+  };
+
   const dataSelecionadaISO = dataSelecionada.toISOString().split("T")[0];
 
   /* =======================
@@ -332,6 +339,8 @@ function CalendarioSemanal({
             const bloqueio = mapaBloqueos[iso];
             const isSelecionado = iso === dataSelecionadaISO;
             const isBloqueadoClinica = bloqueio && bloqueio.motivo === "Clínica Fechada";
+            const totalConsultasDia = consultas.filter(c => c.data_consulta === iso).length;
+            const corOcupacao = obterCorOcupacao(totalConsultasDia);
 
             return (
               <div
@@ -354,6 +363,10 @@ function CalendarioSemanal({
                 <strong className="semanalagenda-num-dia">
                   {dia.getDate()}
                 </strong>
+                {/* pequena barra de ocupação abaixo do número (mostra apenas se houver cor) */}
+                {corOcupacao && !isBloqueadoClinica && (
+                  <div className="semanal-ocupacao-bar" style={{ backgroundColor: corOcupacao }} />
+                )}
                 {isBloqueadoClinica && (
                   <div style={{ fontSize: '10px', color: '#d32f2f', fontWeight: 'bold' }}>Fechada</div>
                 )}
