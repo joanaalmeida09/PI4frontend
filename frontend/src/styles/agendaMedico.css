@@ -213,6 +213,27 @@
   font-size: 14px;
 }
 
+/* Etiqueta de feriado mais visível: texto maior e cinzento escuro com fundo suave */
+.etiqueta-feriado {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 8px;
+  background: #ececec; /* cinzento claro */
+  color: #333; /* cinzento escuro para contraste */
+  font-weight: 700;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+/* etiqueta menor usada no cabeçalho semanal para indicar feriado
+   (estilo idêntico ao rótulo 'Fechada') */
+.etiqueta-feriado-header {
+  font-size: 10px;
+  color: #d32f2f;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
 /* Dia selecionado no calendário */
 .dia.selecionado {
   background: #e8e8e8;
@@ -1074,6 +1095,18 @@ select:disabled {
   font-size: 12px;
   color: #8b6a4f;
   text-transform: capitalize;
+}
+
+/* estilo para o texto de feriado no cabeçalho semanal (similar a 'Clínica Fechada') */
+.etiqueta-feriado {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 8px;
+  background: #ececec;
+  color: #333;
+  font-weight: 700;
+  font-size: 13px;
+  border-radius: 8px;
 }
 
 .semanalagenda-num-dia {

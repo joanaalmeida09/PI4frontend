@@ -288,6 +288,64 @@ function CalendarioSemanal({
   });
 
   /* =======================
+     FERIADOS (simples) - calcula os feriados principais do ano
+  ======================= */
+  function calcularFeriadosMoveis(ano) {
+    const a = ano % 19;
+    const b = Math.floor(ano / 100);
+    const c = ano % 100;
+    const d = Math.floor(b / 4);
+    const e = b % 4;
+    const f = Math.floor((b + 8) / 25);
+    const g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30;
+    const i = Math.floor(c / 4);
+    const k = c % 4;
+    const l = (32 + 2 * e + 2 * i - h - k) % 7;
+    const m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const mes = Math.floor((h + l - 7 * m + 114) / 31);
+    const dia = ((h + l - 7 * m + 114) % 31) + 1;
+
+    const pascoa = new Date(ano, mes - 1, dia);
+    const sextaSanta = new Date(pascoa); sextaSanta.setDate(pascoa.getDate() - 2);
+    const corpoDeus = new Date(pascoa); corpoDeus.setDate(pascoa.getDate() + 60);
+
+    return [
+      pascoa.toISOString().split("T")[0],
+      sextaSanta.toISOString().split("T")[0],
+      corpoDeus.toISOString().split("T")[0]
+    ];
+  }
+
+  const anoAtual = dataSelecionada.getFullYear();
+  const feriadosFixos = [
+    `${anoAtual}-01-01`,
+    `${anoAtual}-04-25`,
+    `${anoAtual}-05-01`,
+    `${anoAtual}-06-10`,
+    `${anoAtual}-08-15`,
+    `${anoAtual}-10-05`,
+    `${anoAtual}-12-01`,
+    `${anoAtual}-12-08`,
+    `${anoAtual}-12-25`,
+  ];
+  const feriados = [...feriadosFixos, ...calcularFeriadosMoveis(anoAtual)];
+
+  /* =======================
+     NAVEGAÇÃO DE SEMANA
+  ======================= */
+  const handlePrevWeek = () => {
+    const novo = new Date(dataSelecionada);
+    novo.setDate(novo.getDate() - 7);
+    aoSelecionarData(novo);
+  };
+  const handleNextWeek = () => {
+    const novo = new Date(dataSelecionada);
+    novo.setDate(novo.getDate() + 7);
+    aoSelecionarData(novo);
+  };
+
+  /* =======================
      MAPA DE BLOQUEIOS
   ======================= */
   const mapaBloqueos = {};
@@ -332,29 +390,33 @@ function CalendarioSemanal({
       <div className="semanalagenda-cabecalho-wrapper">
         <div className="semanalagenda-grid-base semanalagenda-cabecalho">
           <div className="semanalagenda-col-hora-topo">HORA</div>
-          <div className="semanalagenda-col-vazia"></div>
+          <div className="semanalagenda-col-seta-inter">
+            <button type="button" className="semanalagenda-seta-inline" onClick={handlePrevWeek}>‹</button>
+          </div>
 
           {diasSemana.map(dia => {
             const iso = dia.toISOString().split("T")[0];
             const bloqueio = mapaBloqueos[iso];
-            const isSelecionado = iso === dataSelecionadaISO;
             const isBloqueadoClinica = bloqueio && bloqueio.motivo === "Clínica Fechada";
             const totalConsultasDia = consultas.filter(c => c.data_consulta === iso).length;
             const corOcupacao = obterCorOcupacao(totalConsultasDia);
+            const isFeriado = feriados.includes(iso);
+            const isBloqueadoVisual = isBloqueadoClinica || isFeriado;
+            const isSelecionado = iso === dataSelecionadaISO;
 
             return (
               <div
                 key={iso}
                 className={`semanalagenda-col-dia ${isSelecionado ? "selecionado" : ""} ${isBloqueadoClinica ? "bloqueado" : ""}`}
                 onClick={() => {
-                  if (isBloqueadoClinica) return;
+                  if (isBloqueadoVisual) return;
                   aoSelecionarData(new Date(dia));
                 }}
                 style={{
-                  cursor: isBloqueadoClinica ? "not-allowed" : "pointer",
-                  backgroundColor: isBloqueadoClinica ? "#f5f5f5" : (isSelecionado ? "#f0f0f0" : "transparent"),
+                  cursor: isBloqueadoVisual ? "not-allowed" : "pointer",
+                  backgroundColor: isBloqueadoVisual ? "#f5f5f5" : (isSelecionado ? "#f0f0f0" : "transparent"),
                   borderRadius: "6px",
-                  opacity: isBloqueadoClinica ? 0.6 : 1
+                  opacity: isBloqueadoVisual ? 0.6 : 1
                 }}
               >
                 <span className="semanalagenda-txt-dia">
@@ -370,11 +432,16 @@ function CalendarioSemanal({
                 {isBloqueadoClinica && (
                   <div style={{ fontSize: '10px', color: '#d32f2f', fontWeight: 'bold' }}>Fechada</div>
                 )}
+                {isFeriado && !isBloqueadoClinica && (
+                  <div className="etiqueta-feriado-header">Feriado</div>
+                )}
               </div>
             );
           })}
 
-          <div className="semanalagenda-col-vazia"></div>
+          <div className="semanalagenda-col-seta-inter">
+            <button type="button" className="semanalagenda-seta-inline" onClick={handleNextWeek}>›</button>
+          </div>
         </div>
       </div>
 
@@ -389,6 +456,8 @@ function CalendarioSemanal({
               const iso = dia.toISOString().split("T")[0];
               const bloqueio = mapaBloqueos[iso];
               const isBloqueadoClinica = bloqueio && bloqueio.motivo === "Clínica Fechada";
+              const isFeriado = feriados.includes(iso);
+              const isBloqueadoVisual = isBloqueadoClinica || isFeriado;
 
               const consultasNoHorario = consultas.filter(
                 c =>
@@ -405,9 +474,9 @@ function CalendarioSemanal({
                     flexDirection: "column",
                     gap: "2px",
                     padding: "2px",
-                    cursor: isBloqueadoClinica ? "not-allowed" : "default",
-                    opacity: isBloqueadoClinica ? 0.4 : 1,
-                    backgroundColor: isBloqueadoClinica ? "#f5f5f5" : "transparent"
+                    cursor: isBloqueadoVisual ? "not-allowed" : "default",
+                    opacity: isBloqueadoVisual ? 0.4 : 1,
+                    backgroundColor: isBloqueadoVisual ? "#f5f5f5" : "transparent"
                   }}
                 >
                   {consultasNoHorario.map((c, idx) => (
@@ -590,7 +659,7 @@ function ModalAgendarConsulta({ dataSelecionada, medicos, aoFechar, aoGuardar, a
           dataAux.getMinutes()
         ).padStart(2, "0")}`;
 
-        const HORA_FECHO = "19:00";
+        const HORA_FECHO = "18:15";
 
         if (horaFimAuto > HORA_FECHO) {
           horaFimAuto = HORA_FECHO;
@@ -599,7 +668,7 @@ function ModalAgendarConsulta({ dataSelecionada, medicos, aoFechar, aoGuardar, a
         // opções de fim de 15 em 15 minutos
         const opcoesFim = gerarSlots(
           novoForm.horario_inicio,
-          "19:15",
+          "18:15",
           15
         ).filter(h => h <= HORA_FECHO);
 

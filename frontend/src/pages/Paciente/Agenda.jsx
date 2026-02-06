@@ -23,6 +23,8 @@ function CalendarioMensal({
     }
   });
 
+  console.log("Mapa de bloqueios mensal:", mapaBloqueos); 
+
   const hojeISO = new Date().toISOString().split("T")[0];
   const diaSelecionadoISO = dataSelecionada.toISOString().split("T")[0];
 
@@ -43,6 +45,8 @@ function CalendarioMensal({
           const temConsulta = consultasPorDiaMapa[iso] && consultasPorDiaMapa[iso].length > 0;
           const estaSelecionado = iso === diaSelecionadoISO;
           const outroMes = data.outroMes === true;
+
+          console.log(`Dia ${iso}: bloqueio =`, bloqueio); 
 
           return (
             <div
@@ -80,11 +84,11 @@ function CalendarioMensal({
 function CalendarioSemanal({ dataSelecionada, consultas, diasBloqueados = [], aoMudarSemana, abrirDetalhesConsulta }) {
   // Calcular início da semana (domingo)
   const inicioSemana = new Date(dataSelecionada);
-  const diaSemana = inicioSemana.getDay(); // 0 = domingo, 1 = segunda, etc.
-  inicioSemana.setDate(inicioSemana.getDate() - diaSemana); // Volta para o domingo
+  const diaSemana = inicioSemana.getDay(); 
+  inicioSemana.setDate(inicioSemana.getDate() - diaSemana); 
 
   const fimSemana = new Date(inicioSemana);
-  fimSemana.setDate(inicioSemana.getDate() + 6); // Sábado
+  fimSemana.setDate(inicioSemana.getDate() + 6); 
 
   // Gerar array com todos os 7 dias da semana (domingo a sábado)
   const diasSemana = Array.from({ length: 7 }, (_, i) => {
@@ -112,6 +116,8 @@ function CalendarioSemanal({ dataSelecionada, consultas, diasBloqueados = [], ao
     }
   });
 
+  console.log("Mapa de bloqueios semanal:", mapaBloqueos);
+
   // Gerar linhas de tempo a cada 15 minutos
   const horasReferencia = [];
   let h = 9, m = 30;
@@ -128,15 +134,15 @@ function CalendarioSemanal({ dataSelecionada, consultas, diasBloqueados = [], ao
     }
   }
 
-  const minutosInicio = 9 * 60 + 30; // 09:30
-  const alturaSlot = 40; // Altura de cada slot de 15 minutos
+  const minutosInicio = 9 * 60 + 30; 
+  const alturaSlot = 40; 
 
   // Calcular posição da linha de hora atual
   const agora = new Date();
   const horaAtual = agora.getHours();
   const minutoAtual = agora.getMinutes();
   const minutosAtuais = horaAtual * 60 + minutoAtual;
-  const dentroHorario = minutosAtuais >= minutosInicio && minutosAtuais < (19 * 60); // Entre 9:30 e 19:00
+  const dentroHorario = minutosAtuais >= minutosInicio && minutosAtuais < (19 * 60); 
   const posicaoLinhaAtual = dentroHorario ? ((minutosAtuais - minutosInicio) / 15) * alturaSlot : null;
   const horaAtualFormatada = `${String(horaAtual).padStart(2, '0')}:${String(minutoAtual).padStart(2, '0')}`;
 
@@ -146,8 +152,6 @@ function CalendarioSemanal({ dataSelecionada, consultas, diasBloqueados = [], ao
     const minutosConsulta = hI * 60 + mI;
     const offsetMinutos = minutosConsulta - minutosInicio;
     const top = (offsetMinutos / 15) * alturaSlot;
-    // Adicionar 1 célula para chegar até à linha final
-    // 30min = 3 células, 45min = 4 células, 60min = 5 células
     const numCelulas = (duracao / 15) + 1;
     const altura = numCelulas * alturaSlot;
     return { top, altura };
@@ -176,6 +180,8 @@ function CalendarioSemanal({ dataSelecionada, consultas, diasBloqueados = [], ao
           const bloqueio = mapaBloqueos[iso];
           const hoje = new Date().toISOString().split("T")[0];
           const ehHoje = iso === hoje;
+
+          console.log(`Dia semanal ${iso}: bloqueio =`, bloqueio); 
 
           return (
             <div
@@ -305,7 +311,7 @@ function AgendaPaciente() {
       setLoading(true);
       
       const response = await api.get(`/consultas/paciente`);
-      console.log("Resposta API:", response.data);
+      console.log("Resposta API consultas:", response.data);
       setConsultas(response.data.consultas || []);
 
       // Criar mapa de consultas por dia
@@ -326,14 +332,19 @@ function AgendaPaciente() {
   };
 
   const fetchDiasBloqueados = async () => {
+    console.log("Tentando buscar dias bloqueados...");
     try {
       const response = await api.get('/dias-bloqueados');
-      console.log("Dias bloqueados:", response.data.dias);
+      console.log("Resposta recebida para dias bloqueados:", response);
+      console.log("Dias bloqueados recebidos:", response.data.dias);
       setDiasBloqueados(response.data.dias || []);
     } catch (error) {
-      console.error("Erro ao buscar dias bloqueados:", error);
+      console.error("Erro ao buscar dias bloqueados:", error); 
+      console.error("Detalhes do erro:", error.response);
     }
   };
+
+  console.log("Estado diasBloqueados:", diasBloqueados); 
 
   const consultasDoDia = consultasPorDiaMapa[dataSelecionada.toISOString().split("T")[0]] || [];
 
@@ -448,10 +459,6 @@ function AgendaPaciente() {
                   <div className="legenda-item">
                     <span className="legenda-traco consulta-marcada"></span>
                     <span>Consulta Marcada</span>
-                  </div>
-                  <div className="legenda-item">
-                    <span className="legenda-texto bloqueado">Bloqueado</span>
-                    <span>Dia Bloqueado</span>
                   </div>
                 </div>
               </div>
