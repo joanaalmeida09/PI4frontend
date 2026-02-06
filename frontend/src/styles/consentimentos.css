@@ -167,7 +167,9 @@
     border-radius: 0;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
     z-index: 100;
-    width: 160px;
+    width: auto;
+    min-width: 200px; /* maior largura mínima para caber textos longos */
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
 }
@@ -183,6 +185,9 @@
     font-weight: 500;
     transition: background 0.2s;
     width: 100%;
+    white-space: normal; /* permite quebra em várias linhas */
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 .dropdown-item:hover {
