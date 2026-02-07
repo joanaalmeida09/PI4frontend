@@ -27,9 +27,9 @@ const Dependentes = () => {
   const [formData, setFormData] = useState({
     nome: '',
     data_nasc: '',
-    id_estado_civil: '',
+    id_estados_civis: '',
     n_utente: '',
-    id_genero: '',
+    id_generos: '',
     profissao: '',
     nif: '',
     contacto_tel: '',
@@ -113,9 +113,9 @@ const Dependentes = () => {
     setFormData({
       nome: '',
       data_nasc: '',
-      id_estado_civil: '',
+      id_estados_civis: responsavelData?.id_estados_civis || '',
       n_utente: '',
-      id_genero: '',
+      id_generos: responsavelData?.id_generos || '',
       profissao: '',
       nif: '',
       contacto_tel: responsavelData?.contacto_tel || '',
@@ -144,9 +144,9 @@ const Dependentes = () => {
     // Preparar dados para envio (converter strings vazias em null)
     const payload = {
       ...formData,
-      id_estado_civil: formData.id_estado_civil || null,
+      id_estados_civis: formData.id_estados_civis || null,
       n_utente: formData.n_utente || null,
-      id_genero: formData.id_genero || null,
+      id_generos: formData.id_generos || null,
       id_subsistemas_saude: formData.id_subsistemas_saude || null,
       id_parentesco: formData.id_parentesco || null,
       data_nasc: formData.data_nasc || null
@@ -315,7 +315,7 @@ const Dependentes = () => {
               </div>
               <div className="dep-form-group">
                 <label>Estado Civil</label>
-                <select name="id_estado_civil" value={formData.id_estado_civil} onChange={handleChange}>
+                <select name="id_estados_civis" value={formData.id_estados_civis} onChange={handleChange} disabled={!!responsavelData?.id_estados_civis}>
                   <option value="">Selecione...</option>
                   {estadosCivis.map(ec => (
                     <option key={ec.id_estados_civis} value={ec.id_estados_civis}>{ec.designacao}</option>
@@ -337,7 +337,7 @@ const Dependentes = () => {
               </div>
               <div className="dep-form-group">
                 <label>Género</label>
-                <select name="id_genero" value={formData.id_genero} onChange={handleChange}>
+                <select name="id_generos" value={formData.id_generos} onChange={handleChange} disabled={!!responsavelData?.id_generos}>
                   <option value="">Selecione...</option>
                   {generos.map(g => (
                     <option key={g.id_generos} value={g.id_generos}>{g.designacao}</option>
@@ -382,6 +382,7 @@ const Dependentes = () => {
                   value={formData.contacto_tel} 
                   onChange={handleChange} 
                   placeholder="Escreva algo aqui..." 
+                  disabled={!!responsavelData?.contacto_tel}
                 />
               </div>
               <div className="dep-form-group">
@@ -399,6 +400,7 @@ const Dependentes = () => {
                   value={formData.email_responsavel} 
                   onChange={handleChange} 
                   placeholder="Escreva algo aqui..." 
+                  disabled={!!(responsavelData?.Utilizador?.email || responsavelData?.Utilizadores?.email)}
                 />
               </div>
 
@@ -418,6 +420,7 @@ const Dependentes = () => {
                   value={formData.morada} 
                   onChange={handleChange} 
                   placeholder="Escreva algo aqui..." 
+                  disabled={!!responsavelData?.morada}
                 />
               </div>
               <div className="dep-form-group">
@@ -435,6 +438,7 @@ const Dependentes = () => {
                   value={formData.cod_postal} 
                   onChange={handleChange} 
                   placeholder="Escreva algo aqui..." 
+                  disabled={!!responsavelData?.cod_postal}
                 />
               </div>
               <div className="dep-form-group">
@@ -446,7 +450,7 @@ const Dependentes = () => {
                     </span>
                   )}
                 </label>
-                <select name="id_subsistemas_saude" value={formData.id_subsistemas_saude} onChange={handleChange}>
+                <select name="id_subsistemas_saude" value={formData.id_subsistemas_saude} onChange={handleChange} disabled={!!responsavelData?.id_subsistemas_saude}>
                   <option value="">Selecione...</option>
                   {subsistemas.map(s => (
                     <option key={s.id_subsistemas_saude} value={s.id_subsistemas_saude}>{s.designacao}</option>
