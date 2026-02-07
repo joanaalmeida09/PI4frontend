@@ -104,6 +104,8 @@ const VerDependentes = () => {
 
   const handleOpenModal = () => {
     setSelectedDependentId(null);
+    // Pre-fill with responsible's data for new dependents
+    const emailResp = responsavelData?.Utilizador?.email || responsavelData?.Utilizadores?.email || '';
     setFormData({
       nome: '',
       data_nasc: '',
@@ -112,11 +114,11 @@ const VerDependentes = () => {
       id_genero: '',
       profissao: '',
       nif: '',
-      contacto_tel: '',
-      email_responsavel: '',
-      morada: '',
-      cod_postal: '',
-      id_subsistemas_saude: '',
+      contacto_tel: responsavelData?.contacto_tel || '',
+      email_responsavel: emailResp,
+      morada: responsavelData?.morada || '',
+      cod_postal: responsavelData?.cod_postal || '',
+      id_subsistemas_saude: responsavelData?.id_subsistemas_saude || '',
       id_parentesco: ''
     });
     setIsModalOpen(true);
@@ -127,9 +129,9 @@ const VerDependentes = () => {
     setFormData({
       nome: dep.nome || '',
       data_nasc: dep.data_nasc ? dep.data_nasc.split('T')[0] : '',
-      id_estado_civil: dep.id_estado_civil || '',
+      id_estado_civil: (dep.id_estados_civis ?? dep.id_estado_civil) || '',
       n_utente: dep.n_utente || '',
-      id_genero: dep.id_genero || '',
+      id_genero: (dep.id_generos ?? dep.id_genero) || '',
       profissao: dep.profissao || '',
       nif: dep.nif || '',
       contacto_tel: dep.contacto_tel || '',
@@ -159,13 +161,18 @@ const VerDependentes = () => {
 
     setLoading(true);
     try {
+      // Normalize payload: backend accepts both singular and plural keys
+      const payload = { ...formData };
+      if (formData.id_genero) payload.id_generos = formData.id_genero;
+      if (formData.id_estado_civil) payload.id_estados_civis = formData.id_estado_civil;
+
       if (selectedDependentId) {
         // Update existing dependent
-        await api.put(`/dependentes/dependente/${selectedDependentId}`, formData);
+        await api.put(`/dependentes/dependente/${selectedDependentId}`, payload);
         alert("Dependente atualizado com sucesso!");
       } else {
         // Add new dependent
-        await api.post(`/dependentes/${idPerfis}/criar`, formData);
+        await api.post(`/dependentes/${idPerfis}/criar`, payload);
         alert("Dependente adicionado com sucesso!");
       }
       setIsModalOpen(false);
@@ -375,7 +382,7 @@ const VerDependentes = () => {
               </div>
               <div className="dep-form-group">
                 <label>Estado Civil</label>
-                <select name="id_estado_civil" value={formData.id_estado_civil} onChange={handleChange}>
+                <select name="id_estados_civis" value={formData.id_estados_civis} onChange={handleChange}>
                   <option value="">Selecione...</option>
                   {estadosCivis.map(ec => (
                     <option key={ec.id_estados_civis} value={ec.id_estados_civis}>{ec.designacao}</option>
@@ -396,7 +403,7 @@ const VerDependentes = () => {
               </div>
               <div className="dep-form-group">
                 <label>Género</label>
-                <select name="id_genero" value={formData.id_genero} onChange={handleChange}>
+                <select name="id_generos" value={formData.id_generos} onChange={handleChange}>
                   <option value="">Selecione...</option>
                   {generos.map(g => (
                     <option key={g.id_generos} value={g.id_generos}>{g.designacao}</option>
@@ -440,6 +447,7 @@ const VerDependentes = () => {
                   value={formData.contacto_tel} 
                   onChange={handleChange} 
                   placeholder="Escreva algo aqui..." 
+                  disabled={!selectedDependentId} // Disable for new dependents
                 />
               </div>
               <div className="dep-form-group">
@@ -457,6 +465,7 @@ const VerDependentes = () => {
                   value={formData.email_responsavel} 
                   onChange={handleChange} 
                   placeholder="Escreva algo aqui..." 
+                  disabled={!selectedDependentId} // Disable for new dependents
                 />
               </div>
 
@@ -476,6 +485,7 @@ const VerDependentes = () => {
                   value={formData.morada} 
                   onChange={handleChange} 
                   placeholder="Escreva algo aqui..." 
+                  disabled={!selectedDependentId} // Disable for new dependents
                 />
               </div>
               <div className="dep-form-group">
@@ -493,6 +503,7 @@ const VerDependentes = () => {
                   value={formData.cod_postal} 
                   onChange={handleChange} 
                   placeholder="Escreva algo aqui..." 
+                  disabled={!selectedDependentId} // Disable for new dependents
                 />
               </div>
               <div className="dep-form-group">
@@ -504,7 +515,7 @@ const VerDependentes = () => {
                     </span>
                   )}
                 </label>
-                <select name="id_subsistemas_saude" value={formData.id_subsistemas_saude} onChange={handleChange}>
+                <select name="id_subsistemas_saude" value={formData.id_subsistemas_saude} onChange={handleChange} disabled={!selectedDependentId}> // Disable for new dependents
                   <option value="">Selecione...</option>
                   {subsistemas.map(s => (
                     <option key={s.id_subsistemas_saude} value={s.id_subsistemas_saude}>{s.designacao}</option>

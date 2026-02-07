@@ -64,6 +64,22 @@ const Dependentes = () => {
     }
   }, [location.state]);
 
+  // Quando os dados do responsável chegam, se o modal estiver aberto atualiza o form
+  useEffect(() => {
+    if (!isModalOpen || !responsavelData) return;
+
+    const emailResp = responsavelData?.Utilizador?.email || responsavelData?.Utilizadores?.email || '';
+
+    setFormData(prev => ({
+      ...prev,
+      contacto_tel: responsavelData?.contacto_tel || prev.contacto_tel,
+      email_responsavel: emailResp || prev.email_responsavel,
+      morada: responsavelData?.morada || prev.morada,
+      cod_postal: responsavelData?.cod_postal || prev.cod_postal,
+      id_subsistemas_saude: responsavelData?.id_subsistemas_saude || prev.id_subsistemas_saude
+    }));
+  }, [responsavelData, isModalOpen]);
+
   // Load Dropdowns
   useEffect(() => {
     const fetchDropdowns = async () => {
@@ -113,9 +129,9 @@ const Dependentes = () => {
     setFormData({
       nome: '',
       data_nasc: '',
-      id_estados_civis: responsavelData?.id_estados_civis || '',
+      id_estados_civis: '',
       n_utente: '',
-      id_generos: responsavelData?.id_generos || '',
+      id_generos: '',
       profissao: '',
       nif: '',
       contacto_tel: responsavelData?.contacto_tel || '',
@@ -315,7 +331,7 @@ const Dependentes = () => {
               </div>
               <div className="dep-form-group">
                 <label>Estado Civil</label>
-                <select name="id_estados_civis" value={formData.id_estados_civis} onChange={handleChange} disabled={!!responsavelData?.id_estados_civis}>
+                <select name="id_estados_civis" value={formData.id_estados_civis} onChange={handleChange}>
                   <option value="">Selecione...</option>
                   {estadosCivis.map(ec => (
                     <option key={ec.id_estados_civis} value={ec.id_estados_civis}>{ec.designacao}</option>
@@ -337,7 +353,7 @@ const Dependentes = () => {
               </div>
               <div className="dep-form-group">
                 <label>Género</label>
-                <select name="id_generos" value={formData.id_generos} onChange={handleChange} disabled={!!responsavelData?.id_generos}>
+                <select name="id_generos" value={formData.id_generos} onChange={handleChange}>
                   <option value="">Selecione...</option>
                   {generos.map(g => (
                     <option key={g.id_generos} value={g.id_generos}>{g.designacao}</option>
